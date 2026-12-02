@@ -1,5 +1,9 @@
 # AGENTS.md — mandatory first read
 
+> **Cross-agent handoff (2026-12-03).** Codex and Claude share state through [docs/AGENT_HANDOFF.md](docs/AGENT_HANDOFF.md).
+> Read it first; after every experiment/analysis update it (and the dated log) in the same response and commit both.
+> Run `bash scripts/mtf_v2/handoff_check.sh` at start and end of work. Do not keep resume-critical facts only in an agent-private memory.
+
 This file is the single source of truth for all coding agents working in this
 repository. **Read `AGENTS.md` before reading or modifying source, experiments,
 or result artifacts.** `claude.md` is only a compatibility pointer for Claude Code
