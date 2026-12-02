@@ -14,7 +14,7 @@ for f in sys.argv[1:]:
         V = lambda k: np.array([r["d"][k] for r in rows])
         G = lambda p: np.array([[v for k, v in r["d"].items() if k.startswith(p)] for r in rows])
         full = V("full"); lm = G("restore_lm"); top = V("restore_top10"); bt = V("block_top10"); bl = G("block_lm")
-        prim = np.abs(lm).mean(1) - np.abs(top); h = stats.t.ppf(1 - .025 / 4, len(prim) - 1) * stats.sem(prim)
+        prim = np.abs(lm).mean(1) - np.abs(top); BF = int(__import__("os").environ.get("BONF", 4)); h = stats.t.ppf(1 - .025 / BF, len(prim) - 1) * stats.sem(prim)
         print(f" PRIMARY |lm|-|top10| {ci(prim, 4)} SUPPORTED {bool(prim.mean() - h > 0)}")
         print(f" confidence recovery top10-lm {ci((top[:, None] - lm).mean(1) * s)}")
         flip = lambda d: np.mean([(r["base_margin"] + x > 0) != (r["base_margin"] > 0) for r, x in zip(rows, d)])
