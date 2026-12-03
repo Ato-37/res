@@ -45,22 +45,26 @@ for x,y,c in zip(m,[2,1,0],[colors['v2q'],colors['q2l'],colors['ff']]):ax.plot(x
 ax.axvline(0,color='#555555',ls='--',lw=1.5);ax.set_yticks([2,1,0],['動画→質問（対0）','質問→末尾 − 対照','フレーム間 − 対照'])
 ax.set_xlim(-1.35,.15);ax.set_xticks([-1,-.5,0]);ax.set_xlabel('自信の変化（nat）　← 元の選択への自信が低下',fontsize=18)
 ax.set_ylim(-.6,2.6);save(fig,'range')
-fig,ax=plt.subplots(figsize=(11,3.6))
-ax.set_xlim(0,1);ax.set_ylim(0,1);ax.axis('off')
-nodes=[(.08,.48,'動画\n前のフレーム'),(.34,.48,'動画\n後のフレーム'),(.61,.48,'質問・選択肢'),(.88,.48,'回答直前\n末尾')]
-for x,y,t in nodes:
- ax.add_patch(FancyBboxPatch((x-.10,y-.15),.20,.30,boxstyle='round,pad=.01',fc='#E8EFF7',ec='#CBD9E7'))
- ax.text(x,y,t,ha='center',va='center',fontsize=20)
-for a,b,col,label in [(.19,.23,colors['ff'],'フレーム間'),(.45,.50,colors['v2q'],'動画→質問'),(.72,.77,colors['q2l'],'質問→末尾')]:
- ax.annotate('',(b,.48),(a,.48),arrowprops={'arrowstyle':'->','lw':3,'color':col});ax.text((a+b)/2,.76,label,ha='center',fontsize=18,color=col);ax.text((a+b)/2,.49,'×',ha='center',fontsize=25,color='#BF1A1A')
-ax.text(.5,.08,'3経路をそれぞれ遮断し、回答への影響を測る',ha='center',fontsize=21);save(fig,'knockout')
+fig,ax=plt.subplots(figsize=(12,3.2))
+ax.set_xlim(0,12);ax.set_ylim(0,3.2);ax.axis('off')
+for x,t in [(1.35,'動画\n前フレーム'),(4.4,'動画\n後フレーム'),(7.45,'質問・選択肢'),(10.5,'回答直前\n末尾')]:
+ ax.add_patch(FancyBboxPatch((x-1.12,1.0),2.24,1.15,boxstyle='round,pad=.04',fc='#E8EFF7',ec='#CBD9E7'))
+ ax.text(x,1.575,t,ha='center',va='center',fontsize=20)
+for a,b,label in [(2.55,3.2,'フレーム間'),(5.6,6.25,'動画→質問'),(8.65,9.3,'質問→末尾')]:
+ ax.annotate('',(b,1.575),(a,1.575),arrowprops={'arrowstyle':'->','lw':3,'color':'#2F5D8A'})
+ ax.text((a+b)/2,2.62,label,ha='center',fontsize=18,color='#2F5D8A')
+ ax.text((a+b)/2,1.68,'×',ha='center',fontsize=27,color='#BF1A1A')
+ax.text(6,.25,'3経路をそれぞれ遮断し、回答への影響を測る',ha='center',fontsize=21)
+fig.savefig(out/'knockout.png',dpi=180,bbox_inches='tight',pad_inches=.12);fig.savefig(out/'knockout.pdf',bbox_inches='tight',pad_inches=.12);plt.close(fig)
 fig,ax=plt.subplots(figsize=(11,3.6));ax.set_xlim(0,1);ax.set_ylim(0,1);ax.axis('off')
-for x,t,sub in [(.16,'選抜 30動画','Action Antonym\n動作の逆を問う'),(.50,'比較 156動画','同じタスク\n選抜した10を固定'),(.84,'転用 69動画','Scene Transition\n場面の順を問う')]:
+for x,t,task,sub in [(.16,'選抜 30動画','Action Antonym','動作の逆を問う'),(.50,'比較 156動画','同じタスク','選抜した10を固定'),(.84,'転用 69動画','Scene Transition','場面の順を問う')]:
  ax.add_patch(FancyBboxPatch((x-.145,.35),.29,.5,boxstyle='round,pad=.01',fc='#E8EFF7',ec='#CBD9E7'))
- ax.text(x,.74,t,ha='center',fontsize=22);ax.text(x,.51,sub,ha='center',fontsize=19)
+ ax.text(x,.77,t,ha='center',va='center',fontsize=21)
+ ax.text(x,.64,task,ha='center',va='center',fontsize=18)
+ ax.text(x,.46,sub,ha='center',va='center',fontsize=18)
 for a,b in [(.315,.34),(.655,.68)]:ax.annotate('',(b,.60),(a,.60),arrowprops={'arrowstyle':'->','lw':2})
-ax.text(.5,.12,'対照：選抜10と同じ層・同じ個数の無作為ヘッド',ha='center',fontsize=20)
-save(fig,'cohort')
+ax.text(.5,.12,'対照：選抜10と同じ層・同じ個数の無作為ヘッド',ha='center',fontsize=19)
+fig.savefig(out/'cohort.png',dpi=180,bbox_inches='tight',pad_inches=.12);fig.savefig(out/'cohort.pdf',bbox_inches='tight',pad_inches=.12);plt.close(fig)
 # Replot fixed-head curve; legends are outside the axes.
 fig,axs=plt.subplots(1,2,figsize=(12,3.0),sharey=True)
 for ax,path in zip(axs,['q2l','v2q']):
@@ -74,7 +78,7 @@ axs[0].set_ylabel('マージンの回復率（%）');fig.subplots_adjust(wspace=
 # Position reference starts at zero and full-block color is neutral.
 r=json.load(open(Path.home()/'res_mtf_local/results/mtf_q2l_position_restore_20261203.json'))
 counts=[sum(r['second_choice_counts'][k].values()) for k in ['none','q2l_full','q2l_restore10']]
-fig,ax=plt.subplots(figsize=(10,3.6));ax.bar(['通常','質問→末尾を全遮断','上位10復元'],counts,color=[colors['q2l'],'#9DA3AA',colors['q2l']],width=.5)
+fig,ax=plt.subplots(figsize=(10,3.6));ax.bar(['通常','質問→末尾を全遮断','上位10復元'],counts,color=['#9DA3AA','#9DA3AA',colors['q2l']],width=.5)
 for i,v in enumerate(counts):ax.text(i,v+1,f'{v}/48',ha='center',fontsize=22)
 ax.set_ylim(0,54);ax.set_ylabel('2番目を選んだ数');save(fig,'position')
 (out/'manifest.json').write_text(json.dumps(manifest,indent=2))

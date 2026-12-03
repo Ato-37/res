@@ -1,6 +1,6 @@
 # AGENT_HANDOFF — Codex / Claude 共有の現在地(必ず最初に読む)
 
-最終更新: 2026-12-03(更新した agent と日時を末尾の「更新履歴」にも追記すること)
+最終更新: 2026-12-04(更新した agent と日時を末尾の「更新履歴」にも追記すること)
 状態確認: `bash scripts/mtf_v2/handoff_check.sh`(git・実行中ジョブ・GPU・この文書の鮮度を表示)
 
 ## 1. 目的と枠組み
@@ -28,7 +28,7 @@
 - 指示待ちの間は「最小ヘッド集合」の話題を自分の判断で進めてよい(ユーザー許可済み)。
 
 ## 4. 実行中ジョブ / 再開方法
-- 現在実行中: 2026-12-04 ユーザー指示でWSL testキュー再開。Codex session15944、/tmp/mtf-heldout-20261203/resume_20261204.sh。q2l AAの完了35本をdone_fromで引継ぎ、残99本→q2l ST86→v2q AA134→v2q ST86。新規出力 *_resume20261204.jsonl/log。旧出力は保持。途中効果は見ず、完了・障害のみ監視。
+- 現在実行中: systemd user `mtf-followup-dec04.service`、supervisor `/tmp/mtf-token-drop-20261204/supervisor.py`。04:33 JSTでq2l AA134完了、q2l ST77/86（実プロセスPID954688確認済み）、後続v2q AA134→ST86→動画トークン削除。新規出力 *_resume20261204.jsonl/log。旧35本と残99本は保持。途中効果は見ず完了・障害だけ監視。確認は `systemctl --user status mtf-followup-dec04.service` と `python3 /tmp/mtf-token-drop-20261204/progress.py`。停止時は現GPUプロセスとsupervisorサービスの両方を止める。
 - PC が落ちることがある。全ジョブは再開可能。キューは `scripts/mtf_v2/queues/`(参照用コピー。`$HOME` 展開)と `~/external/mtf_v2/scripts/queue_*.sh`(原本)。再実行は `bash ~/external/mtf_v2/scripts/<queue>.sh`、各評価は `--done_from` / キャッシュ(`--out`)で途中から続く。
 - 再開前に: GPU が空き、`flow_*`/`queue_*` プロセスが無いことを確認(`handoff_check.sh`)。
 - 長時間ジョブは永続キューで実行。2026-12-04ユーザー指示で30分ごとの進捗報告へ変更。ローカル監視タイマーは設定済み。チャットへの自動送信ツールは現セッションにないため、通知は未設定。
@@ -80,3 +80,5 @@
 - 2026-12-04 Codex: スライドのタイトルを短く統一、本文の太字・装飾色・画面フッター・リンクを削除。グラフをグレー基調で再生成。全15画像と最終のタイトル・注記を確認。数値と補正区間は保持し、出典は参考文献・ノートに集約。
 
 - 2026-12-04 Codex: 白黒化は過剰として訂正。参考デッキ1YO6t8Y4Z8FTrKrtwI_4H3VI_ElKiuOCiv3UB1cDRH2sの実画像から、青=復元/情報伝達、赤=遮断/誤答、灰=対照の役割へ調整。元テンプレートの下部罫線・ロゴを覆っていた白図形を削除し、中央見出しの書式を復元。グラフは同じ保存値から再生成。
+
+- 2026-12-04 Codex 04:37 JST: goalに沿ってスライドを再改善。図のはみ出し・白背景による文字欠け・注記と罫線の衝突を修正。モデル条件・ヘッド定義・原論文出所を補完し、全15ノートに要点と想定質問を記載。最終revision hXa-fr2Ez--1hAを全画像・独立視覚/科学監査で確認。回答変更数と主解析4区間を再計算し一致、6図を再生成して画素一致。詳細はexperiments/2026-12-04_slide_quality_review.md。testはq2lST進行中、未完了効果を資料へ流用せず。

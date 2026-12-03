@@ -1,0 +1,180 @@
+{
+  "date_jst": "2026-12-04",
+  "presentation_id": "1NO7BP04r2Mnm8BAo8PkUkTXfjk7CK9IWzJ9XR7usoMk",
+  "revision": "hXa-fr2Ez--1hA",
+  "slide_count": 15,
+  "raw_snapshot_sha256": "310e78686f4900ed7b485ca87bef29be79f8983f40cdd35f5119804297db3a85",
+  "structural_checker_issues": 0,
+  "speaker_notes_with_talk_points_and_qa": 15,
+  "render_method": "Google Slides LARGE PNG thumbnails, 1600x900. PDF helper failed because exported file reference was not materialized.",
+  "slide_png_sha256": {
+    "1": "4cf94bd96695e62752c604f090edbb760cdad8daed91fe4042215b9031bcc27a",
+    "2": "2e8b3cf4664d13534d157cc6dfa134c1441b78170a59ed409e77ebbe0010e51c",
+    "3": "b385fdd154965a318d59bfccff87745c994b0f687cc3440f2f1783abe98bef68",
+    "4": "9a1ea5da9a64a6c5e7f63e07aec99ef762da01008fd20764d9a46a07b750bc16",
+    "5": "bd9e42591e3cfc862277a29ff3e8afd6cdc58e77deb9dde728a3c25945579c5e",
+    "6": "5ffee369186d00f2ec2365076454e8d836826e6dedc7f73c75813e619ccd73af",
+    "7": "e0b07d5ef59752a37b697c328e4ee29d7272254c767dfec324fcb7c38eeb7160",
+    "8": "8974f3ba9af994a972c5f3aec3e202457ea1af18247272ea89be8a4fc03b4111",
+    "9": "d4c0532f56c8913625001996aa9695060d8516855d93761fd030ff9aa3ac2331",
+    "10": "fda766ac562022febbc0071bd3100386c752e40b56f811b5275cc1826d5f7a44",
+    "11": "0341614f3216d2a87a0bac1b8b42921b33a2c0ceb8319f276d225a31ad865dd2",
+    "12": "c600d5d6d1e9635f75c49b7b9708519fa4cae26baa63009634cfae8e0e1cc94a",
+    "13": "2d3ab2bcd148b243de012777e4f0f2afd65230352fff15369f5c8c80ff1c54a4",
+    "14": "16bee3d16f29f4cea983553fa41c788476604192caa7a42659f315915ec5cd69",
+    "15": "f9cfda121782487f2366c787b2e9499e0316a5baf68e65bbf472b5b8b0c91ab5"
+  },
+  "source_recalculation": {
+    "AA_q2l": {
+      "n": 156,
+      "counts": {
+        "full": 62,
+        "restore_top10": 6,
+        "restore_lm0": 62,
+        "restore_lm1": 62,
+        "restore_lm2": 62,
+        "restore_lm3": 62,
+        "restore_lm4": 62,
+        "restore_lm5": 62,
+        "restore_lm6": 62,
+        "restore_lm7": 62,
+        "restore_lm8": 62,
+        "restore_lm9": 62
+      },
+      "sha256": "d51053c064780cd49c8e30dd4eda5abfb424cbbabc0775ce131e12409a10fa48",
+      "primary": {
+        "mean": 1.907462456172858,
+        "bonferroni4_t_interval": [
+          1.6456497838767057,
+          2.1692751284690104
+        ]
+      }
+    },
+    "AA_v2q": {
+      "n": 156,
+      "counts": {
+        "full": 60,
+        "restore_top10": 27,
+        "restore_lm0": 59,
+        "restore_lm1": 50,
+        "restore_lm2": 41,
+        "restore_lm3": 64,
+        "restore_lm4": 62,
+        "restore_lm5": 55,
+        "restore_lm6": 48,
+        "restore_lm7": 63,
+        "restore_lm8": 57,
+        "restore_lm9": 54
+      },
+      "sha256": "09f47853b825fc918327e3438f873d2dde96efeca862a99df46afae46d6f0848",
+      "primary": {
+        "mean": 0.4942513012733215,
+        "bonferroni4_t_interval": [
+          0.2332810873449892,
+          0.7552215152016538
+        ]
+      }
+    },
+    "ST_q2l": {
+      "n": 69,
+      "counts": {
+        "full": 16,
+        "restore_top10": 4,
+        "restore_lm0": 16,
+        "restore_lm1": 16,
+        "restore_lm2": 16,
+        "restore_lm3": 16,
+        "restore_lm4": 16,
+        "restore_lm5": 16,
+        "restore_lm6": 16,
+        "restore_lm7": 16,
+        "restore_lm8": 16,
+        "restore_lm9": 16
+      },
+      "sha256": "facae7510701f7fb102804babde2fde4aded1fad02ce3666a4e1ac6f69ee2f94",
+      "primary": {
+        "mean": 1.1622125424768617,
+        "bonferroni4_t_interval": [
+          0.8922306989410028,
+          1.4321943860127204
+        ]
+      }
+    },
+    "ST_v2q": {
+      "n": 69,
+      "counts": {
+        "full": 15,
+        "restore_top10": 9,
+        "restore_lm0": 15,
+        "restore_lm1": 14,
+        "restore_lm2": 15,
+        "restore_lm3": 19,
+        "restore_lm4": 17,
+        "restore_lm5": 15,
+        "restore_lm6": 15,
+        "restore_lm7": 15,
+        "restore_lm8": 14,
+        "restore_lm9": 15
+      },
+      "sha256": "f48041bd63e0ee0c89228f25ed20f4d970b02af082bf2f5fa1afcecd2d0cd74f",
+      "primary": {
+        "mean": 0.3819723834162173,
+        "bonferroni4_t_interval": [
+          0.137531935038928,
+          0.6264128317935066
+        ]
+      }
+    }
+  },
+  "figure_pixel_reproduction": {
+    "knockout": {
+      "same_pixels": true,
+      "size": [
+        1717,
+        486
+      ]
+    },
+    "cohort": {
+      "same_pixels": true,
+      "size": [
+        1577,
+        542
+      ]
+    },
+    "main": {
+      "same_pixels": true,
+      "size": [
+        2024,
+        615
+      ]
+    },
+    "range": {
+      "same_pixels": true,
+      "size": [
+        2019,
+        588
+      ]
+    },
+    "curve": {
+      "same_pixels": true,
+      "size": [
+        1893,
+        723
+      ]
+    },
+    "position": {
+      "same_pixels": true,
+      "size": [
+        1570,
+        602
+      ]
+    }
+  },
+  "audits": {
+    "primary": "All 15 images visually inspected. Repaired pages re-rendered and inspected.",
+    "independent_visual": "All 15 reviewed; stale-image confusion corrected by fresh recheck. Final 5/7 and 6/10 defects verified resolved.",
+    "independent_scientific": "All 15 screen texts and notes at delivered revision read; no unresolved concrete scientific defect reported."
+  },
+  "scope": "Development/exploratory results only; no held-out interim effects. Restoration is not accuracy improvement or explanation faithfulness.",
+  "remaining_research": "Held-out evaluation and subsequent video-token-drop experiment continue separately; no pending results included."
+}
