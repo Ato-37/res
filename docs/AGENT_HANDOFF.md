@@ -74,3 +74,5 @@
 - 2026-12-04 Codex: 中間発表のグラフをmatplotlib生成画像に差替え。既存JSONLから再集計、生成コードは build_thesis_slide_figures.py。本文20–26pt中心に削減し、元論文→経路→ヘッド検証→経路差の結論を軸に再編集。testの途中結果は使用せず。
 
 - 2026-12-04 Codex: systemd user mtf-followup-dec04.serviceを開始。既存GPU PID935464終了後、残3cohortを実行し、完走確認後に動画トークン削除を計測。mtf-progress-dec04.timerで30分ごとの完了数記録。スクリプトは /tmp/mtf-token-drop-20261204、ログはprogress_history.jsonl。チャット自動通知ツールは無く未設定。
+
+- 2026-12-04 Codex: スライド再評価へ対応。原論文出典フッター、STの全遮断・上位10・ランダム、AA/STの主解析4区間を画面に明記。3/6/7をmatplotlib図化、12/78動画の範囲と限界を明示、参考文献追加。全15画像を確認し重なりを修正。主結果は画面から読み直し検証。
