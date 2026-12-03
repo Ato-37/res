@@ -1,0 +1,97 @@
+{
+  "metadata": {
+    "n": 8,
+    "reps": 3,
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "split_sha256": "d8a689bf2f7702387e6aba08493b2b5469b2c13322e8aa85a58bb2955d521c6d",
+    "selection_sha256": "807be063b8fe26f387079d8e8e5b10cbe9609debf14d0383459673484b00f2c3",
+    "model": "LLaVA-NeXT-7B-Video-FT",
+    "frames": 8,
+    "pooling": [
+      8,
+      12,
+      12
+    ],
+    "mode": "eager, use_cache=False, fp32 lm_head",
+    "seed": 0,
+    "skip": 108,
+    "conditions": [
+      "standard",
+      "noop_mask",
+      "restore10",
+      "restore5_m1"
+    ],
+    "timing": "wall clock with CUDA synchronization; forward and dynamic mask construction"
+  },
+  "output_sha256": "572e9ac782adaf4f8a4d28d9e8f26c038c09cd8f940487b2cc9f7eb0c6d5f0e2",
+  "n_effective": 8,
+  "failures": 0,
+  "conditions": {
+    "standard": {
+      "video_median_seconds": 1.2702142894995632,
+      "vs_standard_seconds": {
+        "mean": 0.0,
+        "bootstrap_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "peak_allocated_mib": 17601.30810546875,
+      "peak_reserved_mib": 18080.0,
+      "correct": 5,
+      "changed": 0
+    },
+    "noop_mask": {
+      "video_median_seconds": 1.267364388986607,
+      "vs_standard_seconds": {
+        "mean": -0.0013602986182377208,
+        "bootstrap_ci95": [
+          -0.010221147247648332,
+          0.005997179130645236
+        ]
+      },
+      "peak_allocated_mib": 17601.30810546875,
+      "peak_reserved_mib": 18080.0,
+      "correct": 5,
+      "changed": 0
+    },
+    "restore10": {
+      "video_median_seconds": 1.413584500507568,
+      "vs_standard_seconds": {
+        "mean": 0.14951927338188398,
+        "bootstrap_ci95": [
+          0.13302571764143067,
+          0.1657917108750553
+        ]
+      },
+      "peak_allocated_mib": 17602.25439453125,
+      "peak_reserved_mib": 18080.0,
+      "correct": 4,
+      "changed": 1
+    },
+    "restore5_m1": {
+      "video_median_seconds": 1.2932710095192306,
+      "vs_standard_seconds": {
+        "mean": 0.02471039675947395,
+        "bootstrap_ci95": [
+          0.015140444142161869,
+          0.03424738488320145
+        ]
+      },
+      "peak_allocated_mib": 17601.30810546875,
+      "peak_reserved_mib": 18080.0,
+      "correct": 5,
+      "changed": 2
+    }
+  },
+  "restore5_minus_restore10_seconds": {
+    "mean": -0.12480887662241003,
+    "bootstrap_ci95": [
+      -0.13725838986283634,
+      -0.11214513110826374
+    ]
+  },
+  "noop_max_abs_margin_error": 0.0
+}
