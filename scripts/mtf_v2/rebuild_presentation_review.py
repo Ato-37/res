@@ -13,7 +13,7 @@ plt.rcParams.update({"font.family":font_manager.FontProperties(fname='/mnt/c/Win
 import argparse
 p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);a=p.parse_args()
 out=a.out;out.mkdir(parents=True,exist_ok=True)
-root=Path.home()/'external/mtf_v2/outputs';colors={'q2l':'#343A40','v2q':'#343A40','ff':'#343A40'};manifest={}
+root=Path.home()/'external/mtf_v2/outputs';colors={'q2l':'#2F5D8A','v2q':'#2F5D8A','ff':'#2F5D8A'};manifest={}
 def read(name):
  p=root/name;manifest[name]=hashlib.sha256(p.read_bytes()).hexdigest()
  return [json.loads(s) for s in p.read_text().splitlines()]
@@ -49,14 +49,14 @@ fig,ax=plt.subplots(figsize=(11,3.6))
 ax.set_xlim(0,1);ax.set_ylim(0,1);ax.axis('off')
 nodes=[(.08,.48,'動画\n前のフレーム'),(.34,.48,'動画\n後のフレーム'),(.61,.48,'質問・選択肢'),(.88,.48,'回答直前\n末尾')]
 for x,y,t in nodes:
- ax.add_patch(FancyBboxPatch((x-.10,y-.15),.20,.30,boxstyle='round,pad=.01',fc='#F0F2F4',ec='#CCD0D4'))
+ ax.add_patch(FancyBboxPatch((x-.10,y-.15),.20,.30,boxstyle='round,pad=.01',fc='#E8EFF7',ec='#CBD9E7'))
  ax.text(x,y,t,ha='center',va='center',fontsize=20)
 for a,b,col,label in [(.19,.23,colors['ff'],'フレーム間'),(.45,.50,colors['v2q'],'動画→質問'),(.72,.77,colors['q2l'],'質問→末尾')]:
- ax.annotate('',(b,.48),(a,.48),arrowprops={'arrowstyle':'->','lw':3,'color':col});ax.text((a+b)/2,.76,label,ha='center',fontsize=18,color=col);ax.text((a+b)/2,.49,'×',ha='center',fontsize=25,color=col)
+ ax.annotate('',(b,.48),(a,.48),arrowprops={'arrowstyle':'->','lw':3,'color':col});ax.text((a+b)/2,.76,label,ha='center',fontsize=18,color=col);ax.text((a+b)/2,.49,'×',ha='center',fontsize=25,color='#BF1A1A')
 ax.text(.5,.08,'3経路をそれぞれ遮断し、回答への影響を測る',ha='center',fontsize=21);save(fig,'knockout')
 fig,ax=plt.subplots(figsize=(11,3.6));ax.set_xlim(0,1);ax.set_ylim(0,1);ax.axis('off')
 for x,t,sub in [(.16,'選抜 30動画','Action Antonym\n動作の逆を問う'),(.50,'比較 156動画','同じタスク\n選抜した10を固定'),(.84,'転用 69動画','Scene Transition\n場面の順を問う')]:
- ax.add_patch(FancyBboxPatch((x-.145,.35),.29,.5,boxstyle='round,pad=.01',fc='#F0F2F4',ec='#CCD0D4'))
+ ax.add_patch(FancyBboxPatch((x-.145,.35),.29,.5,boxstyle='round,pad=.01',fc='#E8EFF7',ec='#CBD9E7'))
  ax.text(x,.74,t,ha='center',fontsize=22);ax.text(x,.51,sub,ha='center',fontsize=19)
 for a,b in [(.315,.34),(.655,.68)]:ax.annotate('',(b,.60),(a,.60),arrowprops={'arrowstyle':'->','lw':2})
 ax.text(.5,.12,'対照：選抜10と同じ層・同じ個数の無作為ヘッド',ha='center',fontsize=20)
