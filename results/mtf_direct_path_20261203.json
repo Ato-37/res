@@ -1,0 +1,96 @@
+{
+  "metadata": {
+    "n": 24,
+    "reps": 1,
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "split_sha256": "d8a689bf2f7702387e6aba08493b2b5469b2c13322e8aa85a58bb2955d521c6d",
+    "model": "LLaVA-NeXT-7B-Video-FT",
+    "frames": 8,
+    "pooling": [
+      8,
+      12,
+      12
+    ],
+    "mode": "eager, use_cache=False, fp32 lm_head",
+    "seed": 0,
+    "skip": 116,
+    "conditions": [
+      "standard",
+      "direct",
+      "question",
+      "joint",
+      "positive"
+    ],
+    "primary": "paired oriented margin interaction: Q - DQ - baseline + D",
+    "positive": "all post-video rows to video at all layers"
+  },
+  "output_sha256": "c4a4434978a7c5c4dde510b47a2261703018585db28669d0f27bd77241c71469",
+  "n_effective": 24,
+  "failures": 0,
+  "primary": {
+    "mean": -0.01761349042256673,
+    "bootstrap_ci95": [
+      -0.06827608744303386,
+      0.03688176472981771
+    ]
+  },
+  "conditions": {
+    "standard": {
+      "confidence_change": {
+        "mean": 0.0,
+        "bootstrap_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "mean_abs_margin_change": 0.0,
+      "changed": 0
+    },
+    "direct": {
+      "confidence_change": {
+        "mean": 0.03801933924357096,
+        "bootstrap_ci95": [
+          0.009839455286661783,
+          0.06859405835469563
+        ]
+      },
+      "mean_abs_margin_change": 0.05894819895426432,
+      "changed": 0
+    },
+    "question": {
+      "confidence_change": {
+        "mean": -0.2433018684387207,
+        "bootstrap_ci95": [
+          -0.8541422684987386,
+          0.36185121536254883
+        ]
+      },
+      "mean_abs_margin_change": 1.2663936614990234,
+      "changed": 9
+    },
+    "joint": {
+      "confidence_change": {
+        "mean": -0.187669038772583,
+        "bootstrap_ci95": [
+          -0.7984364827473959,
+          0.4156069755554199
+        ]
+      },
+      "mean_abs_margin_change": 1.2724772294362385,
+      "changed": 8
+    },
+    "positive": {
+      "confidence_change": {
+        "mean": -0.3882887363433838,
+        "bootstrap_ci95": [
+          -1.0118694305419922,
+          0.23514334360758463
+        ]
+      },
+      "mean_abs_margin_change": 1.3155872821807861,
+      "changed": 8
+    }
+  }
+}

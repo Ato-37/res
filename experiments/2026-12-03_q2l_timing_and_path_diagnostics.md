@@ -28,3 +28,20 @@ run_dir=$(mktemp -d /tmp/mtf-timing.XXXXXX)
 ~/external/mtf-venv/bin/python scripts/mtf_v2/flow_q2l_timing.py --n 8 --reps 3 --out "$run_dir/timing.jsonl" &&
 python3 scripts/mtf_v2/summarize_local_diagnostics.py "$run_dir/timing.jsonl" "$run_dir/summary.json"
 ```
+
+## 動画→末尾
+
+実行前に固定した探索的 2×2 比較。Action Antonymの開発用108本目でマスクの差分と有限出力を確認し、117–140本目を1回ずつ評価する。D は動画→末尾の直接接続のみを全32層で遮断。Q は動画→質問を層6–20で遮断。DQ は両者の和集合。陽性対照は全層の動画キー→動画後の全行を遮断。各動画で標準条件の回答方向にマージンの符号をそろえた c を使う。単一主要量は `(c_Q − c_DQ) − (c_standard − c_D)`。正の値は、動画→質問を遮断した状態で直接経路の遮断がより強く作用したことを示す。動画単位のブートストラップ95%区間。陽性対照の平均低下の区間が0を含む場合、主解析の差が検出されなくても実質的なゼロとは解釈しない。マスクで生じた相互作用までの結果で、実際の情報伝達の一意な経路を特定するものではない。
+
+### 遮断結果
+
+スモーク 1/1、本計測 24/24、計120 forward、失敗0。動画→質問の単独遮断・陽性対照・標準の全72マージンは既存同一動画の結果と最大6e-8 nat差。D、Q、DQ、陽性対照の回答変更は0、9、8、8/24。D の絶対マージン差の平均は0.059 nat、Q は1.266、DQ は1.272。探索的な符号付き確信度差は D +0.038 [+0.010,+0.069] nat。
+
+主要交互作用は −0.0176 [−0.0683,+0.0369] nat、陽性対照の確信度差は −0.3883 [−1.0119,+0.2351] nat。区間は動画 bootstrap 95%。陽性対照は事前の方向付き基準を満たさなかった。直接遮断で回答が変わらなかったのはこの24本での記述で、迂回経路の不存在・同等性は主張しない。平均絶対変化では陽性対照も1.316 nat動くが、事後に主指標を置き換えない。
+
+```bash
+run_dir=$(mktemp -d /tmp/mtf-direct.XXXXXX)
+~/external/mtf-venv/bin/python scripts/mtf_v2/flow_direct_path.py --n 1 --reps 1 --out "$run_dir/smoke.jsonl" &&
+~/external/mtf-venv/bin/python scripts/mtf_v2/flow_direct_path.py --n 24 --reps 1 --out "$run_dir/direct.jsonl" &&
+python3 scripts/mtf_v2/summarize_local_diagnostics.py "$run_dir/direct.jsonl" "$run_dir/summary.json"
+```
