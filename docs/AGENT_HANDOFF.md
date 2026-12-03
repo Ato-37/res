@@ -27,7 +27,7 @@
 - 指示待ちの間は「最小ヘッド集合」の話題を自分の判断で進めてよい(ユーザー許可済み)。
 
 ## 4. 実行中ジョブ / 再開方法
-- 現在実行中: WSL heldout拡大キュー PID 856419。/tmp/mtf-heldout-20261203/queue.sh。dev1本スモーク後、固定top10でq2l→v2q、AA test134→ST test86を順次処理。queue.logと各条件log/jsonl。途中は件数と障害のみ監視。ユーザーがWSL実行を明示許可。
+- 現在実行中: WSL heldout拡大キューは初回nohupが継続せず。監視付き実行セッションで再開済み（Codex session 87803）。/tmp/mtf-heldout-20261203/queue.sh。dev1本スモーク後、固定top10でq2l→v2q、AA test134→ST test86を順次処理。queue.logと各条件log/jsonl。途中は件数と障害のみ監視。ユーザーがWSL実行を明示許可。
 - PC が落ちることがある。全ジョブは再開可能。キューは `scripts/mtf_v2/queues/`(参照用コピー。`$HOME` 展開)と `~/external/mtf_v2/scripts/queue_*.sh`(原本)。再実行は `bash ~/external/mtf_v2/scripts/<queue>.sh`、各評価は `--done_from` / キャッシュ(`--out`)で途中から続く。
 - 再開前に: GPU が空き、`flow_*`/`queue_*` プロセスが無いことを確認(`handoff_check.sh`)。
 - 長時間ジョブはバックグラウンド、完了時のみ報告(定期報告はしない:ユーザー指示)。
@@ -63,3 +63,5 @@
 - 2026-12-03 Codex: q2l位置バイアス復元診断を完了し、既存値との独立照合とスライドの実例追加を実施。
 
 - 2026-12-03 Codex: 未使用testの全220動画・2経路の拡大評価キューをWSLで開始。
+
+- 2026-12-03 Codex: 初回バックグラウンド起動失敗を確認し再開。devスモーク1/1完了後、q2l AA testモデルロードへ進行。スライド本編12＋補足3へ再構成、全15画像・ノート確認。途中testの効果は未解析。
