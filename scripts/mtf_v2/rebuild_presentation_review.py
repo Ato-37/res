@@ -13,7 +13,7 @@ plt.rcParams.update({"font.family":font_manager.FontProperties(fname='/mnt/c/Win
 import argparse
 p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);a=p.parse_args()
 out=a.out;out.mkdir(parents=True,exist_ok=True)
-root=Path.home()/'external/mtf_v2/outputs';colors={'q2l':'#825300','v2q':'#365F9B','ff':'#247451'};manifest={}
+root=Path.home()/'external/mtf_v2/outputs';colors={'q2l':'#343A40','v2q':'#343A40','ff':'#343A40'};manifest={}
 def read(name):
  p=root/name;manifest[name]=hashlib.sha256(p.read_bytes()).hexdigest()
  return [json.loads(s) for s in p.read_text().splitlines()]

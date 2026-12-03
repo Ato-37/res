@@ -19,7 +19,7 @@ args=parser.parse_args()
 out=args.out
 out.mkdir(parents=True,exist_ok=True)
 root=Path.home()/"external/mtf_v2/outputs"
-colors={"q2l":"#825300","v2q":"#365F9B","ff":"#247451"}
+colors={"q2l":"#343A40","v2q":"#343A40","ff":"#343A40"}
 plt.rcParams.update({"font.size":18,"axes.spines.top":False,"axes.spines.right":False,"axes.spines.left":False,"axes.titleweight":"bold","savefig.facecolor":"white"})
 manifest={}
 def rows(name):
@@ -48,7 +48,7 @@ save(fig,"answer_changes")
 fig,axs=plt.subplots(1,2,figsize=(12,4.2),sharey=True)
 for ax,path in zip(axs,["q2l","v2q"]):
  data=[r for r in rows(f"curve_{path}_20261202.jsonl") if r.get("stage")=="curve"]
- 
+
  (out/(path+"_curve_schema.json")).write_text(json.dumps(data,indent=2))
 plt.close(fig)
 p=Path.home()/"res_mtf_local/results/mtf_q2l_position_restore_20261203.json"
@@ -63,7 +63,7 @@ save(fig,"position")
 # Original-paper values transcribed directly from Table E(b), LLaVA-NeXT7B.
 vals=np.array([[-11.1,-6.3,-.2,0],[-15.1,-21.5,-5.6,-.2],[-1.2,-4.5,-19.3,-15.1]])
 fig,ax=plt.subplots(figsize=(11,3.4))
-im=ax.imshow(vals,cmap="Blues_r",vmin=-22,vmax=0,aspect="auto")
+im=ax.imshow(vals,cmap="Greys_r",vmin=-22,vmax=0,aspect="auto")
 ax.set_xticks(range(4),["L6–10","L11–15","L16–20","L21–25"])
 ax.set_yticks(range(3),["フレーム間","動画→質問","質問→末尾"])
 for i in range(3):
@@ -87,7 +87,7 @@ save(fig,"paper_accuracy")
 
 plt.rcParams.update({"font.size":19,"axes.spines.top":False,"axes.spines.right":False})
 fig,axs=plt.subplots(1,2,figsize=(12,4.4),sharey=True)
-for ax,path,c,title in zip(axs,['q2l','v2q'],['#825300','#365F9B'],['質問→末尾','動画→質問']):
+for ax,path,c,title in zip(axs,['q2l','v2q'],['#343A40','#343A40'],['質問→末尾','動画→質問']):
  d=json.load(open(out/(path+'_curve_schema.json')))
  x=np.arange(len(d))
  ax.plot(x,[r['R']*100 for r in d],'-o',color=c,lw=3,ms=7,label='選抜ヘッド')
