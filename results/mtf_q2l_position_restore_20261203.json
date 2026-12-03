@@ -1,0 +1,105 @@
+{
+  "sha256": "ae4b736e498bf23c75ebb2465c473f4ffa2282c99ca0f37fed1b53c0094f86e4",
+  "n": 12,
+  "requested": 12,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "torch": "2.11.0+cu128",
+  "readout": "fp32_lm_head",
+  "split_sha256": "d8a689bf2f7702387e6aba08493b2b5469b2c13322e8aa85a58bb2955d521c6d",
+  "dev_skip": 156,
+  "q2l_heads_zero_based": [
+    [
+      20,
+      28
+    ],
+    [
+      19,
+      4
+    ],
+    [
+      18,
+      9
+    ],
+    [
+      17,
+      13
+    ],
+    [
+      18,
+      30
+    ],
+    [
+      15,
+      5
+    ],
+    [
+      18,
+      10
+    ],
+    [
+      16,
+      3
+    ],
+    [
+      20,
+      10
+    ],
+    [
+      16,
+      30
+    ]
+  ],
+  "forwards_counted": 192,
+  "second_choice_counts": {
+    "none": {
+      "oo": 8,
+      "so": 7,
+      "os": 7,
+      "ss": 7
+    },
+    "q2l_full": {
+      "oo": 11,
+      "so": 12,
+      "os": 11,
+      "ss": 12
+    },
+    "q2l_block10": {
+      "oo": 11,
+      "so": 12,
+      "os": 11,
+      "ss": 12
+    },
+    "q2l_restore10": {
+      "oo": 8,
+      "so": 7,
+      "os": 8,
+      "ss": 7
+    }
+  },
+  "correct_counts": {
+    "none": 25,
+    "q2l_full": 26,
+    "q2l_block10": 26,
+    "q2l_restore10": 26
+  },
+  "changed_counts": {
+    "none": 0,
+    "q2l_full": 17,
+    "q2l_block10": 17,
+    "q2l_restore10": 1
+  },
+  "primary_second_position_reduction": {
+    "mean": 0.3333333333333333,
+    "bootstrap95": [
+      0.20833333333333334,
+      0.4583333333333333
+    ]
+  },
+  "margin_recovery_nat_descriptive": {
+    "mean": 2.0346692947108145,
+    "bootstrap95": [
+      1.7429948972033646,
+      2.3337408093405734
+    ]
+  }
+}
