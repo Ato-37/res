@@ -1,0 +1,90 @@
+{
+  "metadata": {
+    "n": 16,
+    "reps": 1,
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "split_sha256": "d8a689bf2f7702387e6aba08493b2b5469b2c13322e8aa85a58bb2955d521c6d",
+    "selection_sha256": "189dfaab59931e53a5341a149cb5a776e55c74f74ba669c4ffc8bd30022ec722",
+    "model": "LLaVA-NeXT-7B-Video-FT",
+    "frames": 8,
+    "pooling": [
+      8,
+      12,
+      12
+    ],
+    "mode": "eager, use_cache=False, fp32 lm_head",
+    "seed": 0,
+    "skip": 140,
+    "conditions": [
+      "standard",
+      "full",
+      "single0",
+      "single1",
+      "single2",
+      "single3",
+      "pair01",
+      "pair02",
+      "pair03",
+      "pair12",
+      "pair13",
+      "pair23"
+    ],
+    "primary": "mean within-video pair interaction across six fixed pairs and two option orders",
+    "top4": [
+      [
+        12,
+        25
+      ],
+      [
+        11,
+        14
+      ],
+      [
+        11,
+        26
+      ],
+      [
+        11,
+        17
+      ]
+    ],
+    "orders": [
+      "original",
+      "swap_contents"
+    ]
+  },
+  "output_sha256": "428ff9aacda13d69b23bdbf462918035736868abe74155c0a14c18170523a701",
+  "n_effective": 16,
+  "failures": 0,
+  "primary": {
+    "mean": -0.08654657999674478,
+    "bootstrap_ci95": [
+      -0.13307214776674905,
+      -0.03735790650049845
+    ]
+  },
+  "full_vs_standard": {
+    "mean": -1.203594982624054,
+    "bootstrap_ci95": [
+      -2.034294545650482,
+      -0.41823869943618774
+    ]
+  },
+  "pair_mean_descriptive": {
+    "pair01": -0.0251615047454834,
+    "pair02": -0.08869379758834839,
+    "pair03": -0.06085842847824097,
+    "pair12": -0.05757427215576172,
+    "pair13": -0.07166498899459839,
+    "pair23": -0.2153264880180359
+  },
+  "single_mean_descriptive": {
+    "single0": 0.35914838314056396,
+    "single1": 0.15823006629943848,
+    "single2": 0.22737979888916016,
+    "single3": 0.30782628059387207
+  },
+  "baseline_ties": 0
+}

@@ -45,3 +45,22 @@ run_dir=$(mktemp -d /tmp/mtf-direct.XXXXXX)
 ~/external/mtf-venv/bin/python scripts/mtf_v2/flow_direct_path.py --n 24 --reps 1 --out "$run_dir/direct.jsonl" &&
 python3 scripts/mtf_v2/summarize_local_diagnostics.py "$run_dir/direct.jsonl" "$run_dir/summary.json"
 ```
+
+## 動画→質問のペア復元
+
+実行前に固定した開発用探索。既存順位の上位4ヘッド（0始まり: 12.25, 11.14, 11.26, 11.17）だけを使い、全6ペアを評価する。スモークはAA dev 108本目、評価は141–156本目の16本。既存の選抜30本とは別だが、過去の別評価には使用済み。選択肢の中身を元順・入替の2条件で測る。各順で遮断なし、動画→質問の全遮断、4単独復元、6ペア復元を各1回、計384 forward。単一の主量は同時復元から二つの単独復元を引き全遮断を加えた差の、6ペア・2順の動画内平均。符号は各順の標準マージンに揃え、標準タイは0。95%の動画ブートストラップ区間を報告し、全遮断の確信度低下を陽性対照とする。個別ペアと単独復元は記述のみ。選んだ4ヘッドの平均的な非加算性の診断で、順位の外にある組や高次相互作用は評価外。
+
+```bash
+run_dir=$(mktemp -d /tmp/mtf-pairs.XXXXXX)
+~/external/mtf-venv/bin/python scripts/mtf_v2/flow_v2q_pair_pilot.py --n 1 --reps 1 --out "$run_dir/smoke.jsonl" &&
+~/external/mtf-venv/bin/python scripts/mtf_v2/flow_v2q_pair_pilot.py --n 16 --reps 1 --out "$run_dir/pairs.jsonl" &&
+python3 scripts/mtf_v2/summarize_local_diagnostics.py "$run_dir/pairs.jsonl" "$run_dir/summary.json"
+```
+
+### ペア復元の結果
+
+スモーク1/1（両順のペア再実行が許容差1e-4 nat内）、本計測16/16 ×2順×12条件＝384 forward、失敗0。全指定層のマスク適用を各forwardで確認。既存の元順・入替評価と標準および全遮断の64マージンを照合し、最大差6e-8 nat。標準タイ0。
+
+全遮断の確信度差は −1.204 [−2.034,−0.418] natで陽性対照通過。主要な平均ペア交互作用は −0.087 [−0.133,−0.037] nat（動画ブートストラップ95%）。単独復元を足した予測より、同時復元が平均で小さかった。各ペアの平均値は −0.215〜−0.025 nat（個別検定なし）。同じ層のヘッドを含むこの4候補での局所診断。上位160の回復曲線を説明し切るものではなく、上位4以外の組・高次相互作用・別タスクは未検証。追加のペア探索は行わず、卒論の確認には q2l 上位10と同層ランダム対照を固定したラボサーバーの test 一回評価を優先する。
+
+最後のキャッシュ解放後、WSL は空き18 GiB、利用可能20 GiB、ファイルキャッシュ等2.6 GiB（丸め値）。
