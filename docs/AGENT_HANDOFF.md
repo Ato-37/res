@@ -5,7 +5,7 @@
 
 ## 1. 目的と枠組み
 - 熊本大学 卒論。動画 VLM(Map the Flow, ICLR 2026)の再現と拡張。公式 LLaVA-NeXT-7B-Video-FT・公式コードを使う。
-- ローカル(RTX 5070 Ti 16GB)は探索・dev のみ・参考値。test 分割はラボサーバーで1回だけ評価する。
+- ローカル(RTX 5070 Ti 16GB)は探索・dev のみ・参考値。test 分割はWSLで1回評価する（2026-12-03ユーザー指示）。
 - 作業ブランチ: `local-mtf-5070ti-20261121`、worktree `~/res_mtf_local`。計画と結果の正本: `experiments/2026-11-18_new_research_plan_map_the_flow.md`。
 - 環境: Python `~/external/mtf-venv/bin/python`、公式コード `~/external/map-the-flow-fast`、分割 `scripts/mtf_v2/tvbench_split_v1.json`。出力 `~/external/mtf_v2/outputs/`、ログ `~/external/mtf_v2/logs/`(リポジトリ外・git 管理外)。
 
@@ -27,7 +27,7 @@
 - 指示待ちの間は「最小ヘッド集合」の話題を自分の判断で進めてよい(ユーザー許可済み)。
 
 ## 4. 実行中ジョブ / 再開方法
-- 現在実行中: なし。q2l の位置バイアス復元診断を完了。再実行は experiments/2026-12-03_q2l_position_restore.md。
+- 現在実行中: WSL heldout拡大キュー PID 856419。/tmp/mtf-heldout-20261203/queue.sh。dev1本スモーク後、固定top10でq2l→v2q、AA test134→ST test86を順次処理。queue.logと各条件log/jsonl。途中は件数と障害のみ監視。ユーザーがWSL実行を明示許可。
 - PC が落ちることがある。全ジョブは再開可能。キューは `scripts/mtf_v2/queues/`(参照用コピー。`$HOME` 展開)と `~/external/mtf_v2/scripts/queue_*.sh`(原本)。再実行は `bash ~/external/mtf_v2/scripts/<queue>.sh`、各評価は `--done_from` / キャッシュ(`--out`)で途中から続く。
 - 再開前に: GPU が空き、`flow_*`/`queue_*` プロセスが無いことを確認(`handoff_check.sh`)。
 - 長時間ジョブはバックグラウンド、完了時のみ報告(定期報告はしない:ユーザー指示)。
@@ -61,3 +61,5 @@
 
 - 2026-12-03 Codex: q2l の選択肢位置偏りが上位10の復元で緩和するかを測る12本の開発用GPU実験を開始。
 - 2026-12-03 Codex: q2l位置バイアス復元診断を完了し、既存値との独立照合とスライドの実例追加を実施。
+
+- 2026-12-03 Codex: 未使用testの全220動画・2経路の拡大評価キューをWSLで開始。
