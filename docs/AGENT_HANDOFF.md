@@ -141,3 +141,5 @@
 - 2026-12-05 Codex 05:16 JST: q2l速度計時の残61件をmtf-q2l-resume-dec05.serviceで再開。元shardは保全。
 
 - 2026-12-05 Codex 05:17 JST: Slides補足31/32へtoken削除test220の正答率・時間・数値差限界を反映。matplotlib図コード保存、更新2画像を目視。全35画像の最終確認は注意量対照結果の反映後。詳細experiments/2026-12-05_token_accuracy_slide_update.md。
+
+- 2026-12-05 Codex 05:20 JST: q2l速度の元95＋再開61を完走後にのみ照合・マージする監査器を追加。CPU8件通過、効果未読。

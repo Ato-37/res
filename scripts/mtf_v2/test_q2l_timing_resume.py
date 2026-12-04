@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 import q2l_timing_resume as r
+import q2l_timing_merge_audit as merge_audit
 
 
 def metadata():
@@ -28,9 +29,9 @@ def row(video):
     }
 
 
-def write_source(path, rows, tail=None):
+def write_source(path, rows, tail=None, meta=None):
     with path.open("wb") as f:
-        f.write((json.dumps({"meta": metadata()}) + "\n").encode())
+        f.write((json.dumps({"meta": meta or metadata()}) + "\n").encode())
         for obj in rows:
             f.write((json.dumps(obj, allow_nan=True) + "\n").encode())
         if tail is not None:
@@ -117,6 +118,47 @@ class ResumeTests(unittest.TestCase):
         self.assertTrue(r.same_json_metadata(decoded, runtime))
         runtime["skip"] = 31
         self.assertFalse(r.same_json_metadata(decoded, runtime))
+
+    def test_merge_audit_emits_exclusive_merged_jsonl_and_sidecar(self):
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            source, shard = d / "source.jsonl", d / "shard.jsonl"
+            split, selection = d / "split.json", d / "selection.json"
+            resume_script, out = d / "resume.py", d / "merged.jsonl"
+            split.write_text('{"split":"synthetic"}')
+            selection.write_text('{"selection":"synthetic"}')
+            resume_script.write_text("synthetic runner\n")
+            marker_meta = metadata()
+            marker_meta["split_sha256"] = merge_audit.sha256_bytes(split.read_bytes())
+            marker_meta["selection_sha256"] = merge_audit.sha256_bytes(selection.read_bytes())
+            write_source(source, [row(v) for v in range(31, 126)], b'{"truncated":', marker_meta)
+            marker_meta = metadata()
+            marker_meta["split_sha256"] = merge_audit.sha256_bytes(split.read_bytes())
+            marker_meta["selection_sha256"] = merge_audit.sha256_bytes(selection.read_bytes())
+            marker_meta.update(resume_from_sha256=merge_audit.sha256_bytes(source.read_bytes()),
+                               resume_from_rows=95, resume_start_index=95)
+            with shard.open("w") as f:
+                f.write(json.dumps({"meta": marker_meta}) + "\n")
+                for v in range(126, 187): f.write(json.dumps(row(v)) + "\n")
+            merged, sidecar = merge_audit.validate_merge(
+                source, shard, out, split_path=split, selection_path=selection,
+                source_script_sha256="a" * 64, source_commit="synthetic-commit",
+                resume_script_sha256=merge_audit.sha256_bytes(resume_script.read_bytes()),
+                resume_script_commit="synthetic-resume-commit")
+            self.assertTrue(merged.exists()); self.assertTrue(sidecar.exists())
+            out_lines = merged.read_text().splitlines()
+            self.assertEqual(len(out_lines), 157)
+            original_meta = metadata()
+            original_meta["split_sha256"] = merge_audit.sha256_bytes(split.read_bytes())
+            original_meta["selection_sha256"] = merge_audit.sha256_bytes(selection.read_bytes())
+            self.assertEqual(json.loads(out_lines[0]), {"meta": original_meta})
+            self.assertEqual(json.loads(sidecar.read_text())["merged_rows"], 156)
+            with self.assertRaises(FileExistsError):
+                merge_audit.validate_merge(
+                    source, shard, out, split_path=split, selection_path=selection,
+                    source_script_sha256="a" * 64, source_commit="synthetic-commit",
+                    resume_script_sha256=merge_audit.sha256_bytes(resume_script.read_bytes()),
+                    resume_script_commit="synthetic-resume-commit")
 
 
 if __name__ == "__main__":
