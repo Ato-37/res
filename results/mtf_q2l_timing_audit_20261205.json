@@ -1,0 +1,31 @@
+{
+  "audit": "independent q2l timing summary recomputation",
+  "merged_sha256": "8b0aeb6a86f14d62c8f752a19c9e9f37b5a1a800310fa119bfa656094581388e",
+  "n_rows": 156,
+  "unique_video_numbers": 156,
+  "no_op_answer_mismatches": 0,
+  "no_op_max_abs_margin_error": 0.0,
+  "per_condition_mean_seconds": {
+    "standard": 1.2232437115522037,
+    "noop_mask": 1.2610587266601772,
+    "restore10": 1.3780789907235123,
+    "restore5_m1": 1.2825035524327149
+  },
+  "per_condition_median_seconds": {
+    "standard": 1.2468907999975158,
+    "noop_mask": 1.2494051619913193,
+    "restore10": 1.3958744940028396,
+    "restore5_m1": 1.2779205614999682
+  },
+  "paired_vs_standard_mean_difference_seconds": {
+    "standard": 0.0,
+    "noop_mask": 0.03781501510797351,
+    "restore10": 0.15483527917130857,
+    "restore5_m1": 0.05925984088051122
+  },
+  "all_existing_summary_fields_match": true,
+  "mismatch_count": 0,
+  "mismatch_fields": [],
+  "source_summary_sha256": "6b390bb396aed02a8ff9891724f8ef6a139c3082f0a2be70f93dd8b852a55453",
+  "all_summary_fields_including_bootstrap95_matched": true
+}
