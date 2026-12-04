@@ -32,6 +32,7 @@
 - 追加のヘッド・層探索を再開しない。GPUを使うときは1ジョブのみ。
 
 ## 4. 実行中ジョブ / 再開方法
+- **実行中（2026-12-04夜、Claude）**: systemd user `mtf-orderswap-dec04.service` が scripts/mtf_v2/queues/queue_order_swap_20261204.sh を実行（①固定testのq2l順序入れ替え追試 → 解析 → ②トークン削除8本）。出力 ~/external/mtf_v2/outputs/order_swap_20261204/。完走前に効果を読まない。再開は同じスクリプトを再実行（完了動画は飛ばす）。計画 experiments/2026-12-04_order_swap_test_plan.md。
 - 2026-12-04 17:01 JST確認: 固定test4条件は134/86/134/86すべて完了。元のmtf-followup-dec04.serviceは数値一致で失敗停止、本計測2/8本のまま。後続のmtf-drop-diagnosis-dec04.serviceは同じ失敗動画1本の層別診断を完了。差0.0552444を再現しscreening_pass=false。21層から保持状態差が存在し、bf16丸め仮説は未確定。診断フック付き秒数を速度成果にしない。現在GPUジョブなし、689MiB/1%。詳細は experiments/2026-12-04_token_drop_diagnosis.md。
 - 固定testの一括解析は17:26に実行済み（CPU）。現在実行中の研究ジョブはない。
 - PC が落ちることがある。全ジョブは再開可能。キューは `scripts/mtf_v2/queues/`(参照用コピー。`$HOME` 展開)と `~/external/mtf_v2/scripts/queue_*.sh`(原本)。再実行は `bash ~/external/mtf_v2/scripts/<queue>.sh`、各評価は `--done_from` / キャッシュ(`--out`)で途中から続く。
@@ -99,3 +100,5 @@
 - 2026-12-04 Claude: 中間発表を再修正（表への置換、14枚目を8コマの切り出しに変更、表記統一）。詳細は experiments/2026-12-04_slide_final_revision.md。未決：Drive一時ファイル tmp_slide14_frames_20261204 の削除可否、通し練習、今後の予定の有無。
 
 - 2026-12-04 Claude: 直近結果を確認（新規推論なし）。動画トークン削除は文章計画の基準（回答一致・margin差0.02）とコードの追加基準（logit最大差0.05）が食い違う。判定は不合格のまま。原本は ~/external/mtf_v2/outputs/token_drop_20261204/ に退避。詳細 experiments/2026-12-04_token_drop_diagnosis.md。
+
+- 2026-12-04 Claude: ユーザー指示で順序入れ替え追試とトークン削除再測定を事前固定し開始（開発1本の一致確認済み）。
