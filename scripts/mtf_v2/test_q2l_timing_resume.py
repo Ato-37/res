@@ -3,6 +3,7 @@ import math
 import random
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 import q2l_timing_resume as r
@@ -140,6 +141,17 @@ class ResumeTests(unittest.TestCase):
             with shard.open("w") as f:
                 f.write(json.dumps({"meta": marker_meta}) + "\n")
                 for v in range(126, 187): f.write(json.dumps(row(v)) + "\n")
+            # Synthetic fixtures use synthetic digests; the production CLI keeps frozen pins.
+            with self.assertRaises(r.ResumeValidationError):
+                merge_audit.validate_merge(
+                    source, shard, out, split_path=split, selection_path=selection,
+                    source_script_sha256="a" * 64, source_commit="synthetic-commit",
+                    resume_script_sha256=merge_audit.sha256_bytes(resume_script.read_bytes()),
+                    resume_script_commit="synthetic-resume-commit")
+            pin_split = mock.patch.object(merge_audit, "FROZEN_SPLIT_SHA256", marker_meta["split_sha256"])
+            pin_selection = mock.patch.object(merge_audit, "FROZEN_SELECTION_SHA256", marker_meta["selection_sha256"])
+            pin_split.start(); pin_selection.start()
+            self.addCleanup(pin_split.stop); self.addCleanup(pin_selection.stop)
             merged, sidecar = merge_audit.validate_merge(
                 source, shard, out, split_path=split, selection_path=selection,
                 source_script_sha256="a" * 64, source_commit="synthetic-commit",

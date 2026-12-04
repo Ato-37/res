@@ -14,6 +14,9 @@ from pathlib import Path
 
 from q2l_timing_resume import inspect_source, merge_segments, ResumeValidationError
 
+FROZEN_SPLIT_SHA256 = "d8a689bf2f7702387e6aba08493b2b5469b2c13322e8aa85a58bb2955d521c6d"
+FROZEN_SELECTION_SHA256 = "807be063b8fe26f387079d8e8e5b10cbe9609debf14d0383459673484b00f2c3"
+
 
 def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
@@ -35,6 +38,8 @@ def validate_merge(source_path: Path, shard_path: Path, out_path: Path, *,
     split_sha = sha256_bytes(split_path.read_bytes())
     selection_sha = sha256_bytes(selection_path.read_bytes())
     resume_script_sha = resume_script_sha256
+    if split_sha != FROZEN_SPLIT_SHA256 or selection_sha != FROZEN_SELECTION_SHA256:
+        raise ResumeValidationError("split/selection differ from frozen timing design")
     source_bytes = source_path.read_bytes()
     shard_bytes = shard_path.read_bytes()
     source_sha = sha256_bytes(source_bytes)

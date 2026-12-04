@@ -9,3 +9,5 @@
 見込み: 残61本×4条件=244計測forward、ロードを含め約10–15分。GPUは1ジョブ。完走後、両shardのmetadata/件数/失敗/有限値/no-op parity/全156覆盖を検証し、効果を読む。その後に固定済み注意量対照を始める。
 
 05:20 JST: マージ監査器 `scripts/mtf_v2/q2l_timing_merge_audit.py` を結果閲覧前に追加。元shard SHA・resume marker・split/selection/runtime・元動画番号31–186の全件・no-op parity・時間の有限正値を検証してから、排他的な新規merged JSONLとprovenance sidecarを作る。CPU人工テスト8件通過。元95本と再開61本のスクリプトハッシュはGit commitから再構成したもので、実行時バイトを直接証明する元metadataはないと記録する。
+
+05:22 JST: 監査器へ元計画のsplit SHA256 d8a689…と選抜順位SHA256 807be…を固定。任意の整合した別manifestを誤受理しない。人工テストは固定違反の拒否も含め8件通過。
