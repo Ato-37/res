@@ -32,7 +32,7 @@
 - 追加のヘッド・層探索を再開しない。GPUを使うときは1ジョブのみ。
 
 ## 4. 実行中ジョブ / 再開方法
-- **最新再開準備（Codex、2026-12-05 00:57 JST、利用者「実験を再開してください．並行してスライドの修正」）**: 停止指示は解除。GPU空き約15GiB、WSL available約20GiB、研究プロセス0を確認。順序追試はAA134/ST86完了で再推論しない。tokenは5/8完全行、failure/破損/重複0を確認。`mtf-resume-dec05.service`で `scripts/mtf_v2/queues/queue_resume_20261205.sh` を起動予定。token残り3（同じ120–127のcohort、3反復、元row_index保持）→8本全件/全反復parity確認→既存順位のq2lヘッド数4–10、AA dev156。GPUはこの1キューだけ。下の停止・再開は過去の履歴。
+- **最新再開（Codex、2026-12-05 00:58 JST、利用者「実験を再開してください．並行してスライドの修正」）**: 停止指示は解除。GPU空き約15GiB、WSL available約20GiB、研究プロセス0を確認。順序追試はAA134/ST86完了で再推論しない。tokenは5/8完全行、failure/破損/重複0を確認。`mtf-resume-dec05.service`で `scripts/mtf_v2/queues/queue_resume_20261205.sh` を起動。ActiveState=active/SubState=running/MainPID1228338を確認。token残り3（同じ120–127のcohort、3反復、元row_index保持）→8本全件/全反復parity確認→既存順位のq2lヘッド数4–10、AA dev156。GPUはこの1キューだけ。下の停止・再開は過去の履歴。
 - **最新停止（Codex、2026-12-04 23:30 JST、利用者指示「全ての実験を停止して」）**: mtf-orderswap-dec04.service と mtf-headcount-dec04.service を停止。両方 inactive、実験・待機キュープロセス0、GPU compute process0、関連タイマー0を確認。利用者から明示的な再開指示があるまで再開しない。下の再開記録は過去の履歴。途中出力を保持し、停止後に効果の解析やスライド反映は行わない。
 - **再開（Claude、2026-12-04 23:19、利用者指示「再開して」）**: orderswap・headcountの両サービスを同じキューで起動。下の停止の記録は再開前のもの。完走前に効果を読まない。追加のGPUジョブを起動しない。
 - **停止（Claude、2026-12-04 21:48、利用者指示「実験止めて」）**: orderswap・headcountの両サービスを停止。利用者の指示があるまで再開しない。下の「再開」「実行中」の記述は停止前のもの。順序追試は動作134/134、場面は2ファイル合計83/86、解析前。トークン削除・ヘッド数掃引は未開始。

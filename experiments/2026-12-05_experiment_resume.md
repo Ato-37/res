@@ -25,3 +25,7 @@ GPUは単一serviceの直列queue。新規ファイルはxモード、既存結�
 ## 並行作業
 
 Google Slidesは既存テンプレートを維持。順序追試を12/14/15/16とノートへ、ヘッド数は完了後11へ。元論文名・モデル名・TVBench、演技重複、v2qの脆弱性を維持し、最終全ページ画像で確認。
+
+## 起動確認
+
+00:58 JSTにmtf-resume-dec05.serviceを起動。active/running、MainPID1228338。独立監査でtokenのmerge/analyzer失敗がset-eで独立head-countまで止める問題を指摘され、起動前にtoken段全体をifのAND連鎖で捕捉するよう修復。科学的ゲートの合否や閾値は変えない。

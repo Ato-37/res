@@ -8,9 +8,10 @@ d=$o/order_swap_20261204
 stamp=$(date +%Y%m%d_%H%M%S)
 old=$d/token_drop_20261204_231907.jsonl
 new=$d/token_drop_resume_$stamp.jsonl
-if "$py" scripts/mtf_v2/run_video_token_drop.py --task 'Action Antonym' --skip 120 --n 8 --reps 3 --parity-atol 1e9 --done-from "$old" --out "$new" > "$d/token_drop_resume_$stamp.log" 2>&1; then
-  "$py" scripts/mtf_v2/merge_token_drop_shards.py --inputs "$old,$new" --out "$d/token_drop_complete_$stamp.jsonl" > "$d/token_drop_validation_$stamp.log" 2>&1
-  "$py" scripts/mtf_v2/analyze_token_drop.py "$d/token_drop_complete_$stamp.jsonl" > "$d/token_drop_summary_$stamp.json"
+if "$py" scripts/mtf_v2/run_video_token_drop.py --task 'Action Antonym' --skip 120 --n 8 --reps 3 --parity-atol 1e9 --done-from "$old" --out "$new" > "$d/token_drop_resume_$stamp.log" 2>&1 &&
+  "$py" scripts/mtf_v2/merge_token_drop_shards.py --inputs "$old,$new" --out "$d/token_drop_complete_$stamp.jsonl" > "$d/token_drop_validation_$stamp.log" 2>&1 &&
+  "$py" scripts/mtf_v2/analyze_token_drop.py "$d/token_drop_complete_$stamp.jsonl" > "$d/token_drop_summary_$stamp.json"; then
+  echo TOKEN_DROP_COMPLETE
 else
   echo 'Token-drop stopped: preserve failure and original thresholds; next independent head-count experiment follows.'
 fi
