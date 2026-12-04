@@ -28,4 +28,14 @@ Google Slidesは既存テンプレートを維持。順序追試を12/14/15/16�
 
 ## 起動確認
 
-00:58 JSTにmtf-resume-dec05.serviceを起動。active/running、MainPID1228338。独立監査でtokenのmerge/analyzer失敗がset-eで独立head-countまで止める問題を指摘され、起動前にtoken段全体をifのAND連鎖で捕捉するよう修復。科学的ゲートの合否や閾値は変えない。
+00:57:23 JSTにmtf-resume-dec05.serviceを起動（systemd記録で補正）。active/running、MainPID1228338。独立監査でtokenのmerge/analyzer失敗がset-eで独立head-countまで止める問題を指摘され、起動前にtoken段全体をifのAND連鎖で捕捉するよう修復。科学的ゲートの合否や閾値は変えない。
+
+## 01:28 JSTチェックポイント（未完効果は未閲覧）
+
+head-countは95/156本まで進行。GPUジョブは1つ、OS available約18GiB、ファイルcache解放を定期実施。完走後だけsummaryと独立audit_head_count.pyを読む/実行する。監査器はbaseline/full/top5/top10の実回答不一致やtieも拒否し、cohort/条件exact一致と旧無作為・単独遮断件数まで独立再計算する。AST/compile確認済みで本データ監査は未実行。
+
+Slidesは34ページ（本編16）へ反映中。順序追試は12/14/15/16/補足30、token方法31・時間32。元非表示は33/34。全ページ最終描画はhead-count更新後に一括実施し、今は未完了。完成/SSSとは扱わない。4図（主test2・順序・token）を公開集計から再生成して画素一致。
+
+作業ファイルは /tmp/mtf-slides-dec05/。source.jsonは31枚の編集前snapshot、clone/追加後の最終取得はまだ。build_head_figure.py とbuild_talk_track.pyは完走summaryとparityを要求するため未実行。head-count後11を更新し、最後に全34枚のfresh read/parse/check/render、rootと独立画像監査。最終化前のスライド途中画像を成果物扱いしない。
+
+現在のモデル重み3shard（計約13.16GiB）をSHA256で読み、ローカルHugging Face download metadataの各etagと一致、3shard同じ記録commitを確認。config/index hashは現token実験metaと照合する。これは現在のローカルbytesとローカル記録の一致であり、remote metadataはfetchしておらず、過去runのin-memory weightsの遡及証明ではない。重みは公開せずハッシュ集計のみ results/mtf_current_checkpoint_hashes_20261205.json。監査コードaudit_checkpoint_files.py。

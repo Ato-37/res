@@ -29,13 +29,13 @@
 ## 3. 次にやること（優先順）
 0. **まず読む: experiments/2026-12-04_codex_handoff_review.md**（Claude→Codex、中間発表の修正点一覧）。最重要: 本編にモデル名・データ名・元論文名がない／動作testは演技単位で独立でない（76/134本が開発と同じ演技の別カメラ。q2lは保たれ、v2qは弱い）。
 1. 上記の1章を反映し、10分で通し練習。
-2. 順序追試の結果を本編12/14/15/16と補足30へ反映済み。稼働中headcountは完走・parity後に11へ反映し、全32ページ画像を確認。
+2. 順序追試の結果を本編12/14/15/16と補足30へ反映済み。稼働中headcountは完走・parity後に11へ反映し、全34ページ画像を確認。
 3. トークン削除8/8・全反復完了。旧.05全語彙基準は今回も超過、12/4事後改訂の回答/選択肢差基準のみPASSと区別。速度はN8探索、詳細experiments/2026-12-05_token_drop_result.md。今回結果後の基準変更は禁止。
 - 追加のヘッド・層探索を再開しない。GPUを使うときは1ジョブのみ。
 
 ## 4. 実行中ジョブ / 再開方法
 - **最新稼働（Codex、12/5 01:01以降）**: mtf-resume-dec05.serviceはtoken段を完了し、headcount（q2l固定順位4–10、AA dev156）へ移行。GPU同時1ジョブ。完走前の効果を読まず、完走・旧全遮断/5/10のparity後に11へ反映。再停止時は `systemctl --user stop mtf-resume-dec05.service`。
-- **最新再開（Codex、2026-12-05 00:58 JST、利用者「実験を再開してください．並行してスライドの修正」）**: 停止指示は解除。GPU空き約15GiB、WSL available約20GiB、研究プロセス0を確認。順序追試はAA134/ST86完了で再推論しない。tokenは5/8完全行、failure/破損/重複0を確認。`mtf-resume-dec05.service`で `scripts/mtf_v2/queues/queue_resume_20261205.sh` を起動。ActiveState=active/SubState=running/MainPID1228338を確認。token残り3（同じ120–127のcohort、3反復、元row_index保持）→8本全件/全反復parity確認→既存順位のq2lヘッド数4–10、AA dev156。GPUはこの1キューだけ。下の停止・再開は過去の履歴。
+- **最新再開（Codex、2026-12-05 00:57:23 JST、利用者「実験を再開してください．並行してスライドの修正」）**: 停止指示は解除。GPU空き約15GiB、WSL available約20GiB、研究プロセス0を確認。順序追試はAA134/ST86完了で再推論しない。tokenは5/8完全行、failure/破損/重複0を確認。`mtf-resume-dec05.service`で `scripts/mtf_v2/queues/queue_resume_20261205.sh` を起動。ActiveState=active/SubState=running/MainPID1228338を確認。token残り3（同じ120–127のcohort、3反復、元row_index保持）→8本全件/全反復parity確認→既存順位のq2lヘッド数4–10、AA dev156。GPUはこの1キューだけ。下の停止・再開は過去の履歴。
 - **最新停止（Codex、2026-12-04 23:30 JST、利用者指示「全ての実験を停止して」）**: mtf-orderswap-dec04.service と mtf-headcount-dec04.service を停止。両方 inactive、実験・待機キュープロセス0、GPU compute process0、関連タイマー0を確認。利用者から明示的な再開指示があるまで再開しない。下の再開記録は過去の履歴。途中出力を保持し、停止後に効果の解析やスライド反映は行わない。
 - **再開（Claude、2026-12-04 23:19、利用者指示「再開して」）**: orderswap・headcountの両サービスを同じキューで起動。下の停止の記録は再開前のもの。完走前に効果を読まない。追加のGPUジョブを起動しない。
 - **停止（Claude、2026-12-04 21:48、利用者指示「実験止めて」）**: orderswap・headcountの両サービスを停止。利用者の指示があるまで再開しない。下の「再開」「実行中」の記述は停止前のもの。順序追試は動作134/134、場面は2ファイル合計83/86、解析前。トークン削除・ヘッド数掃引は未開始。
@@ -123,3 +123,5 @@
 - 2026-12-05 Codex 01:04 JST: 順序追試AA134/ST86の完全性と独立再計算一致を記録、集計のみ公開。Slides12/14/15/16と補足30へ反映、13の位置群/指標混同を修正。最終描画監査はheadcount完走後。
 
 - 2026-12-05 Codex 01:11 JST: token削除8本×3反復の完走・全反復ゲートと独立再計算を確認。旧全語彙基準超過を明記し、集計とコードを公開。補足31/32へ方法/時間/限界を反映。headcountは単一GPUで継続、途中効果は未閲覧。
+
+- 2026-12-05 Codex 01:28 JST: head-count95/156、途中効果未読。モデル3shard現在bytesをローカルdownload etagと照合一致（過去run/remote由来の独立保証ではない）。Slides34ページの最終11更新/全画像監査が残る。作業ファイルと次手順はexperiments/2026-12-05_experiment_resume.md末尾。

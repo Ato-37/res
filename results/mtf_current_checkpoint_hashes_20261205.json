@@ -1,0 +1,31 @@
+{
+  "schema": "local_checkpoint_hash_audit_v1",
+  "files": {
+    "model-00001-of-00003.safetensors": {
+      "bytes": 4992930688,
+      "sha256": "01800859394ca5f706812f7a8ee10f8fdbb3764f0b041302dd3a2784f8dd2820",
+      "local_download_etag": "01800859394ca5f706812f7a8ee10f8fdbb3764f0b041302dd3a2784f8dd2820",
+      "local_download_commit": "74b4fb86ee34b4322de65efc622abd25144bcb75",
+      "match": true
+    },
+    "model-00002-of-00003.safetensors": {
+      "bytes": 4957878552,
+      "sha256": "3e34d9fec087fbf5c9018fc67b9c0bae5fffb5dfa0d2a464a1f2ef1d9edbf3e1",
+      "local_download_etag": "3e34d9fec087fbf5c9018fc67b9c0bae5fffb5dfa0d2a464a1f2ef1d9edbf3e1",
+      "local_download_commit": "74b4fb86ee34b4322de65efc622abd25144bcb75",
+      "match": true
+    },
+    "model-00003-of-00003.safetensors": {
+      "bytes": 4176137496,
+      "sha256": "a052577deb785a57303e12937afdb359015e47cfb29c680810221f9bb47bf508",
+      "local_download_etag": "a052577deb785a57303e12937afdb359015e47cfb29c680810221f9bb47bf508",
+      "local_download_commit": "74b4fb86ee34b4322de65efc622abd25144bcb75",
+      "match": true
+    }
+  },
+  "configuration_sha256": {
+    "config.json": "060f328ea5974b903985237d2dd59219642b388da30ea42bd44691561dc846a9",
+    "model.safetensors.index.json": "73af906b5ac12aea6eddf104d482d2a50bca30b20d61ee9f6c5269d3427a6991"
+  },
+  "scope": "Current local bytes vs local Hugging Face download records; no remote metadata fetch, no retrospective proof of past in-memory weights; no weights redistributed"
+}
