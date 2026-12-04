@@ -35,6 +35,7 @@
 - 追加のヘッド・層探索を再開しない。GPUを使うときは1ジョブのみ。
 
 ## 4. 実行中ジョブ / 再開方法
+- **2026-12-05 Claude開始: systemd user `mtf-n8-dec05.service`**（scripts/mtf_v2/queues/queue_n8_reinforce_20261205.sh）。順に ①トークン削除test220本 ②q2l速度dev156本 ③注意量対照test4セル。見込み約2時間。出力 ~/external/mtf_v2/outputs/{token_drop_acc_20261205,attention_control_20261205}/。計画: experiments/2026-12-05_token_drop_accuracy_plan.md、2026-12-05_attention_control_plan.md。途中の効果は読まない。再開は同じキューを再実行（削除と対照は完了分を飛ばす。q2l速度は最初から）。
 - **現在、実行中の研究ジョブはない（2026-12-05、Claude確認）。** resumeキューは正常終了。以下の稼働・停止の記録は履歴。
 - **現在実行中の研究ジョブなし（2026-12-05 01:45確認）**。mtf-resume-dec05.serviceは全キュー正常終了、ExecMainStatus0、inactive/dead、GPU compute process0。
 - 順序追試AA134/ST86、token削除8/8、head-count156/156は完走・独立監査・集計公開済み。再推論しない。追加のヘッド・層探索を開始しない。
@@ -125,3 +126,4 @@
 
 - 2026-12-05 Codex 01:45 JST: head-count156/156完走、通常/full/top5/top10回答一致・全tie0、独立監査一致。11へ全kを反映、集計公開。全実験キュー正常終了。全34ページ画像監査を実行中。
 - 2026-12-05 Claude: 全34ページを監査し修正（画像はみ出し・重なり・平易化・順序）。詳細 experiments/2026-12-05_slide_audit_claude.md。
+- 2026-12-05 Claude: ユーザー指示でN=8の2件の本数拡大と注意量対照を事前固定して開始。

@@ -28,6 +28,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--out", type=Path, required=True)
 parser.add_argument("--n", type=int, required=True)
 parser.add_argument("--reps", type=int, required=True)
+parser.add_argument("--skip", type=int, default=None, help="dev position of the first video")
 args = parser.parse_args()
 task = "Action Antonym"
 split_path = REPO / "scripts/mtf_v2/tvbench_split_v1.json"
@@ -55,7 +56,7 @@ with args.out.open("x") as out:
         "selection_sha256": hashlib.sha256(selection_path.read_bytes()).hexdigest(),
         "model": "LLaVA-NeXT-7B-Video-FT", "frames": 8, "pooling": pooling,
         "mode": "eager, use_cache=False, fp32 lm_head", "seed": 0,
-        "skip": 108 if args.n > 1 else 107, "conditions": conditions,
+        "skip": args.skip if args.skip is not None else (108 if args.n > 1 else 107), "conditions": conditions,
         "timing": "wall clock with CUDA synchronization; forward and dynamic mask construction",
     }
     print(json.dumps({"meta":meta}), file=out, flush=True)
