@@ -1,0 +1,510 @@
+{
+  "additional_analysis_time_freeze": {
+    "TOST_or_equivalence": "not performed; provisional 0.3 nat threshold excluded",
+    "baseline_agreement": "stored baseline and post-arm gold-vs-best-foil margin signs agree; descriptive, exact-zero ties separate",
+    "bootstrap": "percentile 95%, 20000 video resamples, seed=0, NumPy linear quantiles",
+    "multiple_testing": "Holm step-down across all four contrasts, alpha=.05",
+    "paired_t": "two-sided one-sample paired contrast vs zero",
+    "positive_control": "mean absolute full-path-block margin shift with video bootstrap CI; descriptive only, no pass/fail"
+  },
+  "bootstrap_reps": 20000,
+  "bootstrap_seed": 0,
+  "holm_family_order": [
+    "q2l-AA",
+    "q2l-ST",
+    "v2q-AA",
+    "v2q-ST"
+  ],
+  "holm_family_status": "computed across four contrasts",
+  "part": "test",
+  "protocol_source": "2026-12-03 pre-outcome protocol.md and dated experiment log; identical analysis rule",
+  "provenance": {
+    "q2l-AA": {
+      "files": [
+        {
+          "name": "q2l_AA.jsonl",
+          "sha256": "6f713556407c2184ce5d89385e788479eb8958a8ea741289379c4c6df7454b51"
+        },
+        {
+          "name": "q2l_AA_resume20261204.jsonl",
+          "sha256": "47b018a1e757527203fe4602b18387ff3c5713b88e5922607395b4f3d1240420"
+        }
+      ],
+      "n_random_sets": 10,
+      "n_unique": 134,
+      "rand_seed": 777,
+      "selection_sha256": "807be063b8fe26f387079d8e8e5b10cbe9609debf14d0383459673484b00f2c3",
+      "split_sha256": "d8a689bf2f7702387e6aba08493b2b5469b2c13322e8aa85a58bb2955d521c6d",
+      "top_n": 10
+    },
+    "q2l-ST": {
+      "files": [
+        {
+          "name": "q2l_ST_resume20261204.jsonl",
+          "sha256": "6a23201a6881a3dd2bb5d9605ca2d66d60b150917b2faee6d540de3ac4c27d6a"
+        }
+      ],
+      "n_random_sets": 10,
+      "n_unique": 86,
+      "rand_seed": 777,
+      "selection_sha256": "807be063b8fe26f387079d8e8e5b10cbe9609debf14d0383459673484b00f2c3",
+      "split_sha256": "d8a689bf2f7702387e6aba08493b2b5469b2c13322e8aa85a58bb2955d521c6d",
+      "top_n": 10
+    },
+    "v2q-AA": {
+      "files": [
+        {
+          "name": "v2q_AA_resume20261204.jsonl",
+          "sha256": "b8fb3801cf51369c270df687a9a5c07b7639362de7e672051aa1084f71891dde"
+        }
+      ],
+      "n_random_sets": 10,
+      "n_unique": 134,
+      "rand_seed": 777,
+      "selection_sha256": "189dfaab59931e53a5341a149cb5a776e55c74f74ba669c4ffc8bd30022ec722",
+      "split_sha256": "d8a689bf2f7702387e6aba08493b2b5469b2c13322e8aa85a58bb2955d521c6d",
+      "top_n": 10
+    },
+    "v2q-ST": {
+      "files": [
+        {
+          "name": "v2q_ST_resume20261204.jsonl",
+          "sha256": "aa289523a9284cd8eed1179fc19606914b3c5fd552d5205338ac4bde1d36a368"
+        }
+      ],
+      "n_random_sets": 10,
+      "n_unique": 86,
+      "rand_seed": 777,
+      "selection_sha256": "189dfaab59931e53a5341a149cb5a776e55c74f74ba669c4ffc8bd30022ec722",
+      "split_sha256": "d8a689bf2f7702387e6aba08493b2b5469b2c13322e8aa85a58bb2955d521c6d",
+      "top_n": 10
+    }
+  },
+  "results": {
+    "q2l-AA": {
+      "baseline_margin_sign_agreement_descriptive": {
+        "full_path_block": {
+          "agree": 85,
+          "definition": "(base_margin > 0) == (post_margin > 0); zero is classified as not-gold",
+          "n": 134,
+          "non_tie_only": {
+            "agree": 85,
+            "n": 134
+          },
+          "non_tie_only_note": "descriptive supplement; excludes a pair if either margin is exactly zero"
+        },
+        "interpretation": "descriptive agreement on stored gold-vs-best-foil margin sign; exact option identity is unavailable. Ties retain the old boolean rule and are classified as not-gold; the non-tie-only agreement is a descriptive supplement.",
+        "random_restores_pooled": {
+          "agree": 851,
+          "definition": "(base_margin > 0) == (post_margin > 0); zero is classified as not-gold",
+          "n": 1340,
+          "non_tie_only": {
+            "agree": 851,
+            "n": 1340
+          },
+          "non_tie_only_note": "descriptive supplement; excludes a pair if either margin is exactly zero"
+        },
+        "top10_restore": {
+          "agree": 127,
+          "definition": "(base_margin > 0) == (post_margin > 0); zero is classified as not-gold",
+          "n": 134,
+          "non_tie_only": {
+            "agree": 127,
+            "n": 134
+          },
+          "non_tie_only_note": "descriptive supplement; excludes a pair if either margin is exactly zero"
+        }
+      },
+      "correct_counts_gold_margin_positive": {
+        "baseline": {
+          "correct": 82,
+          "n": 134
+        },
+        "full_path_block": {
+          "correct": 75,
+          "n": 134
+        },
+        "random_restores_pooled": {
+          "correct": 751,
+          "mean_correct_per_set": 75.1,
+          "n": 1340
+        },
+        "top10_restore": {
+          "correct": 79,
+          "n": 134
+        }
+      },
+      "endpoint": {
+        "bootstrap_percentile_95_nat": [
+          1.4095438828741882,
+          1.7909943718863512
+        ],
+        "definition": "per video mean(abs(random restore d[10])) - abs(top10 restore d)",
+        "holm_adjusted_p_family4": 4.4014426432103584e-33,
+        "holm_alpha_0_05_reject": true,
+        "mean_nat": 1.5987610587878014,
+        "paired_t_undefined_reason": null,
+        "paired_t_vs_zero_two_sided_df": 133,
+        "paired_t_vs_zero_two_sided_p_raw": 1.1003606608025896e-33,
+        "paired_t_vs_zero_two_sided_statistic": 16.37519246875416,
+        "positive_favors": "top10 restored margin closer to baseline than layer-matched random restore mean"
+      },
+      "n_videos": 134,
+      "positive_control_whole_path_block_descriptive_only": {
+        "bootstrap_percentile_95_nat": [
+          1.7763303502170897,
+          2.157667441866291
+        ],
+        "mean_abs_margin_shift_nat": 1.9656409363248455,
+        "pass_fail_rule": "none frozen; no pass/fail interpretation"
+      },
+      "signed_margins": {
+        "mean_baseline_gold_vs_best_foil_nat": 0.7926327861956696,
+        "mean_full_path_block_margin_change_nat": -0.22315238927727316,
+        "mean_full_path_block_post_margin_nat": 0.5694803969183965,
+        "mean_random_margin_change_nat": -0.2200483762061418,
+        "mean_random_post_restore_gold_vs_best_foil_nat": 0.5725844099895278,
+        "mean_top10_margin_change_nat": 0.019847313859569494,
+        "mean_top10_post_restore_gold_vs_best_foil_nat": 0.8124801000552391
+      },
+      "ties_exact_zero_margin": {
+        "baseline": {
+          "n": 134,
+          "ties": 0
+        },
+        "full_path_block_post_margin": {
+          "n": 134,
+          "ties": 0
+        },
+        "random_post_restore_pooled": {
+          "n": 1340,
+          "ties": 0
+        },
+        "tie_exclusion_note": "ties are reported separately; non-tie-only agreement is descriptive and does not alter the primary endpoint",
+        "top10_post_restore": {
+          "n": 134,
+          "ties": 0
+        }
+      }
+    },
+    "q2l-ST": {
+      "baseline_margin_sign_agreement_descriptive": {
+        "full_path_block": {
+          "agree": 59,
+          "definition": "(base_margin > 0) == (post_margin > 0); zero is classified as not-gold",
+          "n": 86,
+          "non_tie_only": {
+            "agree": 59,
+            "n": 86
+          },
+          "non_tie_only_note": "descriptive supplement; excludes a pair if either margin is exactly zero"
+        },
+        "interpretation": "descriptive agreement on stored gold-vs-best-foil margin sign; exact option identity is unavailable. Ties retain the old boolean rule and are classified as not-gold; the non-tie-only agreement is a descriptive supplement.",
+        "random_restores_pooled": {
+          "agree": 590,
+          "definition": "(base_margin > 0) == (post_margin > 0); zero is classified as not-gold",
+          "n": 860,
+          "non_tie_only": {
+            "agree": 590,
+            "n": 860
+          },
+          "non_tie_only_note": "descriptive supplement; excludes a pair if either margin is exactly zero"
+        },
+        "top10_restore": {
+          "agree": 76,
+          "definition": "(base_margin > 0) == (post_margin > 0); zero is classified as not-gold",
+          "n": 86,
+          "non_tie_only": {
+            "agree": 76,
+            "n": 86
+          },
+          "non_tie_only_note": "descriptive supplement; excludes a pair if either margin is exactly zero"
+        }
+      },
+      "correct_counts_gold_margin_positive": {
+        "baseline": {
+          "correct": 52,
+          "n": 86
+        },
+        "full_path_block": {
+          "correct": 39,
+          "n": 86
+        },
+        "random_restores_pooled": {
+          "correct": 390,
+          "mean_correct_per_set": 39.0,
+          "n": 860
+        },
+        "top10_restore": {
+          "correct": 48,
+          "n": 86
+        }
+      },
+      "endpoint": {
+        "bootstrap_percentile_95_nat": [
+          1.1993283879652963,
+          1.601181339177974
+        ],
+        "definition": "per video mean(abs(random restore d[10])) - abs(top10 restore d)",
+        "holm_adjusted_p_family4": 2.449359769135609e-22,
+        "holm_alpha_0_05_reject": true,
+        "mean_nat": 1.3967928555122642,
+        "paired_t_undefined_reason": null,
+        "paired_t_vs_zero_two_sided_df": 85,
+        "paired_t_vs_zero_two_sided_p_raw": 8.164532563785364e-23,
+        "paired_t_vs_zero_two_sided_statistic": 13.479281968449975,
+        "positive_favors": "top10 restored margin closer to baseline than layer-matched random restore mean"
+      },
+      "n_videos": 86,
+      "positive_control_whole_path_block_descriptive_only": {
+        "bootstrap_percentile_95_nat": [
+          1.5463403770396875,
+          1.9878326587552246
+        ],
+        "mean_abs_margin_shift_nat": 1.764056227234907,
+        "pass_fail_rule": "none frozen; no pass/fail interpretation"
+      },
+      "signed_margins": {
+        "mean_baseline_gold_vs_best_foil_nat": 0.44061485487361285,
+        "mean_full_path_block_margin_change_nat": -0.5842433786669443,
+        "mean_full_path_block_post_margin_nat": -0.1436285237933314,
+        "mean_random_margin_change_nat": -0.5864698902812115,
+        "mean_random_post_restore_gold_vs_best_foil_nat": -0.14585503540759862,
+        "mean_top10_margin_change_nat": -0.04599930207396662,
+        "mean_top10_post_restore_gold_vs_best_foil_nat": 0.3946155527996462
+      },
+      "ties_exact_zero_margin": {
+        "baseline": {
+          "n": 86,
+          "ties": 0
+        },
+        "full_path_block_post_margin": {
+          "n": 86,
+          "ties": 0
+        },
+        "random_post_restore_pooled": {
+          "n": 860,
+          "ties": 0
+        },
+        "tie_exclusion_note": "ties are reported separately; non-tie-only agreement is descriptive and does not alter the primary endpoint",
+        "top10_post_restore": {
+          "n": 86,
+          "ties": 0
+        }
+      }
+    },
+    "v2q-AA": {
+      "baseline_margin_sign_agreement_descriptive": {
+        "full_path_block": {
+          "agree": 94,
+          "definition": "(base_margin > 0) == (post_margin > 0); zero is classified as not-gold",
+          "n": 134,
+          "non_tie_only": {
+            "agree": 94,
+            "n": 134
+          },
+          "non_tie_only_note": "descriptive supplement; excludes a pair if either margin is exactly zero"
+        },
+        "interpretation": "descriptive agreement on stored gold-vs-best-foil margin sign; exact option identity is unavailable. Ties retain the old boolean rule and are classified as not-gold; the non-tie-only agreement is a descriptive supplement.",
+        "random_restores_pooled": {
+          "agree": 956,
+          "definition": "(base_margin > 0) == (post_margin > 0); zero is classified as not-gold",
+          "n": 1340,
+          "non_tie_only": {
+            "agree": 956,
+            "n": 1340
+          },
+          "non_tie_only_note": "descriptive supplement; excludes a pair if either margin is exactly zero"
+        },
+        "top10_restore": {
+          "agree": 109,
+          "definition": "(base_margin > 0) == (post_margin > 0); zero is classified as not-gold",
+          "n": 134,
+          "non_tie_only": {
+            "agree": 109,
+            "n": 134
+          },
+          "non_tie_only_note": "descriptive supplement; excludes a pair if either margin is exactly zero"
+        }
+      },
+      "correct_counts_gold_margin_positive": {
+        "baseline": {
+          "correct": 82,
+          "n": 134
+        },
+        "full_path_block": {
+          "correct": 76,
+          "n": 134
+        },
+        "random_restores_pooled": {
+          "correct": 758,
+          "mean_correct_per_set": 75.8,
+          "n": 1340
+        },
+        "top10_restore": {
+          "correct": 79,
+          "n": 134
+        }
+      },
+      "endpoint": {
+        "bootstrap_percentile_95_nat": [
+          0.0369788814197058,
+          0.4411543734660787
+        ],
+        "definition": "per video mean(abs(random restore d[10])) - abs(top10 restore d)",
+        "holm_adjusted_p_family4": 0.022918921355705998,
+        "holm_alpha_0_05_reject": true,
+        "mean_nat": 0.2383644517900339,
+        "paired_t_undefined_reason": null,
+        "paired_t_vs_zero_two_sided_df": 133,
+        "paired_t_vs_zero_two_sided_p_raw": 0.022918921355705998,
+        "paired_t_vs_zero_two_sided_statistic": 2.3014824851831905,
+        "positive_favors": "top10 restored margin closer to baseline than layer-matched random restore mean"
+      },
+      "n_videos": 134,
+      "positive_control_whole_path_block_descriptive_only": {
+        "bootstrap_percentile_95_nat": [
+          1.2279190419102783,
+          1.6320099241697958
+        ],
+        "mean_abs_margin_shift_nat": 1.4239729416014544,
+        "pass_fail_rule": "none frozen; no pass/fail interpretation"
+      },
+      "signed_margins": {
+        "mean_baseline_gold_vs_best_foil_nat": 0.7926327861956696,
+        "mean_full_path_block_margin_change_nat": -0.566473234500458,
+        "mean_full_path_block_post_margin_nat": 0.2261595516952116,
+        "mean_random_margin_change_nat": -0.5536260439611193,
+        "mean_random_post_restore_gold_vs_best_foil_nat": 0.23900674223455032,
+        "mean_top10_margin_change_nat": -0.39619484499319274,
+        "mean_top10_post_restore_gold_vs_best_foil_nat": 0.39643794120247683
+      },
+      "ties_exact_zero_margin": {
+        "baseline": {
+          "n": 134,
+          "ties": 0
+        },
+        "full_path_block_post_margin": {
+          "n": 134,
+          "ties": 0
+        },
+        "random_post_restore_pooled": {
+          "n": 1340,
+          "ties": 0
+        },
+        "tie_exclusion_note": "ties are reported separately; non-tie-only agreement is descriptive and does not alter the primary endpoint",
+        "top10_post_restore": {
+          "n": 134,
+          "ties": 0
+        }
+      }
+    },
+    "v2q-ST": {
+      "baseline_margin_sign_agreement_descriptive": {
+        "full_path_block": {
+          "agree": 64,
+          "definition": "(base_margin > 0) == (post_margin > 0); zero is classified as not-gold",
+          "n": 86,
+          "non_tie_only": {
+            "agree": 64,
+            "n": 86
+          },
+          "non_tie_only_note": "descriptive supplement; excludes a pair if either margin is exactly zero"
+        },
+        "interpretation": "descriptive agreement on stored gold-vs-best-foil margin sign; exact option identity is unavailable. Ties retain the old boolean rule and are classified as not-gold; the non-tie-only agreement is a descriptive supplement.",
+        "random_restores_pooled": {
+          "agree": 629,
+          "definition": "(base_margin > 0) == (post_margin > 0); zero is classified as not-gold",
+          "n": 860,
+          "non_tie_only": {
+            "agree": 629,
+            "n": 860
+          },
+          "non_tie_only_note": "descriptive supplement; excludes a pair if either margin is exactly zero"
+        },
+        "top10_restore": {
+          "agree": 71,
+          "definition": "(base_margin > 0) == (post_margin > 0); zero is classified as not-gold",
+          "n": 86,
+          "non_tie_only": {
+            "agree": 71,
+            "n": 86
+          },
+          "non_tie_only_note": "descriptive supplement; excludes a pair if either margin is exactly zero"
+        }
+      },
+      "correct_counts_gold_margin_positive": {
+        "baseline": {
+          "correct": 52,
+          "n": 86
+        },
+        "full_path_block": {
+          "correct": 38,
+          "n": 86
+        },
+        "random_restores_pooled": {
+          "correct": 385,
+          "mean_correct_per_set": 38.5,
+          "n": 860
+        },
+        "top10_restore": {
+          "correct": 51,
+          "n": 86
+        }
+      },
+      "endpoint": {
+        "bootstrap_percentile_95_nat": [
+          0.5002013388995168,
+          0.8675394383038195
+        ],
+        "definition": "per video mean(abs(random restore d[10])) - abs(top10 restore d)",
+        "holm_adjusted_p_family4": 5.528559394968821e-10,
+        "holm_alpha_0_05_reject": true,
+        "mean_nat": 0.6861117622186972,
+        "paired_t_undefined_reason": null,
+        "paired_t_vs_zero_two_sided_df": 85,
+        "paired_t_vs_zero_two_sided_p_raw": 2.7642796974844104e-10,
+        "paired_t_vs_zero_two_sided_statistic": 7.153730935906811,
+        "positive_favors": "top10 restored margin closer to baseline than layer-matched random restore mean"
+      },
+      "n_videos": 86,
+      "positive_control_whole_path_block_descriptive_only": {
+        "bootstrap_percentile_95_nat": [
+          1.0273367893730485,
+          1.4026554837303107
+        ],
+        "mean_abs_margin_shift_nat": 1.2130762414876806,
+        "pass_fail_rule": "none frozen; no pass/fail interpretation"
+      },
+      "signed_margins": {
+        "mean_baseline_gold_vs_best_foil_nat": 0.44061485487361285,
+        "mean_full_path_block_margin_change_nat": -0.5569991878298826,
+        "mean_full_path_block_post_margin_nat": -0.11638433295626972,
+        "mean_random_margin_change_nat": -0.561268349719602,
+        "mean_random_post_restore_gold_vs_best_foil_nat": -0.12065349484598914,
+        "mean_top10_margin_change_nat": -0.11489452906819277,
+        "mean_top10_post_restore_gold_vs_best_foil_nat": 0.3257203258054201
+      },
+      "ties_exact_zero_margin": {
+        "baseline": {
+          "n": 86,
+          "ties": 0
+        },
+        "full_path_block_post_margin": {
+          "n": 86,
+          "ties": 0
+        },
+        "random_post_restore_pooled": {
+          "n": 860,
+          "ties": 0
+        },
+        "tie_exclusion_note": "ties are reported separately; non-tie-only agreement is descriptive and does not alter the primary endpoint",
+        "top10_post_restore": {
+          "n": 86,
+          "ties": 0
+        }
+      }
+    }
+  },
+  "schema": "frozen_head_restore_primary_v1"
+}

@@ -16,3 +16,18 @@ q2l-AAは既存35＋再開99を結合して134ユニーク、q2l-ST86、v2q-AA13
 ## 実行予定（まだ未実行）
 `~/external/mtf-venv/bin/python scripts/mtf_v2/analyze_frozen_heldout.py --part test --data-dir /tmp/mtf-heldout-20261203 --out-dir /tmp/mtf-heldout-primary-20261204-final`
 保存済みJSONLをCPUで集計する。モデル/動画は開かず、新しいGPU推論はしない。新規出力先だけを使い、出力はID・質問文を含まない集計。実行後に結果と解釈を追記する。
+
+## 結果（2026-12-04追記、Claude）
+
+解析出力は同日17:26付で保存されていたが、記録前にCodexの作業が終了していた。Claudeが保存済みの`summary.json`（results/mtf_heldout_primary_20261204.json、SHA256 58ef0d41…）を確認し、元のJSONLから別コードで再計算した。件数、回答変更数、正答数、主指標の平均、Holm補正p値は一致。bootstrap区間は別seedで±0.004 nat以内。新しいGPU推論はしていない。完全性：4条件とも固定splitのtest全件（AA134／ST86）、ゼロ同点0。
+
+| 条件 | 主指標 nat [bootstrap95] | Holm p | 回答変更 全遮断→上位10（無作為平均） | 正答 通常→全遮断→上位10 |
+|---|---|---|---|---|
+| q2l AA（primary） | 1.599 [1.410, 1.791] | 4.4e-33 | 49→7（48.9）/134 | 82→75→79 |
+| q2l ST | 1.397 [1.199, 1.601] | 2.4e-22 | 27→10（27.0）/86 | 52→39→48 |
+| v2q AA | 0.238 [0.037, 0.441] | 0.023 | 40→25（38.4）/134 | 82→76→79 |
+| v2q ST | 0.686 [0.500, 0.868] | 5.5e-10 | 22→15（23.1）/86 | 52→38→51 |
+
+解釈：固定した上位10の復元は、同層無作為10組より通常のロジット差に近い（4条件）。v2q AAの差は小さい。限界：1モデル・2択・固定した選択肢順（位置の偏りを含みうる）、正答率向上ではない、実用閾値は未検証で同等性判定なし、最小性・一意性・説明faithfulnessは示さない。
+
+保存：生のJSONLは`/tmp`から`~/external/mtf_v2/outputs/heldout_20261203/`へ複製し一致確認（git管理外）。図の生成コードはscripts/mtf_v2/build_test_slide_figures.py。
