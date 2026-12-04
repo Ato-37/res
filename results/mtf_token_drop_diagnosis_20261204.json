@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-04",
+  "purpose": "Diagnose previously failed dev parity, not approve speed benchmark",
+  "n_requested": 1,
+  "n_observed": 1,
+  "model_precision": "bf16 model / fp32 lm_head",
+  "reps": 1,
+  "first_removed_layer_one_based": 21,
+  "tokens_before": 1259,
+  "tokens_after": 107,
+  "parity": [
+    {
+      "noop_max_abs_logit_error": 0.0,
+      "block_drop_max_abs_logit_error": 0.05524444580078125,
+      "block_drop_max_abs_option_logit_error": 0.05524444580078125,
+      "block_drop_margin_error": 0.003444671630859375
+    }
+  ],
+  "layer_errors": {
+    "21": {
+      "max_abs": 0.0625,
+      "rms": 0.0009891488589346409
+    },
+    "22": {
+      "max_abs": 0.25,
+      "rms": 0.002393556758761406
+    },
+    "23": {
+      "max_abs": 0.25,
+      "rms": 0.003701475914567709
+    },
+    "24": {
+      "max_abs": 0.25,
+      "rms": 0.0048937005922198296
+    },
+    "25": {
+      "max_abs": 0.25,
+      "rms": 0.006111447233706713
+    },
+    "26": {
+      "max_abs": 0.3125,
+      "rms": 0.007313448004424572
+    },
+    "27": {
+      "max_abs": 0.3125,
+      "rms": 0.008731735870242119
+    },
+    "28": {
+      "max_abs": 0.5,
+      "rms": 0.0101283248513937
+    },
+    "29": {
+      "max_abs": 0.5,
+      "rms": 0.011602061800658703
+    },
+    "30": {
+      "max_abs": 0.5,
+      "rms": 0.013233140110969543
+    },
+    "31": {
+      "max_abs": 8.0,
+      "rms": 0.019433943554759026
+    },
+    "32": {
+      "max_abs": 8.0,
+      "rms": 0.021897638216614723
+    }
+  },
+  "screening_pass": false,
+  "timing_interpretable_as_benchmark": false,
+  "source_sha256": "0ae5ba1d043146f4a5549ee904015b42fbc1755975d1a3b1cb440d339e1728a7",
+  "script_sha256": "579fb103401a59b52b55094e6d83f567bc4393f8466da3e7c0ad8816c59dde04",
+  "model_config_sha256": "060f328ea5974b903985237d2dd59219642b388da30ea42bd44691561dc846a9",
+  "model_index_sha256": "73af906b5ac12aea6eddf104d482d2a50bca30b20d61ee9f6c5269d3427a6991",
+  "split_sha256": "d8a689bf2f7702387e6aba08493b2b5469b2c13322e8aa85a58bb2955d521c6d",
+  "interpretation": "Difference grows after pruning boundary. bf16 shape-dependent rounding is plausible, not established. Screening threshold unchanged.",
+  "environment": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.40.0",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti"
+  }
+}
