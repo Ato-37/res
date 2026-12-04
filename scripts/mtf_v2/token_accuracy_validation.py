@@ -45,7 +45,7 @@ def validate_new_row(r, position, gold):
         if want!=v['answer_index'] or abs((logits[gold]-logits[1-gold])-v['margin'])>1e-5:raise ValueError('Stored answer/margin is inconsistent with option logits')
 
 
-def load_complete(new_dir, old_dir, split_path, expected_hashes=None, runner_sha=None):
+def load_complete(new_dir, old_dir, split_path, expected_hashes=None, runner_sha=None, reference_hashes=None):
     if digest(split_path)!=SPLIT_SHA:raise ValueError('Frozen split hash mismatch')
     split=json.loads(Path(split_path).read_text())['tasks'];loaded={};common=None
     for short,task,old_names in TASKS:
@@ -54,6 +54,7 @@ def load_complete(new_dir, old_dir, split_path, expected_hashes=None, runner_sha
         old={};old_files=[]
         for name in old_names:
             p=Path(old_dir)/name;m,rs=read_strict(p)
+            if reference_hashes is not None and reference_hashes.get(name)!=digest(p):raise ValueError('Old reference bytes differ from frozen published provenance')
             for k,v in {'task':task,'split_sha256':SPLIT_SHA,'readout':'fp32_lm_head','pair':'q2l:Action Antonym'}.items():
                 if m.get(k)!=v:raise ValueError('Old reference metadata mismatch: '+k)
             if m.get('variant','oo')!='oo':raise ValueError('Old reference must use original order')

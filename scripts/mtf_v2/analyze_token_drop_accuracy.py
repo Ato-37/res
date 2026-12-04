@@ -46,9 +46,16 @@ def main():
     hashes = {"model_config_sha256": digest(model_dir / "config.json"),
               "model_index_sha256": digest(model_dir / "model.safetensors.index.json"),
               "model_utils_sha256": digest(model_code)}
-    complete = load_complete(a.new_dir, a.old_dir, split_path, hashes, digest(pathlib.Path(__file__).with_name("flow_token_drop_accuracy.py")))
+    reference_path = repo / "results/mtf_heldout_primary_20261204.json"
+    reference_sha = "58ef0d4166fa2e95aa1847a5da753f7f87bf6316087066b32f8ddeeb63395309"
+    if digest(reference_path) != reference_sha:
+        raise ValueError("Frozen primary-reference aggregate changed")
+    reference = json.loads(reference_path.read_text())
+    old_hashes = {f["name"]: f["sha256"] for label in ("q2l-AA", "q2l-ST") for f in reference["provenance"][label]["files"]}
+    complete = load_complete(a.new_dir, a.old_dir, split_path, hashes, digest(pathlib.Path(__file__).with_name("flow_token_drop_accuracy.py")), old_hashes)
     out = {"schema": "token_drop_accuracy_v2_validated", "equivalence_margin": MARGIN, "files": [], "tasks": {},
            "runtime_model_provenance": complete["AA"]["runtime_model_provenance"],
+           "frozen_reference_aggregate_sha256": reference_sha,
            "runner_sha256": digest(pathlib.Path(__file__).with_name("flow_token_drop_accuracy.py")),
            "old_reference_files": [f for d in complete.values() for f in d["old_files"]],
            "split_sha256": digest(split_path), "analysis_script_sha256": digest(pathlib.Path(__file__)),

@@ -43,6 +43,8 @@ class ValidationTest(unittest.TestCase):
             elif bad=='metadata':meta['precision']='bf16'
             self.write(p,meta,rows)
             with self.subTest(bad=bad),self.assertRaises(ValueError):self.load()
+    def test_changed_reference_bytes(self):
+        with self.assertRaises(ValueError):v.load_complete(self.new,self.old,self.split,reference_hashes={})
     def test_common_offset_is_not_margin_error(self):
         row={'conditions':{'block_video_keys':{'margin':1.0,'answer_index':0,'option_logits':[1.0,0.0]},'drop_video':{'margin':1.0,'answer_index':0,'option_logits':[1.03,.03]}}}
         result=v.numerical_consistency([row]);self.assertEqual(result['n_margin_abs_error_over_0_02'],0);self.assertEqual(result['n_option_logit_abs_diff_over_0_02_diagnostic'],1)
