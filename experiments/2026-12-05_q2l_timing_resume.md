@@ -4,6 +4,6 @@
 
 元出力はmetadata＋95本の完全な行（元動画番号31–125）と切れた末尾1行。切れた行は解析へ入れず、元ファイルを保存。途中の時間・効果は集計せず、新規実験基準も変更しない。元shard SHAと原計画のsplit・selection・runtime metadataを照合するresume-onlyコードを追加。動画番号126から元のcohort index95–155の61本だけを、新規排他的shardに書く。条件順回転は元のiを使い、最初の動画だけのwarmupを重複しない。
 
-対象コード: scripts/mtf_v2/flow_q2l_timing.py, q2l_timing_resume.py, test_q2l_timing_resume.py。CPU人工テスト7件とpy_compile通過、独立監査で元index・条件回転・末尾切断・重複/欠損拒否を確認。GPU実行はこのログ時点では未開始。
+対象コード: scripts/mtf_v2/flow_q2l_timing.py, q2l_timing_resume.py, test_q2l_timing_resume.py。CPU人工テスト7件とpy_compile通過、独立監査で元index・条件回転・末尾切断・重複/欠損拒否を確認。05:16 JST、GPU空を確認してmtf-q2l-resume-dec05.serviceで開始、MainPID4853。新規shardはq2l_timing_20261205_resume_shard01.jsonl、元shard保全。
 
 見込み: 残61本×4条件=244計測forward、ロードを含め約10–15分。GPUは1ジョブ。完走後、両shardのmetadata/件数/失敗/有限値/no-op parity/全156覆盖を検証し、効果を読む。その後に固定済み注意量対照を始める。
