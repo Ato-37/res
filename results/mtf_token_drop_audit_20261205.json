@@ -1,0 +1,165 @@
+{
+  "audit": {
+    "source_sha256": "69dc9e164a3e8ef9eab314ddef44b1c516b16257cbd3656f9a43e4bc8c583bbe",
+    "source_line_count": 9,
+    "video_ids_emitted": false,
+    "absolute_paths_emitted": false,
+    "validation": "PASS"
+  },
+  "design": {
+    "task": "Action Antonym",
+    "part": "dev",
+    "cohort_zero_based_positions": [
+      120,
+      127
+    ],
+    "video_number_range_one_based": [
+      121,
+      128
+    ],
+    "n_videos": 8,
+    "repeats_per_condition": 3,
+    "conditions": [
+      "standard",
+      "noop",
+      "block_video_keys",
+      "drop_video"
+    ],
+    "first_pruned_layer_zero_based": 20,
+    "position_ids": "original retained positions",
+    "use_cache": false,
+    "frames": 8,
+    "pooling": [
+      8,
+      12,
+      12
+    ],
+    "precision": "bf16 model / fp32 lm_head",
+    "tokens_before_min_max": [
+      1259,
+      1263
+    ],
+    "tokens_after_min_max": [
+      107,
+      111
+    ],
+    "resume_shard_completed_rows": [
+      5,
+      3
+    ],
+    "resume_shard_script_hashes_differ": true
+  },
+  "gates": {
+    "failure_rows": 0,
+    "unique_complete_videos": 8,
+    "noop_max_full_vocab_logit_error": 0.0,
+    "block_drop_max_margin_error_nat": 0.011051177978515625,
+    "block_drop_max_full_vocab_logit_error_report_only": 0.066070556640625,
+    "old_full_vocab_gate_0_05_pass": false,
+    "current_parity_atol_report_only": 1000000000.0,
+    "drop_vs_block_same_answer_repeats": 24,
+    "drop_vs_standard_same_answer_repeats": 24,
+    "all_four_conditions_same_answer_repeats": 24,
+    "correct_count_by_condition_each_repeat": {
+      "standard": [
+        3,
+        3,
+        3
+      ],
+      "noop": [
+        3,
+        3,
+        3
+      ],
+      "block_video_keys": [
+        3,
+        3,
+        3
+      ],
+      "drop_video": [
+        3,
+        3,
+        3
+      ]
+    }
+  },
+  "timing": {
+    "mean_of_video_medians_seconds": {
+      "standard": 1.69094634862995,
+      "noop": 1.6637933916354086,
+      "block_video_keys": 2.1491371662486927,
+      "drop_video": 1.09640172500076
+    },
+    "paired_difference_mean_seconds": {
+      "noop": -0.027152956994541455,
+      "block_video_keys": 0.4581908176187426,
+      "drop_video": -0.59454462362919
+    },
+    "paired_difference_bootstrap95_seconds": {
+      "noop": [
+        -0.08707604573537538,
+        0.021485792101884726
+      ],
+      "block_video_keys": [
+        0.13293672929994502,
+        0.8438053118135936
+      ],
+      "drop_video": [
+        -0.6945618291210849,
+        -0.44484365898097167
+      ]
+    },
+    "drop_time_ratio_to_standard": 0.6483953354812789,
+    "drop_time_reduction_fraction": 0.3516046645187211,
+    "bootstrap": {
+      "replicates": 20000,
+      "seed": 0,
+      "interval": "percentile 95%, linear quantile"
+    }
+  },
+  "timing_by_resume_shard_descriptive_only": {
+    "acquisition_shard_1": {
+      "n_videos": 5,
+      "video_number_range": [
+        121,
+        125
+      ],
+      "standard_video_median_seconds_mean": 1.8811140410020015,
+      "standard_video_median_seconds_median": 1.830116874014493,
+      "drop_video_median_seconds_mean": 1.1817141328006984,
+      "drop_video_median_seconds_median": 1.150268903002143,
+      "paired_drop_minus_standard_seconds_mean": -0.6993999082013034,
+      "paired_drop_minus_standard_seconds_median": -0.6926773909945041,
+      "paired_reduction_fraction_mean_descriptive": 0.3864214777631876,
+      "interpretation": "descriptive only; not used for selection or inferential claims"
+    },
+    "acquisition_shard_2": {
+      "n_videos": 3,
+      "video_number_range": [
+        126,
+        128
+      ],
+      "standard_video_median_seconds_mean": 1.3740001946765308,
+      "standard_video_median_seconds_median": 1.3176450879545882,
+      "drop_video_median_seconds_mean": 0.9542143786675297,
+      "drop_video_median_seconds_median": 0.887406485970132,
+      "paired_drop_minus_standard_seconds_mean": -0.41978581600900117,
+      "paired_drop_minus_standard_seconds_median": -0.5289110180456191,
+      "paired_reduction_fraction_mean_descriptive": 0.3010290638376107,
+      "interpretation": "descriptive only; not used for selection or inferential claims"
+    }
+  },
+  "max_per_video_median_peak_memory_allocated_mib": {
+    "standard": 17605.12548828125,
+    "noop": 17605.12548828125,
+    "block_video_keys": 17605.12548828125,
+    "drop_video": 16278.14111328125
+  },
+  "memory_metric_limit": "torch.cuda.max_memory_allocated is allocator-tracked, not physical VRAM; do not interpret as hardware VRAM use",
+  "limitations": [
+    "N=8 exploratory dev timing only; no broad speedup or accuracy claim.",
+    "Timing pools acquisition shards; environmental drift across the interruption may affect the comparison.",
+    "The historical full-vocabulary <=0.05 screen is reported separately; a post-result criterion revision removed it from the active gate. Current full-vocabulary maximum is not a pass under the historical screen.",
+    "Per-resume-shard timing summaries are descriptive only and must not be used for selection or inferential claims."
+  ]
+}

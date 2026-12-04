@@ -1,0 +1,76 @@
+{
+  "n_requested": 8,
+  "n_complete": 8,
+  "failures": 0,
+  "noop_minus_standard_seconds": {
+    "mean": -0.027152956994541455,
+    "bootstrap95": [
+      -0.08707604573537538,
+      0.021485792101884726
+    ]
+  },
+  "block_video_keys_minus_standard_seconds": {
+    "mean": 0.4581908176187426,
+    "bootstrap95": [
+      0.13293672929994502,
+      0.8438053118135936
+    ]
+  },
+  "drop_video_minus_standard_seconds": {
+    "mean": -0.59454462362919,
+    "bootstrap95": [
+      -0.6945618291210849,
+      -0.44484365898097167
+    ]
+  },
+  "mean_of_median_seconds": {
+    "standard": 1.69094634862995,
+    "noop": 1.6637933916354086,
+    "block_video_keys": 2.1491371662486927,
+    "drop_video": 1.09640172500076
+  },
+  "max_peak_allocated_mib": {
+    "standard": 17605.12548828125,
+    "noop": 17605.12548828125,
+    "block_video_keys": 17605.12548828125,
+    "drop_video": 16278.14111328125
+  },
+  "max_block_drop_margin_error": 0.011051177978515625,
+  "max_block_drop_full_vocab_logit_error": 0.066070556640625,
+  "same_answer": {
+    "drop_vs_block": 8,
+    "drop_vs_standard": 8
+  },
+  "correct": {
+    "standard": 3,
+    "noop": 3,
+    "block_video_keys": 3,
+    "drop_video": 3
+  },
+  "provenance": {
+    "source_sha256": "69dc9e164a3e8ef9eab314ddef44b1c516b16257cbd3656f9a43e4bc8c583bbe",
+    "source_shards": [
+      {
+        "sha256": "06f0ae3c5ece115c31c1a4753512ce4e5f9595c16b95c92676605bc54cdfd8f0",
+        "completed_rows": 5,
+        "script_sha256": "54e213f36675a3a956ea64fb1c6b3d364a5807521d9450da39e46e8a0c3c3b15"
+      },
+      {
+        "sha256": "b86d90474f8a52d902dc9d41dcf5796415b5c83e43c983194c5ac534913130e5",
+        "completed_rows": 3,
+        "script_sha256": "9dc3ae5cfacee33e5730948de102a71c21f25b75a10dc10be7cce6f267fa8f56"
+      }
+    ],
+    "split_sha256": "d8a689bf2f7702387e6aba08493b2b5469b2c13322e8aa85a58bb2955d521c6d",
+    "runtime": {
+      "torch": "2.11.0+cu128",
+      "transformers": "4.40.0",
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "precision": "bf16 model / fp32 lm_head"
+    },
+    "timing_scope": "CUDA synchronized wall time including hook setup, mask slicing, model forward, and drop-only full-logit scatter for Pllava outer loss compatibility; excludes CUDA empty_cache and data preparation",
+    "criterion_revision": "post-result revision before this frozen 8-video cohort; .05 full-vocabulary screen report-only, answer/margin<=.02/noop<=1e-4 gates unchanged",
+    "interruption": "5 videos before stop +3 after restart; original condition rotation retained"
+  }
+}
