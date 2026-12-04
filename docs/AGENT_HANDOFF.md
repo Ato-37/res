@@ -27,15 +27,13 @@
 ## 3. 次にやること（優先順）
 0. **まず読む: experiments/2026-12-04_codex_handoff_review.md**（Claude→Codex、中間発表の修正点一覧）。最重要: 本編にモデル名・データ名・元論文名がない／動作testは演技単位で独立でない（76/134本が開発と同じ演技の別カメラ。q2lは保たれ、v2qは弱い）。
 1. 上記の1章を反映し、10分で通し練習。
-2. 順序追試・ヘッド数掃引の完了後に結果を反映（同ファイル4章）。
+2. 停止中の順序追試・ヘッド数掃引を再開し、結果を反映（experiments/2026-12-04_codex_experiment_handoff.md）。
 3. 動画トークン削除は数値一致ゲート不合格で停止した経緯あり。0.05許容を緩めない。
 - 追加のヘッド・層探索を再開しない。GPUを使うときは1ジョブのみ。
 
 ## 4. 実行中ジョブ / 再開方法
-- **実行中（2026-12-04夜、Claude）**: systemd user `mtf-orderswap-dec04.service` が scripts/mtf_v2/queues/queue_order_swap_20261204.sh を実行（①固定testのq2l順序入れ替え追試 → 解析 → ②トークン削除8本）。出力 ~/external/mtf_v2/outputs/order_swap_20261204/。完走前に効果を読まない。再開は同じスクリプトを再実行（完了動画は飛ばす）。計画 experiments/2026-12-04_order_swap_test_plan.md。
-- **待機中**: `mtf-headcount-dec04.service`（上の完了後に開始）。q2l AA dev156で復元4・6〜10個、約1時間。出力 ~/external/mtf_v2/outputs/head_count_20261204/summary.json。計画 experiments/2026-12-04_head_count_sweep_plan.md。完了後にスライド11枚目（10個の影響）を差し替える。順序追試の結果は12・14・15・16枚目へ反映。デッキは10分発表向けに本編16＋補足12＋非表示2（20:42再構成。今後の予定は案で利用者確認待ち）。
-- 2026-12-04 17:01 JST確認: 固定test4条件は134/86/134/86すべて完了。元のmtf-followup-dec04.serviceは数値一致で失敗停止、本計測2/8本のまま。後続のmtf-drop-diagnosis-dec04.serviceは同じ失敗動画1本の層別診断を完了。差0.0552444を再現しscreening_pass=false。21層から保持状態差が存在し、bf16丸め仮説は未確定。診断フック付き秒数を速度成果にしない。現在GPUジョブなし、689MiB/1%。詳細は experiments/2026-12-04_token_drop_diagnosis.md。
-- 固定testの一括解析は17:26に実行済み（CPU）。現在実行中の研究ジョブはない。
+- **現在、実行中の研究ジョブはない（2026-12-04 21:13、利用者指示で停止）。** 順序追試: 動作134/134、場面78/86、解析前。トークン削除とヘッド数掃引は未開始。再開手順と完了後の作業: **experiments/2026-12-04_codex_experiment_handoff.md**。完走前に効果を読まない。
+- 固定test4条件（134/86/134/86）は完了し解析済み。以前のトークン削除は数値一致で失敗停止（experiments/2026-12-04_token_drop_diagnosis.md）。
 - PC が落ちることがある。全ジョブは再開可能。キューは `scripts/mtf_v2/queues/`(参照用コピー。`$HOME` 展開)と `~/external/mtf_v2/scripts/queue_*.sh`(原本)。再実行は `bash ~/external/mtf_v2/scripts/<queue>.sh`、各評価は `--done_from` / キャッシュ(`--out`)で途中から続く。
 - 再開前に: GPU が空き、`flow_*`/`queue_*` プロセスが無いことを確認(`handoff_check.sh`)。
 - 長時間ジョブは永続キューで実行。2026-12-04ユーザー指示で30分ごとの進捗報告へ変更。ローカル監視タイマーは設定済み。チャットへの自動送信ツールは現セッションにないため、通知は未設定。
