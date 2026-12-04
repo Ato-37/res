@@ -14,3 +14,10 @@ shape変化に伴うbf16丸め差は候補だが未確定。許容値を緩め�
 
 ## 再現コードと次
 `scripts/mtf_v2/diagnose_token_drop.py` の `--diagnose --skip 110 --n 1 --reps 1 --out <new-jsonl>` は実行済み診断に対応する。GPU使用とモデル/ローカルデータが必要。合成確認は `~/external/mtf-venv/bin/python scripts/mtf_v2/test_token_drop_synthetic.py`（CPUのみ）。元動画識別子・生データは公開しない。最小派生記録は results/mtf_token_drop_diagnosis_20261204.json。
+
+## 結果確認（2026-12-04夜、Claude、新しい推論なし）
+
+- 合格条件の食い違い：文章の計画（2026-12-04_video_token_drop_plan.md）は「同じ回答かつmargin差≤0.02 nat」。実行コードは実行前からこれに加えて全語彙logit最大差≤0.05（`--parity-atol`、metaに記録）を要求していた。完走2本と停止した1本はいずれもmargin差が0.003–0.009 natで、停止理由は追加の0.05条件のみ（0.0552）。停止本は回答index一致の判定を含む失敗レコードにmargin差だけが残る。閾値は変更せず、判定は不合格のまま。基準を改める場合は事後変更と明記し、別のdev動画で事前固定して測る。
+- 完走2本の秒数（各3反復の中央値）は標準1.24/1.21、削除0.66/0.64。2/8で打ち切りのため速度の結果として採用しない。
+- 計測の原本は`/tmp`のみだったため `~/external/mtf_v2/outputs/token_drop_20261204/` へ複製しbyte一致を確認（git管理外）。
+- `mtf-progress-dec04.timer`は全ジョブ終了後も30分ごとに記録を続けている（停止していない）。

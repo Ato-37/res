@@ -97,3 +97,5 @@
 - 2026-12-04 Claude: 固定test主解析の出力（Codexが実行、未記録）を独立再計算で確認して記録。中間発表スライドを直接修正（experiments/2026-12-04_slide_final_revision.md）。
 
 - 2026-12-04 Claude: 中間発表を再修正（表への置換、14枚目を8コマの切り出しに変更、表記統一）。詳細は experiments/2026-12-04_slide_final_revision.md。未決：Drive一時ファイル tmp_slide14_frames_20261204 の削除可否、通し練習、今後の予定の有無。
+
+- 2026-12-04 Claude: 直近結果を確認（新規推論なし）。動画トークン削除は文章計画の基準（回答一致・margin差0.02）とコードの追加基準（logit最大差0.05）が食い違う。判定は不合格のまま。原本は ~/external/mtf_v2/outputs/token_drop_20261204/ に退避。詳細 experiments/2026-12-04_token_drop_diagnosis.md。
