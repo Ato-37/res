@@ -1,0 +1,136 @@
+{
+  "schema": "token_drop_accuracy_v2_validated",
+  "equivalence_margin": 0.05,
+  "files": [
+    {
+      "name": "drop_AA_20261205_042219.jsonl",
+      "sha256": "5d708014616dde0af3971bfc6cf5876ddea1cd0341eac683cc30ab1d70c7890f"
+    },
+    {
+      "name": "drop_ST_20261205_044055.jsonl",
+      "sha256": "c58485af07f1c314b755cff03c29d148d3c9aae419ff13614bee9020af3e8fba"
+    }
+  ],
+  "tasks": {
+    "AA": {
+      "n": 134,
+      "correct_standard": 82,
+      "correct_drop": 82,
+      "difference_drop_minus_standard": 0.0,
+      "bootstrap90": [
+        0.0,
+        0.0
+      ],
+      "bootstrap95": [
+        0.0,
+        0.0
+      ],
+      "gained": 0,
+      "lost": 0,
+      "same_answer_drop_vs_standard": 134,
+      "analysis_role": "descriptive_only",
+      "max_standard_parity_abs_error": 5.960464477539063e-08
+    },
+    "ST": {
+      "n": 86,
+      "correct_standard": 52,
+      "correct_drop": 51,
+      "difference_drop_minus_standard": -0.011627906976744186,
+      "bootstrap90": [
+        -0.03488372093023256,
+        0.0
+      ],
+      "bootstrap95": [
+        -0.03488372093023256,
+        0.0
+      ],
+      "gained": 0,
+      "lost": 1,
+      "same_answer_drop_vs_standard": 85,
+      "analysis_role": "descriptive_only",
+      "max_standard_parity_abs_error": 5.960464477539063e-08
+    }
+  },
+  "runtime_model_provenance": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.40.0",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "model_config_sha256": "060f328ea5974b903985237d2dd59219642b388da30ea42bd44691561dc846a9",
+    "model_index_sha256": "73af906b5ac12aea6eddf104d482d2a50bca30b20d61ee9f6c5269d3427a6991",
+    "model_utils_sha256": "94eaace0fcb7e4872b93a99ab5e60973f48befa6784c3dc55cfaec7f48f3d37a"
+  },
+  "frozen_reference_aggregate_sha256": "58ef0d4166fa2e95aa1847a5da753f7f87bf6316087066b32f8ddeeb63395309",
+  "runner_sha256": "ad60fc6ee8bcfe2a901faa65c97e9546c517a4dfb87e94b8fd2670986120194c",
+  "old_reference_files": [
+    {
+      "name": "q2l_AA.jsonl",
+      "sha256": "6f713556407c2184ce5d89385e788479eb8958a8ea741289379c4c6df7454b51"
+    },
+    {
+      "name": "q2l_AA_resume20261204.jsonl",
+      "sha256": "47b018a1e757527203fe4602b18387ff3c5713b88e5922607395b4f3d1240420"
+    },
+    {
+      "name": "q2l_ST_resume20261204.jsonl",
+      "sha256": "6a23201a6881a3dd2bb5d9605ca2d66d60b150917b2faee6d540de3ac4c27d6a"
+    }
+  ],
+  "split_sha256": "d8a689bf2f7702387e6aba08493b2b5469b2c13322e8aa85a58bb2955d521c6d",
+  "analysis_script_sha256": "7e2989dda6741f2deb99d3d992e81a2923a5e49e5bb03eebbd5703b3f2e5e6d8",
+  "validation": "all 220 frozen test videos complete; exact metadata/schema/finite outputs; no duplicates; old references complete",
+  "pooled": {
+    "n": 220,
+    "correct_standard": 134,
+    "correct_drop": 133,
+    "difference_drop_minus_standard": -0.004545454545454545,
+    "bootstrap90": [
+      -0.013636363636363636,
+      0.0
+    ],
+    "bootstrap95": [
+      -0.013636363636363636,
+      0.0
+    ],
+    "gained": 0,
+    "lost": 1,
+    "mcnemar_exact_p": 1.0,
+    "same_answer_drop_vs_standard": 219,
+    "equivalent_within_margin": true
+  },
+  "drop_vs_block": {
+    "answers_differ": 0,
+    "max_margin_abs_error_nat": 0.02837371826171875,
+    "n_margin_abs_error_over_0_02": 3,
+    "max_option_logit_abs_diff_diagnostic": 0.13866806030273438,
+    "n_option_logit_abs_diff_over_0_02_diagnostic": 76
+  },
+  "abs_margin_shift_nat": {
+    "mean": 0.04572054689580744,
+    "median": 0.036457061767578125,
+    "p95": 0.11370983123779296,
+    "share_over_0.3": 0.0
+  },
+  "time": {
+    "mean_seconds": {
+      "standard": 1.3567816962405976,
+      "block_video_keys": 1.3996239666020054,
+      "drop_video": 0.6998659340487475
+    },
+    "median_seconds": {
+      "standard": 1.253282636986114,
+      "block_video_keys": 1.2899681859998964,
+      "drop_video": 0.6729227860050742
+    },
+    "drop_minus_standard_mean": -0.65691576219185,
+    "drop_minus_standard_bootstrap95": [
+      -0.7314984302149969,
+      -0.5975931518849195
+    ],
+    "median_paired_ratio_drop_over_standard": 0.5371604008527708
+  },
+  "max_peak_allocated_mib": {
+    "standard": 17724.048828125,
+    "block_video_keys": 17724.048828125,
+    "drop_video": 16360.55859375
+  }
+}

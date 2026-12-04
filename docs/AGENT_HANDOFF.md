@@ -10,8 +10,9 @@
 - 環境: Python `~/external/mtf-venv/bin/python`、公式コード `~/external/map-the-flow-fast`、分割 `scripts/mtf_v2/tvbench_split_v1.json`。出力 `~/external/mtf_v2/outputs/`、ログ `~/external/mtf_v2/logs/`(リポジトリ外・git 管理外)。
 
 ## 2. 現在の結論（2026-12-05更新。testとdevは各項目に明記）
+- **動画トークン削除test220完了**: 通常134→削除133正答、差−.455pt、90%CI[−1.364,0]ptで固定±5pt内。回答219/220一致。遮断/削除回答220/220一致だがmargin誤差>.02が3本（最大.02837）、完全一致ではない。通常1.3568→削除.6999秒、対応差−.6569[−.7315,−.5976]秒。WSL16GiB超allocatorの参考値、演技重複/test再利用。独立再計算一致。experiments/2026-12-05_token_drop_accuracy_result.md。
 - **固定順位ヘッド数dev156本完了**: k0〜10変更本数62,62,52,54,51,36,36,25,23,13,6／156。通常/full/5/10回答parity全件一致、全k tie0、独立監査一致。最小性の主張なし。11とnotesへ反映。experiments/2026-12-05_head_count_result.md。
-- **動画トークン削除dev8本完了**: 各3反復、通常/削除の回答24/24一致、正答3/8。通常1.690946秒→削除1.096402秒、対応差−.594545[−.694562,−.444844]秒、約35.2%短縮（N8探索、5+3中断跨ぎ）。選択肢差誤差.01105nat、全語彙差.06607は旧.05基準を超過。事後改訂前の不合格は維持。一般精度維持は未確認。
+- **動画トークン削除dev8本完了**: 各3反復、通常/削除の回答24/24一致、正答3/8。通常1.690946秒→削除1.096402秒、対応差−.594545[−.694562,−.444844]秒、約35.2%短縮（N8探索、5+3中断跨ぎ）。選択肢差誤差.01105nat、全語彙差.06607は旧.05基準を超過。事後改訂前の不合格は維持。当時は一般精度維持未確認、後続test220結果は上記。
 - **順序追試完了**: q2l AA134/ST86、重複・失敗0、独立実装監査一致。入替順Yは+1.941[1.723,2.162]/+1.123[.946,1.318]nat、Holm2両方p<.001。回答変更55→7/134、23→9/86。意味判断回復と位置バイアス打消しは識別できず、元test再利用・AA演技重複の限界維持。experiments/2026-12-05_order_swap_followup.md。
 - **固定testの主解析は完了**（4条件とも上位10の復元が同層無作為より通常のロジット差に近い。q2l AA 1.599 [1.410,1.791] nat、q2l ST 1.397、v2q AA 0.238（小）、v2q ST 0.686、全てHolm p<.05）。Claudeが独立再計算で一致を確認。詳細 experiments/2026-12-04_heldout_primary_analysis.md、集計 results/mtf_heldout_primary_20261204.json。再解析・条件変更はしない。
 - 中間発表は本編16＋補足15＋参考文献1＋非表示2の34ページ（12/5修正中）。モデル名・TVBench・Map the Flow、演技重複、位置群の限界を本編に明記。順序追試は12/14/15/16と補足30、トークン削除は補足31/32。最終描画はheadcount完走後。
@@ -30,14 +31,14 @@
 ## 3. 次にやること（優先順）
 0. **まず読む: experiments/2026-12-04_codex_handoff_review.md**（Claude→Codex、中間発表の修正点一覧）。最重要: 本編にモデル名・データ名・元論文名がない／動作testは演技単位で独立でない（76/134本が開発と同じ演技の別カメラ。q2lは保たれ、v2qは弱い）。
 1. 10分の通し練習。スライドは12/5にClaudeが全34ページを監査・修正済み（experiments/2026-12-05_slide_audit_claude.md）。参考文献は32枚目、演技重複28、順序追試29、トークン削除30/31。発表者ノートが台本の正本。
-2. 16枚目の次の案3件は利用者の確認待ち（未実施）。トークン削除の精度比較は利用者に提案中で未実施（基準を事前固定してから）。
+2. 16枚目の案①③は未実施。②注意量対照は利用者の追加実験指示で固定しキュー待ち。トークン削除の固定test220は完走・監査済み、補足へ反映中。
 3. トークン削除8/8・全反復完了。旧.05全語彙基準は今回も超過、12/4事後改訂の回答/選択肢差基準のみPASSと区別。速度はN8探索、詳細experiments/2026-12-05_token_drop_result.md。今回結果後の基準変更は禁止。
 - 追加のヘッド・層探索を再開しない。GPUを使うときは1ジョブのみ。
 
 ## 4. 実行中ジョブ / 再開方法
 - **2026-12-05 Claude開始: systemd user `mtf-n8-dec05.service`**（scripts/mtf_v2/queues/queue_n8_reinforce_20261205.sh）。順に ①トークン削除test220本 ②q2l速度dev156本 ③注意量対照test4セル。見込み約2時間。出力 ~/external/mtf_v2/outputs/{token_drop_acc_20261205,attention_control_20261205}/。計画: experiments/2026-12-05_token_drop_accuracy_plan.md、2026-12-05_attention_control_plan.md。途中の効果は読まない。再開は同じキューを再実行（削除と対照は完了分を飛ばす。q2l速度は最初から）。
-- **現在、実行中の研究ジョブはない（2026-12-05、Claude確認）。** resumeキューは正常終了。以下の稼働・停止の記録は履歴。
-- **現在実行中の研究ジョブなし（2026-12-05 01:45確認）**。mtf-resume-dec05.serviceは全キュー正常終了、ExecMainStatus0、inactive/dead、GPU compute process0。
+- **05:02 JST Codex確認**: mtf-n8-dec05.service active、GPUはq2l速度dev156のみPID1287696。token220は完走・独立監査済み。後続注意量対照は検証修復を準備、結果未閲覧。以下の停止記録は履歴。
+- **履歴: 2026-12-05 01:45には実行中ジョブなし**。mtf-resume-dec05.serviceは全キュー正常終了、ExecMainStatus0、inactive/dead、GPU compute process0。
 - 順序追試AA134/ST86、token削除8/8、head-count156/156は完走・独立監査・集計公開済み。再推論しない。追加のヘッド・層探索を開始しない。
 - 残作業はSlides全34ページの標準描画画像を目視監査して必要修正、最終レビュー記録とcommit/push。作業ファイル /tmp/mtf-slides-dec05/output.json（revision WTyHNGLbrpnqsg）、output-design.json、renders/。数字とnotesの反映は完了、構造チェック0。まだ全画像監査完了とは言わない。
 - /tmp/mtf-slides-dec05/には図の生成/再現と監査の作業ファイル。コードはscripts/mtf_v2、集計はresults、台本はdocs/thesis_talk_track_20261205.mdへ保存。API応答には署名付きURLと画像参照があるのでGitへ収録しない。
@@ -131,3 +132,5 @@
 - 2026-12-05 Codex 04:39 JST: 再開後の新計画とmtf-n8-dec05稼働を確認。新loop効果未閲覧。token解析器の0.02対象を計画通りmargin誤差へ修復、全220先行完全性/metadata/有限値検証と5人工テスト・独立監査PASS。GPU runner/queueは変更なし。注意量対照の検証修復を別担当が準備。Slides最新34画像を確認し本文を一部明確化。詳細experiments/2026-12-05_reinforcement_validation_repair.md。
 
 - 2026-12-05 Codex: token大標本の旧参照を公開済み主解析artifactの固定SHAとraw入力SHAへ照合する検証も追加、人工テスト6件PASS。新loop効果は未閲覧。
+
+- 2026-12-05 Codex 05:08 JST: token削除test220完走・旧baseline parity・独立集計一致を確認。−.455pt/90%CI固定±5pt内だが遮断とのmargin誤差>.02が3本。集計のみ公開。q2l速度156本を単一GPUで継続。詳細experiments/2026-12-05_token_drop_accuracy_result.md。
