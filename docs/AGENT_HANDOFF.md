@@ -9,7 +9,8 @@
 - 作業ブランチ: `local-mtf-5070ti-20261121`、worktree `~/res_mtf_local`。計画と結果の正本: `experiments/2026-11-18_new_research_plan_map_the_flow.md`。
 - 環境: Python `~/external/mtf-venv/bin/python`、公式コード `~/external/map-the-flow-fast`、分割 `scripts/mtf_v2/tvbench_split_v1.json`。出力 `~/external/mtf_v2/outputs/`、ログ `~/external/mtf_v2/logs/`(リポジトリ外・git 管理外)。
 
-## 2. 現在の結論（2026-12-04更新。下記数値はlocal・dev・探索）
+## 2. 現在の結論（2026-12-05更新。testとdevは各項目に明記）
+- **順序追試完了**: q2l AA134/ST86、重複・失敗0、独立実装監査一致。入替順Yは+1.941[1.723,2.162]/+1.123[.946,1.318]nat、Holm2両方p<.001。回答変更55→7/134、23→9/86。意味判断回復と位置バイアス打消しは識別できず、元test再利用・AA演技重複の限界維持。experiments/2026-12-05_order_swap_followup.md。
 - **固定testの主解析は完了**（4条件とも上位10の復元が同層無作為より通常のロジット差に近い。q2l AA 1.599 [1.410,1.791] nat、q2l ST 1.397、v2q AA 0.238（小）、v2q ST 0.686、全てHolm p<.05）。Claudeが独立再計算で一致を確認。詳細 experiments/2026-12-04_heldout_primary_analysis.md、集計 results/mtf_heldout_primary_20261204.json。再解析・条件変更はしない。
 - 中間発表は本編22＋補足9＋参考文献の32枚（2026-12-04夜に再構成。旧: 本編25＋補足6）。以前の記述: 32枚（2026-12-04 Claude修正、experiments/2026-12-04_slide_final_revision.md）。通常回答への復元と正答数を区別、全画像点検。厳しい自己評価は docs/slide_review_alignment_20261204.md。32枚版の詳細は experiments/2026-12-04_slide_expanded_review.md。
 - 以下は既存開発結果の記録。独立testの証拠ではない。
@@ -27,7 +28,7 @@
 ## 3. 次にやること（優先順）
 0. **まず読む: experiments/2026-12-04_codex_handoff_review.md**（Claude→Codex、中間発表の修正点一覧）。最重要: 本編にモデル名・データ名・元論文名がない／動作testは演技単位で独立でない（76/134本が開発と同じ演技の別カメラ。q2lは保たれ、v2qは弱い）。
 1. 上記の1章を反映し、10分で通し練習。
-2. 停止中の順序追試・ヘッド数掃引を再開し、結果を反映（experiments/2026-12-04_codex_experiment_handoff.md）。
+2. 順序追試の結果を本編12/14/15/16と補足30へ反映済み。稼働中headcountは完走・parity後に11へ反映し、全32ページ画像を確認。
 3. 動画トークン削除は数値一致ゲート不合格で停止した経緯あり。0.05許容を緩めない。
 - 追加のヘッド・層探索を再開しない。GPUを使うときは1ジョブのみ。
 
@@ -116,3 +117,5 @@
 - 2026-12-04 Codex 23:30 JST: 全実験停止指示を実行。orderswap/headcountサービス停止、実験・待機キュープロセスおよびGPU compute processがないことを確認。再開は新たな利用者指示まで禁止。詳細 experiments/2026-12-04_all_experiments_stopped_2330.md。
 
 - 2026-12-05 Codex 00:57 JST: 再開指示を受け停止出力とCUDAを確認。token再開のみのコード変更をCPUテスト・独立監査、旧5本を保持する新規shard方式で残り3本、続けて既存順位のヘッド数実験を準備。閾値・指標・順位は変更しない。詳細experiments/2026-12-05_experiment_resume.md。
+
+- 2026-12-05 Codex 01:04 JST: 順序追試AA134/ST86の完全性と独立再計算一致を記録、集計のみ公開。Slides12/14/15/16と補足30へ反映、13の位置群/指標混同を修正。最終描画監査はheadcount完走後。
