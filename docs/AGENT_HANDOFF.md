@@ -28,7 +28,7 @@
 - 指示待ちの間は「最小ヘッド集合」の話題を自分の判断で進めてよい(ユーザー許可済み)。
 
 ## 4. 実行中ジョブ / 再開方法
-- 現在実行中: systemd user `mtf-followup-dec04.service`、supervisor `/tmp/mtf-token-drop-20261204/supervisor.py`。04:33 JSTでq2l AA134完了、q2l ST77/86（実プロセスPID954688確認済み）、後続v2q AA134→ST86→動画トークン削除。新規出力 *_resume20261204.jsonl/log。旧35本と残99本は保持。途中効果は見ず完了・障害だけ監視。確認は `systemctl --user status mtf-followup-dec04.service` と `python3 /tmp/mtf-token-drop-20261204/progress.py`。停止時は現GPUプロセスとsupervisorサービスの両方を止める。
+- 2026-12-04 15:57 JST確認: 固定test4条件は134/86/134/86すべて完了、check_predecessor.pyも通過。systemd `mtf-followup-dec04.service`は07:17:23に失敗停止。動画トークン削除はsmoke1本完了、本計測2/8本成功、3本目のfull-vocabulary logit差0.0552444が既定0.05を超過して停止（マージン差0.00344467）。元出力を保持し、閾値を緩めず数値差の診断を次に行う。現在GPUは空き（15:55頃0%、683MiB）。test途中効果は読んでいない。testは完走したため次は固定済み主解析の一括集計。
 - PC が落ちることがある。全ジョブは再開可能。キューは `scripts/mtf_v2/queues/`(参照用コピー。`$HOME` 展開)と `~/external/mtf_v2/scripts/queue_*.sh`(原本)。再実行は `bash ~/external/mtf_v2/scripts/<queue>.sh`、各評価は `--done_from` / キャッシュ(`--out`)で途中から続く。
 - 再開前に: GPU が空き、`flow_*`/`queue_*` プロセスが無いことを確認(`handoff_check.sh`)。
 - 長時間ジョブは永続キューで実行。2026-12-04ユーザー指示で30分ごとの進捗報告へ変更。ローカル監視タイマーは設定済み。チャットへの自動送信ツールは現セッションにないため、通知は未設定。
@@ -39,7 +39,7 @@
 - 禁止: force-push、hard reset、生動画・注釈アーカイブ・重み・認証情報・個人情報のコミット、未実行の結果を実行済みと報告すること。メールアドレス等は外部サービスへ送らない。
 - ゲートは `ASSUMED-CLEARED (pending user confirmation)` とログに残して進める。
 - コミット末尾: `Co-Authored-By: <agent 名> <noreply@...>`(Claude は Claude Sonnet 5.5 の行)。
-- 返答は簡潔な日本語。ユーザーが「監査が消費する」と指摘したため、定期監査・定期 cron 報告はしない。
+- 返答は簡潔な日本語。最新のユーザー指示は30分ごとの進捗報告。ローカルの記録とユーザーへの配信を区別し、未設定のチャット配信を設定済みと称さない。不要な定期監査は行わない。
 
 ## 6. 過去に訂正した誤り(同じ誤りを繰り返さない)
 - 「Bへの偏り」は位置の偏り(2番目)だった。「遮断しても精度が落ちない」は選択肢順固定の見かけだった。
@@ -82,3 +82,5 @@
 - 2026-12-04 Codex: 白黒化は過剰として訂正。参考デッキ1YO6t8Y4Z8FTrKrtwI_4H3VI_ElKiuOCiv3UB1cDRH2sの実画像から、青=復元/情報伝達、赤=遮断/誤答、灰=対照の役割へ調整。元テンプレートの下部罫線・ロゴを覆っていた白図形を削除し、中央見出しの書式を復元。グラフは同じ保存値から再生成。
 
 - 2026-12-04 Codex 04:37 JST: goalに沿ってスライドを再改善。図のはみ出し・白背景による文字欠け・注記と罫線の衝突を修正。モデル条件・ヘッド定義・原論文出所を補完し、全15ノートに要点と想定質問を記載。最終revision hXa-fr2Ez--1hAを全画像・独立視覚/科学監査で確認。回答変更数と主解析4区間を再計算し一致、6図を再生成して画素一致。詳細はexperiments/2026-12-04_slide_quality_review.md。testはq2lST進行中、未完了効果を資料へ流用せず。
+
+- 2026-12-04 Codex 15:57 JST: 定期報告がローカル記録のみでチャットへ未配信だったことを確認。監視がtoken_drop_queuedを常にtrueとする欠陥を修正し、systemdの実状態・失敗・成功件数・未設定の配信を表示。test全4条件完了、後続token-dropは07:17に数値一致ゲートで停止していた。監視CPU回帰チェック実施。詳細はexperiments/2026-12-04_reporting_failure.md。
