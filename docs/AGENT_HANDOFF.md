@@ -95,3 +95,5 @@
 - 2026-12-04 Codex 17:21 JST: test効果の閲覧前に事前規定の解析器を実装・独立監査GO。未規定のbootstrap詳細/tie処理を解析時固定として明記。統計効果は未計算のままコードと計画を先に共有。
 
 - 2026-12-04 Claude: 固定test主解析の出力（Codexが実行、未記録）を独立再計算で確認して記録。中間発表スライドを直接修正（experiments/2026-12-04_slide_final_revision.md）。
+
+- 2026-12-04 Claude: 中間発表を再修正（表への置換、14枚目を8コマの切り出しに変更、表記統一）。詳細は experiments/2026-12-04_slide_final_revision.md。未決：Drive一時ファイル tmp_slide14_frames_20261204 の削除可否、通し練習、今後の予定の有無。
