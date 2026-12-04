@@ -16,7 +16,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True); ap.add_argument("--split", required=True); ap.add_argument("--part", choices=["dev"], default="dev")
 ap.add_argument("--n_per_task", type=int, default=0); ap.add_argument("--skip_n", type=int, default=30)
 ap.add_argument("--mode", choices=["knock", "attn"], required=True); ap.add_argument("--select", required=True); ap.add_argument("--task", required=True)
-ap.add_argument("--n_random", type=int, default=10); ap.add_argument("--rand_seed", type=int, default=777); ap.add_argument("--done_from", default="")
+ap.add_argument("--n_random", type=int, default=10); ap.add_argument("--ks", default="", help="comma list: run only full + restore_top{k} (head-count sweep)"); ap.add_argument("--rand_seed", type=int, default=777); ap.add_argument("--done_from", default="")
 ap.add_argument("--model_path", default=os.path.expanduser(os.environ.get("MTF_MODEL_PATH", "~/external/models/LLaVA-NeXT-7B-Video-FT"))); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--fp32_readout", action="store_true")
 a = ap.parse_args()
 if os.path.exists(a.out): raise SystemExit(f"exists {a.out}")
@@ -77,7 +77,10 @@ universe = [(l, h) for l in RANGES[path] for h in range(H)]
 def restore(S): return [x for x in universe if x not in set(S)]
 conds = [("full", universe)] + [(f"restore_top{k}", restore(top[:k])) for k in (1, 2, 3, 5, 10)] + [(f"restore_lm{i}", restore(S)) for i, S in enumerate(lm)] \
       + [("block_top10", top)] + [(f"block_lm{i}", S) for i, S in enumerate(lm)]
-meta = {"script": "flow_head_char.py", "mode": a.mode, "pair": key, "task": task, "skip_n": a.skip_n, "n_per_task": a.n_per_task, "top": top, "lm_sets": lm, "rand_seed": a.rand_seed,
+if a.ks:  # head-count sweep: same ranking, no random or block-only controls
+    ks = [int(k) for k in a.ks.split(",")]; assert all(0 < k <= len(top) for k in ks)
+    conds = [("full", universe)] + [(f"restore_top{k}", restore(top[:k])) for k in ks]
+meta = {"script": "flow_head_char.py", "ks": a.ks, "mode": a.mode, "pair": key, "task": task, "skip_n": a.skip_n, "n_per_task": a.n_per_task, "top": top, "lm_sets": lm, "rand_seed": a.rand_seed,
         "split_sha256": hashlib.sha256(open(a.split, "rb").read()).hexdigest(), "host": __import__("socket").gethostname(), "torch": torch.__version__, "gpu": torch.cuda.get_device_name(0), "readout": "fp32_lm_head" if a.fp32_readout else "bf16"}
 done = set()
 for f in [x for x in a.done_from.split(",") if x]:
