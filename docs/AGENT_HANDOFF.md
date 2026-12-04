@@ -33,6 +33,7 @@
 
 ## 4. 実行中ジョブ / 再開方法
 - **実行中（2026-12-04夜、Claude）**: systemd user `mtf-orderswap-dec04.service` が scripts/mtf_v2/queues/queue_order_swap_20261204.sh を実行（①固定testのq2l順序入れ替え追試 → 解析 → ②トークン削除8本）。出力 ~/external/mtf_v2/outputs/order_swap_20261204/。完走前に効果を読まない。再開は同じスクリプトを再実行（完了動画は飛ばす）。計画 experiments/2026-12-04_order_swap_test_plan.md。
+- **待機中**: `mtf-headcount-dec04.service`（上の完了後に開始）。q2l AA dev156で復元4・6〜10個、約1時間。出力 ~/external/mtf_v2/outputs/head_count_20261204/summary.json。計画 experiments/2026-12-04_head_count_sweep_plan.md。完了後にスライド12枚目を差し替える。デッキは31枚（旧「注意ヘッドとは」削除）。
 - 2026-12-04 17:01 JST確認: 固定test4条件は134/86/134/86すべて完了。元のmtf-followup-dec04.serviceは数値一致で失敗停止、本計測2/8本のまま。後続のmtf-drop-diagnosis-dec04.serviceは同じ失敗動画1本の層別診断を完了。差0.0552444を再現しscreening_pass=false。21層から保持状態差が存在し、bf16丸め仮説は未確定。診断フック付き秒数を速度成果にしない。現在GPUジョブなし、689MiB/1%。詳細は experiments/2026-12-04_token_drop_diagnosis.md。
 - 固定testの一括解析は17:26に実行済み（CPU）。現在実行中の研究ジョブはない。
 - PC が落ちることがある。全ジョブは再開可能。キューは `scripts/mtf_v2/queues/`(参照用コピー。`$HOME` 展開)と `~/external/mtf_v2/scripts/queue_*.sh`(原本)。再実行は `bash ~/external/mtf_v2/scripts/<queue>.sh`、各評価は `--done_from` / キャッシュ(`--out`)で途中から続く。
