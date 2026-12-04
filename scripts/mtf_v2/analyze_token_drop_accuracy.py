@@ -6,7 +6,8 @@ Usage: analyze_token_drop_accuracy.py --new_dir DIR --old_dir <heldout dir> --ou
 import argparse, glob, hashlib, json, pathlib, re
 import numpy as np
 from scipy import stats
-from analyze_frozen_heldout import TEST_NAMES, read_jsonl, video_boot_ci
+from analyze_frozen_heldout import video_boot_ci
+from token_accuracy_validation import load_complete, digest, numerical_consistency
 
 MARGIN = 0.05
 PARITY_ATOL = 0.01
@@ -39,36 +40,36 @@ def main():
     ap.add_argument("--out", type=pathlib.Path, required=True)
     a = ap.parse_args()
     repo = pathlib.Path(__file__).resolve().parents[2]
-    split = json.loads((repo / "scripts/mtf_v2/tvbench_split_v1.json").read_text())["tasks"]
-    out = {"schema": "token_drop_accuracy_v1", "equivalence_margin": MARGIN, "files": [], "tasks": {}}
+    split_path = repo / "scripts/mtf_v2/tvbench_split_v1.json"
+    model_dir = pathlib.Path.home() / "external/models/LLaVA-NeXT-7B-Video-FT"
+    model_code = pathlib.Path.home() / "external/map-the-flow-fast/tasks/eval/model_utils.py"
+    hashes = {"model_config_sha256": digest(model_dir / "config.json"),
+              "model_index_sha256": digest(model_dir / "model.safetensors.index.json"),
+              "model_utils_sha256": digest(model_code)}
+    complete = load_complete(a.new_dir, a.old_dir, split_path, hashes, digest(pathlib.Path(__file__).with_name("flow_token_drop_accuracy.py")))
+    out = {"schema": "token_drop_accuracy_v2_validated", "equivalence_margin": MARGIN, "files": [], "tasks": {},
+           "runtime_model_provenance": complete["AA"]["runtime_model_provenance"],
+           "runner_sha256": digest(pathlib.Path(__file__).with_name("flow_token_drop_accuracy.py")),
+           "old_reference_files": [f for d in complete.values() for f in d["old_files"]],
+           "split_sha256": digest(split_path), "analysis_script_sha256": digest(pathlib.Path(__file__)),
+           "validation": "all 220 frozen test videos complete; exact metadata/schema/finite outputs; no duplicates; old references complete"}
     pooled = []
-    for short, task, label in (("AA", "Action Antonym", "q2l-AA"), ("ST", "Scene Transition", "q2l-ST")):
-        rows = {}
-        for f in sorted(glob.glob(str(a.new_dir / f"drop_{short}_*.jsonl"))):
-            meta, body = read_jsonl(pathlib.Path(f))
-            if meta["task"] != task or meta["part"] != "test" or meta["skip"] != 0:
-                raise SystemExit("metadata mismatch")
-            out["files"].append({"name": pathlib.Path(f).name, "sha256": hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest()})
-            for r in body:
-                if r["video"] in rows:
-                    raise SystemExit("duplicate video")
-                rows[r["video"]] = r
-        if set(rows) != set(split[task]["test"]):
-            raise SystemExit(f"{short}: incomplete cohort {len(rows)}/{len(split[task]['test'])}")
-        old = {r["video"]: r for name in TEST_NAMES[label] for r in read_jsonl(a.old_dir / name)[1]}
+    for short, task in (("AA", "Action Antonym"), ("ST", "Scene Transition")):
+        rows, old = complete[short]["new"], complete[short]["old"]
+        out["files"] += complete[short]["files"]
         parity = max(abs(r["conditions"]["standard"]["margin"] - old[v]["base_margin"]) for v, r in rows.items())
         if parity > PARITY_ATOL:
             raise SystemExit(f"{short}: standard margin parity failure {parity}")
         body = [rows[v] for v in sorted(rows)]
         pooled += body
-        out["tasks"][short] = dict(accuracy(body), max_standard_parity_abs_error=float(parity))
+        task_result = accuracy(body)
+        task_result.pop("mcnemar_exact_p")  # Task breakdown was fixed as descriptive, not extra tests.
+        out["tasks"][short] = dict(task_result, analysis_role="descriptive_only", max_standard_parity_abs_error=float(parity))
     out["pooled"] = accuracy(pooled)
     lo, hi = out["pooled"]["bootstrap90"]
     out["pooled"]["equivalent_within_margin"] = bool(lo > -MARGIN and hi < MARGIN)
     # numerical check: removal must reproduce blocking the same keys
-    optdiff = [max(abs(x - y) for x, y in zip(r["conditions"]["drop_video"]["option_logits"], r["conditions"]["block_video_keys"]["option_logits"])) for r in pooled]
-    out["drop_vs_block"] = {"answers_differ": int(sum(r["conditions"]["drop_video"]["answer_index"] != r["conditions"]["block_video_keys"]["answer_index"] for r in pooled)),
-                            "max_option_logit_diff": float(max(optdiff)), "n_over_0.02": int(sum(v > 0.02 for v in optdiff))}
+    out["drop_vs_block"] = numerical_consistency(pooled)
     shift = np.array([abs(r["conditions"]["drop_video"]["margin"] - r["conditions"]["standard"]["margin"]) for r in pooled])
     out["abs_margin_shift_nat"] = {"mean": float(shift.mean()), "median": float(np.median(shift)), "p95": float(np.quantile(shift, .95)), "share_over_0.3": float((shift > .3).mean())}
     sec = {c: np.array([r["conditions"][c]["seconds"] for r in pooled]) for c in ("standard", "block_video_keys", "drop_video")}

@@ -127,3 +127,5 @@
 - 2026-12-05 Codex 01:45 JST: head-count156/156完走、通常/full/top5/top10回答一致・全tie0、独立監査一致。11へ全kを反映、集計公開。全実験キュー正常終了。全34ページ画像監査を実行中。
 - 2026-12-05 Claude: 全34ページを監査し修正（画像はみ出し・重なり・平易化・順序）。詳細 experiments/2026-12-05_slide_audit_claude.md。
 - 2026-12-05 Claude: ユーザー指示でN=8の2件の本数拡大と注意量対照を事前固定して開始。
+
+- 2026-12-05 Codex 04:39 JST: 再開後の新計画とmtf-n8-dec05稼働を確認。新loop効果未閲覧。token解析器の0.02対象を計画通りmargin誤差へ修復、全220先行完全性/metadata/有限値検証と5人工テスト・独立監査PASS。GPU runner/queueは変更なし。注意量対照の検証修復を別担当が準備。Slides最新34画像を確認し本文を一部明確化。詳細experiments/2026-12-05_reinforcement_validation_repair.md。
