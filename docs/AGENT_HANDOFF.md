@@ -125,3 +125,5 @@
 - 2026-12-05 Codex 01:11 JST: token削除8本×3反復の完走・全反復ゲートと独立再計算を確認。旧全語彙基準超過を明記し、集計とコードを公開。補足31/32へ方法/時間/限界を反映。headcountは単一GPUで継続、途中効果は未閲覧。
 
 - 2026-12-05 Codex 01:28 JST: head-count95/156、途中効果未読。モデル3shard現在bytesをローカルdownload etagと照合一致（過去run/remote由来の独立保証ではない）。Slides34ページの最終11更新/全画像監査が残る。作業ファイルと次手順はexperiments/2026-12-05_experiment_resume.md末尾。
+
+- 2026-12-05 Codex 01:37 JST: Knockout図の因果対角blockを修復、独立監査で方向/10セル一致。Slides5を更新。head-countは未完、効果未読を維持。

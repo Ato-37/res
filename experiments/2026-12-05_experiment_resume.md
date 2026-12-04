@@ -39,3 +39,7 @@ Slidesは34ページ（本編16）へ反映中。順序追試は12/14/15/16/補�
 作業ファイルは /tmp/mtf-slides-dec05/。source.jsonは31枚の編集前snapshot、clone/追加後の最終取得はまだ。build_head_figure.py とbuild_talk_track.pyは完走summaryとparityを要求するため未実行。head-count後11を更新し、最後に全34枚のfresh read/parse/check/render、rootと独立画像監査。最終化前のスライド途中画像を成果物扱いしない。
 
 現在のモデル重み3shard（計約13.16GiB）をSHA256で読み、ローカルHugging Face download metadataの各etagと一致、3shard同じ記録commitを確認。config/index hashは現token実験metaと照合する。これは現在のローカルbytesとローカル記録の一致であり、remote metadataはfetchしておらず、過去runのin-memory weightsの遡及証明ではない。重みは公開せずハッシュ集計のみ results/mtf_current_checkpoint_hashes_20261205.json。監査コードaudit_checkpoint_files.py。
+
+## 01:37 JSTの図の修復
+
+厳格チェックで旧Knockout図が質問同士を一律の因果遮断に見せる誤りを発見。動画/質問区分内は上三角のみ灰、単一末尾のself-edge白、q2lだけ赤−∞へ修正。右320セルの青10個は凍結選抜JSONを読み描画。因果方向とセル位置を別agentが独立監査し一致。native本文で行=受け手/列=送り手を明示。build_causal_mask_slide_figure.pyのmatplotlib図を5枚目の既存画像スロットへ置換し、テンプレートを保持。全体レイアウトの最終描画はhead-count後。
