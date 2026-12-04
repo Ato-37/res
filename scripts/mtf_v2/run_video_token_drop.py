@@ -17,6 +17,8 @@ import sys
 import time
 from pathlib import Path
 
+from token_drop_resume import load_done
+
 import torch
 import torch.nn.functional as F
 
@@ -97,6 +99,7 @@ def install_intervention(layers, mode, keep, video, n_tokens, first_layer):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--done-from", default="", help="Comma-separated validated completed shards from the same frozen cohort")
     parser.add_argument("--n", type=int, default=8)
     parser.add_argument("--reps", type=int, default=3)
     parser.add_argument("--skip", type=int, default=108)
@@ -113,6 +116,19 @@ def main():
     videos = dev[args.skip:args.skip + args.n]
     if len(videos) != args.n or len(set(videos)) != args.n:
         raise RuntimeError("Requested dev cohort unavailable or duplicated")
+    resume_expected = {
+        "script":"token_drop_after_layer20", "task":args.task, "part":"dev",
+        "skip":args.skip, "n":args.n, "reps":args.reps, "seed":0,
+        "conditions":list(conditions), "first_pruned_layer_zero_based":first_layer,
+        "position_ids":"original retained positions", "frames":8, "pooling":[8,12,12],
+        "cache":False, "precision":"bf16 model / fp32 lm_head",
+        "torch":torch.__version__, "transformers":__import__("transformers").__version__,
+        "cuda":torch.version.cuda, "gpu":torch.cuda.get_device_name(),
+        "split_sha256":sha256(split_path), "model_config_sha256":sha256(model_path/"config.json"),
+        "model_index_sha256":sha256(model_path/"model.safetensors.index.json"),
+        "model_utils_sha256":sha256(CODE/"tasks/eval/model_utils.py"), "parity_atol":args.parity_atol,
+    }
+    done, resume_sources = load_done([path for path in args.done_from.split(",") if path], resume_expected)
     with args.out.open("x") as output:
         clear_file_cache()
         model, processor, dataset = load_model_and_dataset(
@@ -144,11 +160,14 @@ def main():
             "model_index_sha256":sha256(model_path/"model.safetensors.index.json"),
             "model_utils_sha256":sha256(CODE/"tasks/eval/model_utils.py"),
             "parity_atol":args.parity_atol,
+            "resume_sources":resume_sources, "resume_validation":"same frozen cohort/config; skip completed rows only; original row_index retained",
             "timing":"CUDA synchronized wall time including hook setup, mask slicing, model forward, and drop-only full-logit scatter for Pllava outer loss compatibility; excludes CUDA empty_cache and data preparation",
         }
         output.write(json.dumps({"meta":metadata})+"\n"); output.flush()
 
         for row_index, video_id in enumerate(videos):
+            if args.skip+row_index+1 in done:
+                continue
             clear_file_cache()
             example = dataset[indices[video_id]]
             letters = list("ABCD"[:len(example["false_options"])+1])
