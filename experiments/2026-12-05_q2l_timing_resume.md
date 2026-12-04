@@ -1,0 +1,9 @@
+# q2l速度156本：WSL再起動後の安全な再開
+
+2026-12-05 Codex、05:16 JST。固定計画: experiments/2026-12-05_token_drop_accuracy_plan.md B。12/5 05:07:47 JSTにWSLが再起動し、元の一時systemdサービスが消失。GPUプロセスなし、RAM available約19GiB、disk空き757GiBを個別昇格で確認。原因は再起動そのものまで確認、再起動の起因は未特定。
+
+元出力はmetadata＋95本の完全な行（元動画番号31–125）と切れた末尾1行。切れた行は解析へ入れず、元ファイルを保存。途中の時間・効果は集計せず、新規実験基準も変更しない。元shard SHAと原計画のsplit・selection・runtime metadataを照合するresume-onlyコードを追加。動画番号126から元のcohort index95–155の61本だけを、新規排他的shardに書く。条件順回転は元のiを使い、最初の動画だけのwarmupを重複しない。
+
+対象コード: scripts/mtf_v2/flow_q2l_timing.py, q2l_timing_resume.py, test_q2l_timing_resume.py。CPU人工テスト7件とpy_compile通過、独立監査で元index・条件回転・末尾切断・重複/欠損拒否を確認。GPU実行はこのログ時点では未開始。
+
+見込み: 残61本×4条件=244計測forward、ロードを含め約10–15分。GPUは1ジョブ。完走後、両shardのmetadata/件数/失敗/有限値/no-op parity/全156覆盖を検証し、効果を読む。その後に固定済み注意量対照を始める。

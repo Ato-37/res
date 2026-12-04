@@ -11,6 +11,7 @@ import sys
 import time
 from collections import defaultdict
 from pathlib import Path
+from q2l_timing_resume import inspect_source, remaining_indices, same_json_metadata
 
 import torch
 from torch.nn import functional as F
@@ -29,6 +30,8 @@ parser.add_argument("--out", type=Path, required=True)
 parser.add_argument("--n", type=int, required=True)
 parser.add_argument("--reps", type=int, required=True)
 parser.add_argument("--skip", type=int, default=None, help="dev position of the first video")
+parser.add_argument("--resume-from", type=Path, default=None,
+                    help="validated interrupted JSONL; write resumed rows to a new --out shard")
 args = parser.parse_args()
 task = "Action Antonym"
 split_path = REPO / "scripts/mtf_v2/tvbench_split_v1.json"
@@ -40,6 +43,24 @@ layers = range(15, 25)
 m1 = {(20,28),(19,4),(18,30),(18,10),(20,10)}
 top10 = set(map(tuple, json.loads(selection_path.read_text())["q2l:Action Antonym"]["top"]))
 assert len(top10) == 10 and m1 <= top10
+
+resume_info = None
+resume_indices = None
+resume_source_sha256 = None
+if args.resume_from is not None:
+    resume_info = inspect_source(
+        args.resume_from,
+        split_sha256=hashlib.sha256(split_path.read_bytes()).hexdigest(),
+        selection_sha256=hashlib.sha256(selection_path.read_bytes()).hexdigest(),
+    )
+    source_meta, source_rows, _ = resume_info
+    expected_skip = args.skip if args.skip is not None else (108 if args.n > 1 else 107)
+    if args.n != source_meta["n"] or expected_skip != source_meta["skip"]:
+        raise ValueError("--n/--skip must match interrupted run metadata")
+    if args.reps != source_meta["reps"]:
+        raise ValueError("--reps must match interrupted run metadata")
+    resume_indices = remaining_indices(source_meta, source_rows)
+    resume_source_sha256 = hashlib.sha256(args.resume_from.read_bytes()).hexdigest()
 
 def clear_file_cache():
     subprocess.run([sys.executable, str(EXT / "mtf_v2/scripts/drop_cache_user.py")], check=True)
@@ -59,6 +80,12 @@ with args.out.open("x") as out:
         "skip": args.skip if args.skip is not None else (108 if args.n > 1 else 107), "conditions": conditions,
         "timing": "wall clock with CUDA synchronization; forward and dynamic mask construction",
     }
+    if resume_info is not None:
+        if not same_json_metadata(resume_info[0], meta):
+            raise RuntimeError("interrupted metadata differs from current runtime/configuration")
+        meta.update({"resume_from_sha256": resume_source_sha256,
+                     "resume_from_rows": len(resume_info[1]),
+                     "resume_start_index": resume_indices[0] if resume_indices else args.n})
     print(json.dumps({"meta":meta}), file=out, flush=True)
     clear_file_cache()
     model, processor, dataset = load_model_and_dataset(
@@ -114,7 +141,9 @@ with args.out.open("x") as out:
             for layer,original in saved.items():
                 target[layer].self_attn.forward = original
 
-    for i,video in enumerate(videos):
+    cohort_indices = resume_indices if resume_indices is not None else list(range(len(videos)))
+    for i in cohort_indices:
+        video = videos[i]
         if i % 2 == 0:
             clear_file_cache()
         ex = dataset[indices[video]]

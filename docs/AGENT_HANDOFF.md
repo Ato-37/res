@@ -37,7 +37,8 @@
 
 ## 4. 実行中ジョブ / 再開方法
 - **2026-12-05 Claude開始: systemd user `mtf-n8-dec05.service`**（scripts/mtf_v2/queues/queue_n8_reinforce_20261205.sh）。順に ①トークン削除test220本 ②q2l速度dev156本 ③注意量対照test4セル。見込み約2時間。出力 ~/external/mtf_v2/outputs/{token_drop_acc_20261205,attention_control_20261205}/。計画: experiments/2026-12-05_token_drop_accuracy_plan.md、2026-12-05_attention_control_plan.md。途中の効果は読まない。再開は同じキューを再実行（削除と対照は完了分を飛ばす。q2l速度は最初から）。
-- **05:02 JST Codex確認**: mtf-n8-dec05.service active、GPUはq2l速度dev156のみPID1287696。token220は完走・独立監査済み。後続注意量対照は検証修復を準備、結果未閲覧。以下の停止記録は履歴。
+- **05:14 JST Codex確認**: 05:07のWSL再起動で旧mtf-n8-dec05.serviceは消失。q2l計時は95/156件保存＋末尾切断を確認、元ファイル保全。GPUプロセスなし。残61件だけ新規shardへ再開。注意量対照はその後、検証修復中。
+- **履歴: 05:02 JST Codex確認**: mtf-n8-dec05.service active、GPUはq2l速度dev156のみPID1287696。token220は完走・独立監査済み。後続注意量対照は検証修復を準備、結果未閲覧。以下の停止記録は履歴。
 - **履歴: 2026-12-05 01:45には実行中ジョブなし**。mtf-resume-dec05.serviceは全キュー正常終了、ExecMainStatus0、inactive/dead、GPU compute process0。
 - 順序追試AA134/ST86、token削除8/8、head-count156/156は完走・独立監査・集計公開済み。再推論しない。追加のヘッド・層探索を開始しない。
 - 残作業はSlides全34ページの標準描画画像を目視監査して必要修正、最終レビュー記録とcommit/push。作業ファイル /tmp/mtf-slides-dec05/output.json（revision WTyHNGLbrpnqsg）、output-design.json、renders/。数字とnotesの反映は完了、構造チェック0。まだ全画像監査完了とは言わない。
@@ -134,3 +135,5 @@
 - 2026-12-05 Codex: token大標本の旧参照を公開済み主解析artifactの固定SHAとraw入力SHAへ照合する検証も追加、人工テスト6件PASS。新loop効果は未閲覧。
 
 - 2026-12-05 Codex 05:08 JST: token削除test220完走・旧baseline parity・独立集計一致を確認。−.455pt/90%CI固定±5pt内だが遮断とのmargin誤差>.02が3本。集計のみ公開。q2l速度156本を単一GPUで継続。詳細experiments/2026-12-05_token_drop_accuracy_result.md。
+
+- 2026-12-05 Codex 05:16 JST: WSL再起動でq2l速度計時が95件後に停止。未完の効果未読、元shard保持。元cohort index・回転・warmupを保つ新規shard再開パッチをCPU7件と独立監査で確認。残61件を単一GPUで再開予定。詳細experiments/2026-12-05_q2l_timing_resume.md。
