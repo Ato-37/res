@@ -1,0 +1,178 @@
+{
+  "audit": {
+    "validation": "PASS",
+    "old_sha256": "d51053c064780cd49c8e30dd4eda5abfb424cbbabc0775ce131e12409a10fa48",
+    "new_sha256": "d1b61a5d22ae241c743adb81e72cf99a91d4541afa905b34b9ac0216dd9577f3",
+    "split_sha256": "d8a689bf2f7702387e6aba08493b2b5469b2c13322e8aa85a58bb2955d521c6d",
+    "selection_sha256": "807be063b8fe26f387079d8e8e5b10cbe9609debf14d0383459673484b00f2c3",
+    "summary_sha256": "0175bc9bb012122c01927e36a2b55c8dde46cca2b8ceef1cd862efe084911785",
+    "raw_video_ids_emitted": false,
+    "hostnames_emitted": false,
+    "absolute_paths_emitted": false
+  },
+  "design_checks": {
+    "task": "Action Antonym",
+    "split": "dev",
+    "path": "q2l",
+    "skip_n": 30,
+    "n_candidates": 156,
+    "old_rows": 156,
+    "new_rows": 156,
+    "readout": "fp32_lm_head",
+    "rand_seed": 777,
+    "new_k_values": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "frozen_top_count": 10,
+    "torch_metadata_match": true,
+    "gpu_metadata_match": true,
+    "frozen_split_and_selection_match": true
+  },
+  "answer_parity": {
+    "baseline_answer_disagreements": 0,
+    "baseline_answer_ambiguous_tie_pairs": 0,
+    "baseline_tie_counts": {
+      "old": 0,
+      "new": 0
+    },
+    "shared_conditions": {
+      "full": {
+        "answer_disagreements": 0,
+        "answer_parity_ambiguous_tie_pairs": 0,
+        "changed_status_disagreements": 0
+      },
+      "restore_top5": {
+        "answer_disagreements": 0,
+        "answer_parity_ambiguous_tie_pairs": 0,
+        "changed_status_disagreements": 0
+      },
+      "restore_top10": {
+        "answer_disagreements": 0,
+        "answer_parity_ambiguous_tie_pairs": 0,
+        "changed_status_disagreements": 0
+      }
+    },
+    "summary_changed_status_parity_matches": true,
+    "summary_margin_parity_matches": true
+  },
+  "zero_margin_tie_counts": {
+    "baseline_old": 0,
+    "baseline_new": 0,
+    "post_old": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": null,
+      "5": 0,
+      "6": null,
+      "7": null,
+      "8": null,
+      "9": null,
+      "10": 0
+    },
+    "post_new": {
+      "0": 0,
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0,
+      "10": 0
+    }
+  },
+  "changed_counts_k_0_to_10": {
+    "0": {
+      "changed": 62,
+      "n": 156
+    },
+    "1": {
+      "changed": 62,
+      "n": 156
+    },
+    "2": {
+      "changed": 52,
+      "n": 156
+    },
+    "3": {
+      "changed": 54,
+      "n": 156
+    },
+    "4": {
+      "changed": 51,
+      "n": 156
+    },
+    "5": {
+      "changed": 36,
+      "n": 156
+    },
+    "6": {
+      "changed": 36,
+      "n": 156
+    },
+    "7": {
+      "changed": 25,
+      "n": 156
+    },
+    "8": {
+      "changed": 23,
+      "n": 156
+    },
+    "9": {
+      "changed": 13,
+      "n": 156
+    },
+    "10": {
+      "changed": 6,
+      "n": 156
+    }
+  },
+  "old_random_restore10_changed_count_summary": {
+    "n_sets": 10,
+    "mean_changed_videos": 62.0,
+    "min_changed_videos": 62,
+    "max_changed_videos": 62,
+    "changed_videos_by_set": [
+      62,
+      62,
+      62,
+      62,
+      62,
+      62,
+      62,
+      62,
+      62,
+      62
+    ]
+  },
+  "old_block_top10_changed_count": 62,
+  "old_block_random10_changed_count_summary": {
+    "n_sets": 10,
+    "mean_changed_videos": 0.7,
+    "min_changed_videos": 0,
+    "max_changed_videos": 1,
+    "changed_videos_by_set": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "interpretation": "Post-hoc descriptive dev sweep only; no test split, significance test, or minimum-k claim."
+}

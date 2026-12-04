@@ -1,0 +1,87 @@
+{
+ "rows": [
+  {
+   "k": 0,
+   "changed": 62,
+   "n": 156,
+   "rate": 0.3974358974358974
+  },
+  {
+   "k": 1,
+   "changed": 62,
+   "n": 156,
+   "rate": 0.3974358974358974
+  },
+  {
+   "k": 2,
+   "changed": 52,
+   "n": 156,
+   "rate": 0.3333333333333333
+  },
+  {
+   "k": 3,
+   "changed": 54,
+   "n": 156,
+   "rate": 0.34615384615384615
+  },
+  {
+   "k": 4,
+   "changed": 51,
+   "n": 156,
+   "rate": 0.3269230769230769
+  },
+  {
+   "k": 5,
+   "changed": 36,
+   "n": 156,
+   "rate": 0.23076923076923078
+  },
+  {
+   "k": 6,
+   "changed": 36,
+   "n": 156,
+   "rate": 0.23076923076923078
+  },
+  {
+   "k": 7,
+   "changed": 25,
+   "n": 156,
+   "rate": 0.16025641025641027
+  },
+  {
+   "k": 8,
+   "changed": 23,
+   "n": 156,
+   "rate": 0.14743589743589744
+  },
+  {
+   "k": 9,
+   "changed": 13,
+   "n": 156,
+   "rate": 0.08333333333333333
+  },
+  {
+   "k": 10,
+   "changed": 6,
+   "n": 156,
+   "rate": 0.038461538461538464
+  }
+ ],
+ "parity": {
+  "full": {
+   "answer_disagreements": 0,
+   "max_abs_margin_diff": 0.0
+  },
+  "restore_top5": {
+   "answer_disagreements": 0,
+   "max_abs_margin_diff": 0.0
+  },
+  "restore_top10": {
+   "answer_disagreements": 0,
+   "max_abs_margin_diff": 0.0
+  }
+ },
+ "old_sha256": "d51053c064780cd49c8e30dd4eda5abfb424cbbabc0775ce131e12409a10fa48",
+ "new_sha256": "d1b61a5d22ae241c743adb81e72cf99a91d4541afa905b34b9ac0216dd9577f3",
+ "note": "post-hoc descriptive; ranking from 30 separate videos"
+}

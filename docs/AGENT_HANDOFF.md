@@ -10,6 +10,7 @@
 - 環境: Python `~/external/mtf-venv/bin/python`、公式コード `~/external/map-the-flow-fast`、分割 `scripts/mtf_v2/tvbench_split_v1.json`。出力 `~/external/mtf_v2/outputs/`、ログ `~/external/mtf_v2/logs/`(リポジトリ外・git 管理外)。
 
 ## 2. 現在の結論（2026-12-05更新。testとdevは各項目に明記）
+- **固定順位ヘッド数dev156本完了**: k0〜10変更本数62,62,52,54,51,36,36,25,23,13,6／156。通常/full/5/10回答parity全件一致、全k tie0、独立監査一致。最小性の主張なし。11とnotesへ反映。experiments/2026-12-05_head_count_result.md。
 - **動画トークン削除dev8本完了**: 各3反復、通常/削除の回答24/24一致、正答3/8。通常1.690946秒→削除1.096402秒、対応差−.594545[−.694562,−.444844]秒、約35.2%短縮（N8探索、5+3中断跨ぎ）。選択肢差誤差.01105nat、全語彙差.06607は旧.05基準を超過。事後改訂前の不合格は維持。一般精度維持は未確認。
 - **順序追試完了**: q2l AA134/ST86、重複・失敗0、独立実装監査一致。入替順Yは+1.941[1.723,2.162]/+1.123[.946,1.318]nat、Holm2両方p<.001。回答変更55→7/134、23→9/86。意味判断回復と位置バイアス打消しは識別できず、元test再利用・AA演技重複の限界維持。experiments/2026-12-05_order_swap_followup.md。
 - **固定testの主解析は完了**（4条件とも上位10の復元が同層無作為より通常のロジット差に近い。q2l AA 1.599 [1.410,1.791] nat、q2l ST 1.397、v2q AA 0.238（小）、v2q ST 0.686、全てHolm p<.05）。Claudeが独立再計算で一致を確認。詳細 experiments/2026-12-04_heldout_primary_analysis.md、集計 results/mtf_heldout_primary_20261204.json。再解析・条件変更はしない。
@@ -34,19 +35,12 @@
 - 追加のヘッド・層探索を再開しない。GPUを使うときは1ジョブのみ。
 
 ## 4. 実行中ジョブ / 再開方法
-- **最新稼働（Codex、12/5 01:01以降）**: mtf-resume-dec05.serviceはtoken段を完了し、headcount（q2l固定順位4–10、AA dev156）へ移行。GPU同時1ジョブ。完走前の効果を読まず、完走・旧全遮断/5/10のparity後に11へ反映。再停止時は `systemctl --user stop mtf-resume-dec05.service`。
-- **最新再開（Codex、2026-12-05 00:57:23 JST、利用者「実験を再開してください．並行してスライドの修正」）**: 停止指示は解除。GPU空き約15GiB、WSL available約20GiB、研究プロセス0を確認。順序追試はAA134/ST86完了で再推論しない。tokenは5/8完全行、failure/破損/重複0を確認。`mtf-resume-dec05.service`で `scripts/mtf_v2/queues/queue_resume_20261205.sh` を起動。ActiveState=active/SubState=running/MainPID1228338を確認。token残り3（同じ120–127のcohort、3反復、元row_index保持）→8本全件/全反復parity確認→既存順位のq2lヘッド数4–10、AA dev156。GPUはこの1キューだけ。下の停止・再開は過去の履歴。
-- **最新停止（Codex、2026-12-04 23:30 JST、利用者指示「全ての実験を停止して」）**: mtf-orderswap-dec04.service と mtf-headcount-dec04.service を停止。両方 inactive、実験・待機キュープロセス0、GPU compute process0、関連タイマー0を確認。利用者から明示的な再開指示があるまで再開しない。下の再開記録は過去の履歴。途中出力を保持し、停止後に効果の解析やスライド反映は行わない。
-- **再開（Claude、2026-12-04 23:19、利用者指示「再開して」）**: orderswap・headcountの両サービスを同じキューで起動。下の停止の記録は再開前のもの。完走前に効果を読まない。追加のGPUジョブを起動しない。
-- **停止（Claude、2026-12-04 21:48、利用者指示「実験止めて」）**: orderswap・headcountの両サービスを停止。利用者の指示があるまで再開しない。下の「再開」「実行中」の記述は停止前のもの。順序追試は動作134/134、場面は2ファイル合計83/86、解析前。トークン削除・ヘッド数掃引は未開始。
-- **最新確認（Codex、4260ff7後）**: 元の2サービスはLoadState=not-found、関連プロセス0、場面78/86で停止していた（原因未確定、ログにTracebackなし）。動作134/134・場面78/86を保持し、同じqueue_order_swap_20261204.shをsystemd unit mtf-orderswap-dec04.serviceとして再開。LoadState=loaded/active/running、MainPID1198776を確認。mtf-headcount-dec04.serviceも元の待機キューとして再開し、前者完了までGPU処理はしない。追加のGPU並列ジョブは起動しない。
-- **現在、実行中の研究ジョブはない（2026-12-04 21:13、利用者指示で停止）。** 順序追試: 動作134/134、場面78/86、解析前。トークン削除とヘッド数掃引は未開始。再開手順と完了後の作業: **experiments/2026-12-04_codex_experiment_handoff.md**。完走前に効果を読まない。
-- 固定test4条件（134/86/134/86）は完了し解析済み。以前のトークン削除は数値一致で失敗停止（experiments/2026-12-04_token_drop_diagnosis.md）。
-- PC が落ちることがある。全ジョブは再開可能。キューは `scripts/mtf_v2/queues/`(参照用コピー。`$HOME` 展開)と `~/external/mtf_v2/scripts/queue_*.sh`(原本)。再実行は `bash ~/external/mtf_v2/scripts/<queue>.sh`、各評価は `--done_from` / キャッシュ(`--out`)で途中から続く。
-- 再開前に: GPU が空き、`flow_*`/`queue_*` プロセスが無いことを確認(`handoff_check.sh`)。
-- 長時間ジョブは永続キューで実行。2026-12-04ユーザー指示で30分ごとの進捗報告へ変更。ローカル監視タイマーは設定済み。チャットへの自動送信ツールは現セッションにないため、通知は未設定。
-
-- 2026-12-04夜: スライド厳格チェックの指摘は修正済み（14枚目は棒グラフ化）。v2qの復元10は通常2番目の回答を全遮断より多く変える（事後集計）。詳細 experiments/2026-12-04_slide_strict_check.md。
+- **現在実行中の研究ジョブなし（2026-12-05 01:45確認）**。mtf-resume-dec05.serviceは全キュー正常終了、ExecMainStatus0、inactive/dead、GPU compute process0。
+- 順序追試AA134/ST86、token削除8/8、head-count156/156は完走・独立監査・集計公開済み。再推論しない。追加のヘッド・層探索を開始しない。
+- 残作業はSlides全34ページの標準描画画像を目視監査して必要修正、最終レビュー記録とcommit/push。作業ファイル /tmp/mtf-slides-dec05/output.json（revision WTyHNGLbrpnqsg）、output-design.json、renders/。数字とnotesの反映は完了、構造チェック0。まだ全画像監査完了とは言わない。
+- /tmp/mtf-slides-dec05/には図の生成/再現と監査の作業ファイル。コードはscripts/mtf_v2、集計はresults、台本はdocs/thesis_talk_track_20261205.mdへ保存。API応答には署名付きURLと画像参照があるのでGitへ収録しない。
+- 12/4の21:13/21:48/23:30の停止、23:19等の再開は過去の履歴。詳細はexperiments/2026-12-04_codex_experiment_handoff.md、2026-12-04_all_experiments_stopped_2330.md、2026-12-05_experiment_resume.mdを参照。
+- 30分のユーザー向け報告はこの作業中のチャットで実施。恒久的なチャット自動配信は未設定。不要な常駐監査タイマーや追加GPUジョブを起動しない。
 
 ## 5. 運用ルール(要点。詳細は AGENTS.md)
 - GPU ジョブは同時に1つだけ(同時実行は約10倍遅い)。VRAM 16GB: `use_cache=False`、`empty_cache()`。ファイルキャッシュは `~/external/mtf_v2/scripts/drop_cache_user.py` で解放。
@@ -127,3 +121,5 @@
 - 2026-12-05 Codex 01:28 JST: head-count95/156、途中効果未読。モデル3shard現在bytesをローカルdownload etagと照合一致（過去run/remote由来の独立保証ではない）。Slides34ページの最終11更新/全画像監査が残る。作業ファイルと次手順はexperiments/2026-12-05_experiment_resume.md末尾。
 
 - 2026-12-05 Codex 01:37 JST: Knockout図の因果対角blockを修復、独立監査で方向/10セル一致。Slides5を更新。head-countは未完、効果未読を維持。
+
+- 2026-12-05 Codex 01:45 JST: head-count156/156完走、通常/full/top5/top10回答一致・全tie0、独立監査一致。11へ全kを反映、集計公開。全実験キュー正常終了。全34ページ画像監査を実行中。
