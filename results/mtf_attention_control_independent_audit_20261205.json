@@ -1,0 +1,153 @@
+{
+  "schema": "mtf_attention_independent_audit_v1",
+  "method": "raw JSONL recomputation; video bootstrap 20000 seed 0; paired t; Holm across four cells; AA performance cluster bootstrap 10000 seed 0",
+  "all_summary_comparisons_match": true,
+  "cells": [
+    {
+      "cell": "q2l-AA",
+      "n": 134,
+      "raw_sha256": "e03f945b8d3978e3c4d80f500c11b89bfce6dace50d58df6da33d7773fd332a0",
+      "contrast_mean_nat": 1.3437915484407055,
+      "bootstrap95": [
+        1.1693255626221202,
+        1.5148287825286388
+      ],
+      "paired_t_p_raw": 4.116040382653506e-31,
+      "answers_changed": {
+        "full": 49,
+        "restore_top10": 7,
+        "restore_attn": 48,
+        "block_attn": 3
+      },
+      "max_parity_abs_error_nat": 0.0,
+      "descriptive_random_minus_attention_nat": 0.25496951034709586,
+      "summary_hash_matches": true,
+      "performance_cluster_sensitivity": {
+        "performances": 101,
+        "bootstrap95": [
+          1.1510529598769412,
+          1.5372543706213884
+        ],
+        "performance_mean_t_p_unadjusted": 8.513919459337516e-26
+      },
+      "holm4_p": 1.6464161530614024e-30,
+      "comparison_checks": {
+        "n": true,
+        "sha": true,
+        "mean": true,
+        "ci": true,
+        "p": true,
+        "holm": true,
+        "changes": true,
+        "parity": true,
+        "random": true,
+        "cluster": true
+      }
+    },
+    {
+      "cell": "q2l-ST",
+      "n": 86,
+      "raw_sha256": "6462ca480300551851f93a752e4fbddabe40af04fa17b2c75912196d9023ff04",
+      "contrast_mean_nat": 1.236630949516629,
+      "bootstrap95": [
+        1.0484018938312698,
+        1.429688976514478
+      ],
+      "paired_t_p_raw": 4.325243784640231e-21,
+      "answers_changed": {
+        "full": 27,
+        "restore_top10": 10,
+        "restore_attn": 27,
+        "block_attn": 4
+      },
+      "max_parity_abs_error_nat": 0.0,
+      "descriptive_random_minus_attention_nat": 0.16016190599563512,
+      "summary_hash_matches": true,
+      "holm4_p": 1.2975731353920693e-20,
+      "comparison_checks": {
+        "n": true,
+        "sha": true,
+        "mean": true,
+        "ci": true,
+        "p": true,
+        "holm": true,
+        "changes": true,
+        "parity": true,
+        "random": true
+      }
+    },
+    {
+      "cell": "v2q-AA",
+      "n": 134,
+      "raw_sha256": "05cc069226a9f9e9f46cbb02ee61663f115ae17d97788a5e3599c2adcba39902",
+      "contrast_mean_nat": 0.2818629946281661,
+      "bootstrap95": [
+        0.062271347525182055,
+        0.5004879435051732
+      ],
+      "paired_t_p_raw": 0.013007995602086696,
+      "answers_changed": {
+        "full": 40,
+        "restore_top10": 25,
+        "restore_attn": 47,
+        "block_attn": 27
+      },
+      "max_parity_abs_error_nat": 0.0,
+      "descriptive_random_minus_attention_nat": -0.04349854283813219,
+      "summary_hash_matches": true,
+      "performance_cluster_sensitivity": {
+        "performances": 101,
+        "bootstrap95": [
+          0.038082735917711615,
+          0.5306062017883799
+        ],
+        "performance_mean_t_p_unadjusted": 0.0371842916154088
+      },
+      "holm4_p": 0.013007995602086696,
+      "comparison_checks": {
+        "n": true,
+        "sha": true,
+        "mean": true,
+        "ci": true,
+        "p": true,
+        "holm": true,
+        "changes": true,
+        "parity": true,
+        "random": true,
+        "cluster": true
+      }
+    },
+    {
+      "cell": "v2q-ST",
+      "n": 86,
+      "raw_sha256": "71b1216604d07b7d7a5a625200d32dc8eb59a22bd2894a67d5d88c1ed8088abe",
+      "contrast_mean_nat": 0.7361499656771504,
+      "bootstrap95": [
+        0.5236189681256926,
+        0.9508109861161819
+      ],
+      "paired_t_p_raw": 1.794926974856317e-09,
+      "answers_changed": {
+        "full": 22,
+        "restore_top10": 15,
+        "restore_attn": 24,
+        "block_attn": 16
+      },
+      "max_parity_abs_error_nat": 0.0,
+      "descriptive_random_minus_attention_nat": -0.05003820345845331,
+      "summary_hash_matches": true,
+      "holm4_p": 3.589853949712634e-09,
+      "comparison_checks": {
+        "n": true,
+        "sha": true,
+        "mean": true,
+        "ci": true,
+        "p": true,
+        "holm": true,
+        "changes": true,
+        "parity": true,
+        "random": true
+      }
+    }
+  ]
+}

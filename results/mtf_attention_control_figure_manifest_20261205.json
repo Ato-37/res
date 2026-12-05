@@ -1,0 +1,13 @@
+{
+  "summary_sha256": "10f993d2bddb4940b50e5fb7e0ff8b1887d90b81be2e6a07ff25d2fdc13c974d",
+  "script_sha256": "fc232fd949d3ec917ca48fd818b8ac07e603a5d9ca4c49a82696878a26832ef8",
+  "font_sha256": "457b306f719a002f1d037b2a3942f2abfa8a55d7bb109bf8950341a3129adb46",
+  "figure_sha256": "67db949429d841da0cce32770a6c69df98b03b44b93afbc37f6683733b396adc",
+  "matplotlib": "3.11.2",
+  "cells": [
+    "q2l-AA",
+    "q2l-ST",
+    "v2q-AA",
+    "v2q-ST"
+  ]
+}

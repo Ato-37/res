@@ -10,6 +10,7 @@
 - 環境: Python `~/external/mtf-venv/bin/python`、公式コード `~/external/map-the-flow-fast`、分割 `scripts/mtf_v2/tvbench_split_v1.json`。出力 `~/external/mtf_v2/outputs/`、ログ `~/external/mtf_v2/logs/`(リポジトリ外・git 管理外)。
 
 ## 2. 現在の結論（2026-12-05更新。testとdevは各項目に明記）
+- **固定注意量対照test4セル完了・独立監査一致**: 同層高注意量の別10ヘッド復元と選抜10を比較。通常ロジット差からの絶対ずれの差（高注意−選抜）は q2l-AA +1.344[1.169,1.515]、q2l-ST +1.237[1.048,1.430]、v2q-AA +0.282[0.062,0.501]、v2q-ST +0.736[0.524,0.951] nat。各Holm4 p<.05。全440レコード、欠損/重複/失敗0、旧通常/full/top10 parity最大0。独立再集計一致。q2l回答変更はAA選抜7/高注意48、ST選抜10/高注意27。事後解析・同じtest再利用・注意量は完全一致せず（q2l対照約90%、v2q約119%）。v2q対照は無作為よりよい挙動を示さず、意味判断の回復は不明。experiments/2026-12-05_attention_control_result.md。
 - **q2l速度dev156完了**: 元95＋再開61、全件/条件/no-op parity/独立集計一致。通常中央値1.247秒、上位10は対応差平均+.155[+.147,+.167]秒、別探索M1は+.059[+.031,+.113]秒。通常からの高速化なし。WSL再起動/allocated>16GiBで時間は参考。experiments/2026-12-05_q2l_timing_result.md。
 - **動画トークン削除test220完了**: 通常134→削除133正答、差−.455pt、90%CI[−1.364,0]ptで固定±5pt内。回答219/220一致。遮断/削除回答220/220一致だがmargin誤差>.02が3本（最大.02837）、完全一致ではない。通常1.3568→削除.6999秒、対応差−.6569[−.7315,−.5976]秒。WSL16GiB超allocatorの参考値、演技重複/test再利用。独立再計算一致。experiments/2026-12-05_token_drop_accuracy_result.md。
 - **固定順位ヘッド数dev156本完了**: k0〜10変更本数62,62,52,54,51,36,36,25,23,13,6／156。通常/full/5/10回答parity全件一致、全k tie0、独立監査一致。最小性の主張なし。11とnotesへ反映。experiments/2026-12-05_head_count_result.md。
@@ -33,18 +34,18 @@
 ## 3. 次にやること（優先順）
 0. **まず読む: experiments/2026-12-04_codex_handoff_review.md**（Claude→Codex、中間発表の修正点一覧）。最重要: 本編にモデル名・データ名・元論文名がない／動作testは演技単位で独立でない（76/134本が開発と同じ演技の別カメラ。q2lは保たれ、v2qは弱い）。
 1. 10分の通し練習。スライドは12/5にClaudeが全34ページを監査・修正済み（experiments/2026-12-05_slide_audit_claude.md）。参考文献は32枚目、演技重複28、順序追試29、トークン削除30/31。発表者ノートが台本の正本。
-2. 16枚目の案①③は未実施。②注意量対照は固定した4セルを16:48からWSL単一GPUで実行中。トークン削除の固定test220は完走・監査済み、補足へ反映中。
+2. 16枚目の案①③は未実施。②注意量対照は17:48に4セル完走・独立監査済み。16枚目・補足図・ノート・説明原稿へ結果と限界を反映し、全ページを最終描画する。トークン削除の固定test220は完走・補足反映済み。
 3. トークン削除8/8・全反復完了。旧.05全語彙基準は今回も超過、12/4事後改訂の回答/選択肢差基準のみPASSと区別。速度はN8探索、詳細experiments/2026-12-05_token_drop_result.md。今回結果後の基準変更は禁止。
 - 追加のヘッド・層探索を再開しない。GPUを使うときは1ジョブのみ。
 
 ## 4. 実行中ジョブ / 再開方法
-- **2026-12-05 Claude開始: systemd user `mtf-n8-dec05.service`**（scripts/mtf_v2/queues/queue_n8_reinforce_20261205.sh）。順に ①トークン削除test220本 ②q2l速度dev156本 ③注意量対照test4セル。見込み約2時間。出力 ~/external/mtf_v2/outputs/{token_drop_acc_20261205,attention_control_20261205}/。計画: experiments/2026-12-05_token_drop_accuracy_plan.md、2026-12-05_attention_control_plan.md。途中の効果は読まない。再開は同じキューを再実行（削除と対照は完了分を飛ばす。q2l速度は最初から）。
-- **05:23 JST Codex確認**: 05:07 WSL再起動後、q2l速度は元95＋再開61=156/156完走・独立監査済み。mtf-q2l-resume-dec05.service正常終了、GPU空。**16:48 JST 開始**: mtf-attention-dec05.service MainPID146213、固定注意量対照4セル2200forwardを単一GPUで実行中。順 q2l-AA134→q2l-ST86→v2q-AA134→v2q-ST86。出力/queue_1648.logは `~/external/mtf_v2/outputs/attention_control_20261205/`。WSL停止時は元shardを保持して `scripts/mtf_v2/queues/queue_attention_control_20261205.sh` を再実行。`done_from` が完全性/metadataを検証。完走前の効果未読。事前CPU18件/独立監査・モデル3shard hash・dev1スモークPASS。詳細experiments/2026-12-05_attention_control_validation_repair.md。詳細experiments/2026-12-05_attention_control_validation_repair.md。
+- **履歴: 2026-12-05 Claude開始: systemd user `mtf-n8-dec05.service`**（scripts/mtf_v2/queues/queue_n8_reinforce_20261205.sh）。順に ①トークン削除test220本 ②q2l速度dev156本 ③注意量対照test4セル。見込み約2時間。出力 ~/external/mtf_v2/outputs/{token_drop_acc_20261205,attention_control_20261205}/。計画: experiments/2026-12-05_token_drop_accuracy_plan.md、2026-12-05_attention_control_plan.md。途中の効果は読まない。再開は同じキューを再実行（削除と対照は完了分を飛ばす。q2l速度は最初から）。
+- **17:48 JST Codex完了**: mtf-attention-dec05.serviceは終了コード0で停止、q2l-AA134/ST86・v2q-AA134/ST86全件。新raw4件/旧参照の検証・parity最大0後に解析。独立監査一致。結果・限界はexperiments/2026-12-05_attention_control_result.md。GPUの後続ジョブは起動していない。
 - **履歴: 05:14 JST**: 05:07のWSL再起動で旧mtf-n8-dec05.serviceは消失。q2l計時は95/156件保存＋末尾切断を確認、元ファイル保全。GPUプロセスなし。残61件を新規shardへ再開。05:16 mtf-q2l-resume-dec05.service、MainPID4853。`flow_q2l_timing.py --n 156 --skip 30 --reps 1 --resume-from ~/external/mtf_v2/outputs/token_drop_acc_20261205/q2l_timing_20261205_045439.jsonl --out ~/external/mtf_v2/outputs/token_drop_acc_20261205/q2l_timing_20261205_resume_shard01.jsonl`。注意量対照はその後、検証修復中。
 - **履歴: 05:02 JST Codex確認**: mtf-n8-dec05.service active、GPUはq2l速度dev156のみPID1287696。token220は完走・独立監査済み。後続注意量対照は検証修復を準備、結果未閲覧。以下の停止記録は履歴。
 - **履歴: 2026-12-05 01:45には実行中ジョブなし**。mtf-resume-dec05.serviceは全キュー正常終了、ExecMainStatus0、inactive/dead、GPU compute process0。
 - 順序追試AA134/ST86、token削除8/8、head-count156/156は完走・独立監査・集計公開済み。再推論しない。追加のヘッド・層探索を開始しない。
-- 残作業はSlides全34ページの標準描画画像を目視監査して必要修正、最終レビュー記録とcommit/push。作業ファイル /tmp/mtf-slides-dec05/output.json（revision WTyHNGLbrpnqsg）、output-design.json、renders/。数字とnotesの反映は完了、構造チェック0。まだ全画像監査完了とは言わない。
+- 残作業は注意量対照をSlidesへ反映後、全36ページ（新補足1ページ追加予定）を画像で目視し、最終レビュー記録とcommit/push。作業ファイル /tmp/mtf-slides-dec05/output.json（revision WTyHNGLbrpnqsg）、output-design.json、renders/。数字とnotesの反映は完了、構造チェック0。まだ全画像監査完了とは言わない。
 - /tmp/mtf-slides-dec05/には図の生成/再現と監査の作業ファイル。コードはscripts/mtf_v2、集計はresults、台本はdocs/thesis_talk_track_20261205.mdへ保存。API応答には署名付きURLと画像参照があるのでGitへ収録しない。
 - 12/4の21:13/21:48/23:30の停止、23:19等の再開は過去の履歴。詳細はexperiments/2026-12-04_codex_experiment_handoff.md、2026-12-04_all_experiments_stopped_2330.md、2026-12-05_experiment_resume.mdを参照。
 - 30分のユーザー向け報告はこの作業中のチャットで実施。恒久的なチャット自動配信は未設定。不要な常駐監査タイマーや追加GPUジョブを起動しない。
@@ -158,3 +159,5 @@
 - 2026-12-05 Codex 16:48 JST: 注意量対照dev1スモーク1/1成功、固定test4セルをmtf-attention-dec05.serviceで開始。単一GPU/完走前効果未読。詳細experiments/2026-12-05_attention_control_validation_repair.md。
 
 - 2026-12-05 Codex 17:21 JST: 中間発表35ページの画像監査、3枚目の可読性修正と再描画、ファイル名整合を記録。注意量対照の結果は未追加。
+
+- 2026-12-05 Codex 17:52 JST: 注意量対照4セル全件・旧parity最大0、独立監査一致。事後解析と注意量不一致の限界を記録。GPUキュー終了。Slides反映を次に行う。
