@@ -13,3 +13,11 @@
 モデル設定・index・重み3shardの現在バイトを、公開 `results/mtf_current_checkpoint_hashes_20261205.json` と再照合し全一致。これは現在ローカルの一致であり、過去の実験時メモリや外部配布元の証明ではない。最初のハッシュ監査は出力ディレクトリ未作成で保存に失敗したため、ディレクトリを作って同じ照合を再実行しPASS。モデルバイトは公開しない。
 
 次：開発1本のスモークを実行し、失敗0と通常/全遮断/選抜10の既存スモーク値との整合を確認。成功後、単一GPUで4セルキューを開始。途中は件数と失敗だけを確認し、4セルの完走・parityまでは効果を読まない。結果は日付ログ・共有引き継ぎへ追記し、安全な集計だけを公開する。
+
+## 16:48 JST 実行開始
+
+開発AA1本（選抜30本外）の新runnerスモークは1/1、失敗0、末尾改行・全4介入dキーを確認。スモークは本解析に含めない。モデルロード・マスク経路は正常。既存devスモークとの数値parityはこの段階では要求せず、固定testの通常/full/上位10について4セル完走後に旧rawとの0.01natゲートを適用する。
+
+GPU空（起動直前228MiB、util0%）、WSL RAM available約19GiB、出力先の固定test shardが未作成であることを確認。16:48 JSTに `systemd-run --user --unit=mtf-attention-dec05 ... scripts/mtf_v2/queues/queue_attention_control_20261205.sh` を起動、MainPID146213。キューは q2l-AA134 → q2l-ST86 → v2q-AA134 → v2q-ST86、各セル5 forward/動画、計2200forward、1GPU jobのみ。出力はリポジトリ外 `~/external/mtf_v2/outputs/attention_control_20261205/`、キューログ `queue_1648.log`。見込み約1〜2時間（実測ではなく概算）、メモリ/GPU状態で変動。
+
+途中の監視は各shardの完全行数・失敗・サービス状態だけ。WSL再起動時は旧shardを保持し、`queue_attention_control_20261205.sh` を再実行する。強化した `done_from` が元metadata/行の完全性と重複を検証し、未完行があれば停止して原因調査。解析器は4セル全件/旧parityを通過するまで効果を出さない。
