@@ -15,4 +15,4 @@ for cell in "q2l AA Action_Antonym" "q2l ST Scene_Transition" "v2q AA Action_Ant
     --split scripts/mtf_v2/tvbench_split_v1.json --fp32_readout --done_from "$prev" \
     --out "$d/${path}_${short}_attn_$stamp.jsonl" > "$d/${path}_${short}_attn_$stamp.log" 2>&1
 done
-"$py" scripts/mtf_v2/analyze_attention_control.py --new_dir "$d" --old_dir "$o/heldout_20261203" --out "$d/summary_$(date +%H%M%S).json" > "$d/analyze.log" 2>&1
+"$py" scripts/mtf_v2/analyze_attention_control.py --new_dir "$d" --old_dir "$o/heldout_20261203" --split scripts/mtf_v2/tvbench_split_v1.json --control results/mtf_attention_control_sets_20261205.json --old_manifest results/mtf_heldout_primary_20261204.json --out "$d/summary_$(date +%H%M%S).json" > "$d/analyze.log" 2>&1

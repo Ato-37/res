@@ -12,6 +12,7 @@ from tasks.eval.model_utils import load_model_and_dataset
 from analysis.causal_intervention_tools import precompute_attention_masks, find_token_range, find_inter_frame_block_ranges
 sys.path.insert(0, os.path.expanduser("~/res_mtf_local/scripts/mtf_v2"))
 from head_mask import install
+from attention_control_io import load_done_from, write_run_header, abort_missing_video
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True); ap.add_argument("--split", required=True); ap.add_argument("--part", choices=["dev", "test"], default="dev")
@@ -20,7 +21,41 @@ ap.add_argument("--mode", choices=["knock", "attn"], required=True); ap.add_argu
 ap.add_argument("--control", required=True); ap.add_argument("--n_random", type=int, default=10); ap.add_argument("--rand_seed", type=int, default=777); ap.add_argument("--done_from", default="")
 ap.add_argument("--model_path", default=os.path.expanduser(os.environ.get("MTF_MODEL_PATH", "~/external/models/LLaVA-NeXT-7B-Video-FT"))); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--fp32_readout", action="store_true")
 a = ap.parse_args()
+a.model_path = os.path.expanduser(a.model_path)
 if os.path.exists(a.out): raise SystemExit(f"exists {a.out}")
+# Fail closed before loading model/video data: freeze the published set and selection artifacts.
+PINNED_CONTROL_SHA256 = "426f1ad1b3958b3def9691481e10a6af7cd3c619204330ea2e89eb9dc7cedb71"
+PINNED_SPLIT_SHA256 = "d8a689bf2f7702387e6aba08493b2b5469b2c13322e8aa85a58bb2955d521c6d"
+PINNED_SELECTION_SHA256 = {
+    "q2l": "807be063b8fe26f387079d8e8e5b10cbe9609debf14d0383459673484b00f2c3",
+    "v2q": "189dfaab59931e53a5341a149cb5a776e55c74f74ba669c4ffc8bd30022ec722",
+}
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+split_sha256 = sha256_file(a.split)
+if split_sha256 != PINNED_SPLIT_SHA256:
+    raise SystemExit("frozen split SHA-256 mismatch; refusing model load")
+control_sha256 = sha256_file(a.control)
+if control_sha256 != PINNED_CONTROL_SHA256:
+    raise SystemExit("frozen control SHA-256 mismatch; refusing model load")
+select_sha256 = sha256_file(a.select)
+key, info = next(iter(json.load(open(a.select)).items()))
+path = key.split(":")[0]
+if path not in PINNED_SELECTION_SHA256 or select_sha256 != PINNED_SELECTION_SHA256[path]:
+    raise SystemExit("frozen selection SHA-256 mismatch; refusing model load")
+control_blob = json.load(open(a.control))
+if key not in ("q2l:Action Antonym", "v2q:Action Antonym") or path not in control_blob:
+    raise SystemExit("frozen selection/control key mismatch; refusing model load")
+if [tuple(h) for h in control_blob[path]["top"]] != [tuple(h) for h in info["top"]]:
+    raise SystemExit("frozen control top set differs from selection; refusing model load")
+model_config_path = os.path.join(a.model_path, "config.json")
+if not os.path.isfile(model_config_path):
+    raise SystemExit("model config.json unavailable; refusing model load")
+model_config_sha256 = sha256_file(model_config_path)
 split = json.load(open(a.split)); pooling = (8, 12, 12)
 model, processor, dataset = load_model_and_dataset(rank=0, world_size=1, pretrained_model_name_or_path=a.model_path, num_frames=8, use_lora=False,
     weight_dir=a.model_path, dataset_name="tvbench", lora_alpha=0, lora_target_modules=["q_proj", "v_proj"], pooling_shape=pooling, force_eager=True)
@@ -71,25 +106,33 @@ def prepare(task, vid):
 import functools, random
 (key, info), = json.load(open(a.select)).items()
 path = key.split(":")[0]; top = [tuple(h) for h in info["top"]]; task = a.task
+if task not in ("Action Antonym", "Scene Transition") or key != f"{path}:Action Antonym":
+    raise SystemExit("task/pair mismatch; refusing to run")
 rr = random.Random(a.rand_seed); count = defaultdict(int)
 for l, h in top: count[l] += 1
 lm = [[(l, h) for l, c_ in sorted(count.items()) for h in rr.sample([h for h in range(H) if (l, h) not in top], c_)] for _ in range(a.n_random)]
 universe = [(l, h) for l in RANGES[path] for h in range(H)]
 def restore(S): return [x for x in universe if x not in set(S)]
-control_info = json.load(open(a.control))[path]
+control_info = control_blob[path]
 control = [tuple(h) for h in control_info["control"]]
 assert [tuple(h) for h in control_info["top"]] == top and not set(control) & set(top)
 assert sorted(l for l, _ in control) == sorted(l for l, _ in top)
 conds = [("full", universe), ("restore_top10", restore(top)), ("restore_attn", restore(control)), ("block_attn", control)]
-meta = {"script": "flow_attention_control.py", "part": a.part, "control": control, "control_sha256": hashlib.sha256(open(a.control, "rb").read()).hexdigest(), "mode": a.mode, "pair": key, "task": task, "skip_n": a.skip_n, "n_per_task": a.n_per_task, "top": top, "lm_sets": lm, "rand_seed": a.rand_seed,
-        "split_sha256": hashlib.sha256(open(a.split, "rb").read()).hexdigest(), "host": __import__("socket").gethostname(), "torch": torch.__version__, "gpu": torch.cuda.get_device_name(0), "readout": "fp32_lm_head" if a.fp32_readout else "bf16"}
-done = set()
-for f in [x for x in a.done_from.split(",") if x]:
-    for line in open(f):
-        try: r = json.loads(line)
-        except ValueError: continue
-        if "video" in r: done.add(r["video"])
-fo = open(a.out, "w"); fo.write(json.dumps({"meta": meta}) + "\n"); fo.flush()
+meta = {"script": "flow_attention_control.py", "part": a.part, "control": control, "control_sha256": control_sha256, "selection_sha256": select_sha256,
+        "model_config_sha256": model_config_sha256, "model_id": "LLaVA-NeXT-7B-Video-FT",
+        "seed": a.seed, "rand_seed": a.rand_seed, "n_random": a.n_random,
+        "num_frames": 8, "pooling_shape": list(pooling), "force_eager": True,
+        "fp32_readout": bool(a.fp32_readout), "mode": a.mode, "pair": key, "task": task, "skip_n": a.skip_n, "n_per_task": a.n_per_task, "top": top, "lm_sets": lm, "rand_seed": a.rand_seed,
+        "split_sha256": split_sha256, "host": __import__("socket").gethostname(), "torch": torch.__version__, "gpu": torch.cuda.get_device_name(0), "readout": "fp32_lm_head" if a.fp32_readout else "bf16"}
+vids = split["tasks"][task][a.part][a.skip_n:]
+if a.n_per_task: vids = vids[:a.n_per_task]
+try:
+    done = load_done_from([x for x in a.done_from.split(",") if x], meta, vids)
+except ValueError as e:
+    raise SystemExit(str(e)) from e
+# Exclusive creation prevents a concurrent or stale run from being overwritten.
+write_run_header(a.out, meta)
+fo = open(a.out, "a", encoding="utf-8")
 
 @torch.no_grad()
 def margin_blocked(c, blocked):
@@ -156,13 +199,13 @@ def attn_summary(c):
     return {"n_tokens": {n: len(v) for n, v in idx.items()}, "heads": {f"{l},{h}": {n: round(float(store[l][h, v].sum()), 5) for n, v in idx.items()} for l in layers for h in range(H)}}
 
 t0 = time.time()
-vids = split["tasks"][task][a.part][a.skip_n:]
-if a.n_per_task: vids = vids[:a.n_per_task]
 for i, vid in enumerate(vids):
     if i % 2 == 0: subprocess.run([sys.executable, os.path.expanduser("~/external/mtf_v2/scripts/drop_cache_user.py")], check=True)
     if vid in done: continue
     c = prepare(task, vid)
-    if c is None: print("MISSING", vid, flush=True); continue
+    if c is None:
+        fo.flush(); fo.close()
+        abort_missing_video(vid)
     rec = {"video": vid, "base_margin": c["mb"], "gold_index": c["letters"].index(c["gt"]), "n_options": len(c["letters"])}
     assert a.mode == "knock"
     if a.mode == "knock": rec["d"] = {n: margin_blocked(c, b) - c["mb"] for n, b in conds}
