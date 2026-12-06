@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-07",
+  "scope": "existing results visualized; no new inference",
+  "input_sha256": {
+    "split": "d8a689bf2f7702387e6aba08493b2b5469b2c13322e8aa85a58bb2955d521c6d",
+    "headcount": "0175bc9bb012122c01927e36a2b55c8dde46cca2b8ceef1cd862efe084911785",
+    "headcount_audit": "d47a1e5558f93febf0393cdd33e751bb7bf2aede3a62159d6816e18e3754475e",
+    "attention": "10f993d2bddb4940b50e5fb7e0ff8b1887d90b81be2e6a07ff25d2fdc13c974d",
+    "position": "229ff5f1534542a03ef87161b7cea35ec54474e95624afff0383b70a90ec107a",
+    "font": "cb2021bbfe40b21ec564848b8d702125661594e1b4f1eb2e77fd8a98b485cf19"
+  },
+  "local_raw_sha256": {
+    "q2l_AA.jsonl": "6f713556407c2184ce5d89385e788479eb8958a8ea741289379c4c6df7454b51",
+    "q2l_AA_resume20261204.jsonl": "47b018a1e757527203fe4602b18387ff3c5713b88e5922607395b4f3d1240420",
+    "q2l_ST_resume20261204.jsonl": "6a23201a6881a3dd2bb5d9605ca2d66d60b150917b2faee6d540de3ac4c27d6a"
+  },
+  "heldout_answer_changes": {
+    "AA": {
+      "n": 134,
+      "full": 49,
+      "restore_top10": 7,
+      "random_restore10_counts": [
+        49,
+        49,
+        49,
+        49,
+        49,
+        48,
+        49,
+        49,
+        49,
+        49
+      ],
+      "random_restore10_mean": 48.9
+    },
+    "ST": {
+      "n": 86,
+      "full": 27,
+      "restore_top10": 10,
+      "random_restore10_counts": [
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        27
+      ],
+      "random_restore10_mean": 27.0
+    }
+  },
+  "head_only_changes": {
+    "full": 62,
+    "selected10": 62,
+    "random10_mean": 0.7,
+    "n": 156
+  },
+  "position_second_choice": {
+    "normal": 29,
+    "full": 46,
+    "restore10": 30,
+    "n_presentations": 48
+  },
+  "figure_sha256": {
+    "two_limits.png": "352f06f54dbddfbc2f59464fbb01a087fb866f3b676b79eac6eb1fdd36b56949",
+    "q2l_restoration.png": "2746a0a42c28218a87daadc08778f512348b1c0354fe44b8d4a06127c304e916",
+    "block_selected10.png": "ec86c3c7aaf86268a3ef9e7660afaee0774f50db92ad578cbb24ccb4b0fdcca9",
+    "method.png": "788f2d5043bb65f18ece106237184bc21a62f23eee925536ed2d2e401122e557"
+  },
+  "script_sha256": "bcfe4a7dbb9101bd822621f705be08d8950f7ea2df43e36c5dfa843d94edb57f",
+  "matplotlib": "3.11.2"
+}

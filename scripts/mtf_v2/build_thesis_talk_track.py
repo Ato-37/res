@@ -1,4 +1,4 @@
-"""Write the final short talk track only after the completed head-count parity gate."""
+"""Historical 16-slide 2026-12-05 talk track; current 13-slide version is in docs/thesis_talk_track_20261207.md."""
 import argparse,json
 from pathlib import Path
 ap=argparse.ArgumentParser();ap.add_argument('--head-summary',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);a=ap.parse_args()
