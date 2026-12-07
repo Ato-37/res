@@ -17,7 +17,7 @@
 - **動画トークン削除dev8本完了**: 各3反復、通常/削除の回答24/24一致、正答3/8。通常1.690946秒→削除1.096402秒、対応差−.594545[−.694562,−.444844]秒、約35.2%短縮（N8探索、5+3中断跨ぎ）。選択肢差誤差.01105nat、全語彙差.06607は旧.05基準を超過。事後改訂前の不合格は維持。当時は一般精度維持未確認、後続test220結果は上記。
 - **順序追試完了**: q2l AA134/ST86、重複・失敗0、独立実装監査一致。入替順Yは+1.941[1.723,2.162]/+1.123[.946,1.318]nat、Holm2両方p<.001。回答変更55→7/134、23→9/86。意味判断回復と位置バイアス打消しは識別できず、元test再利用・AA演技重複の限界維持。experiments/2026-12-05_order_swap_followup.md。
 - **固定testの主解析は完了**（4条件とも上位10の復元が同層無作為より通常のロジット差に近い。q2l AA 1.599 [1.410,1.791] nat、q2l ST 1.397、v2q AA 0.238（小）、v2q ST 0.686、全てHolm p<.05）。Claudeが独立再計算で一致を確認。詳細 experiments/2026-12-04_heldout_primary_analysis.md、集計 results/mtf_heldout_primary_20261204.json。再解析・条件変更はしない。
-- 中間発表の現行版は本編21＋補足15＋参考文献1＋非表示2の計39ページ、Google Slides revision `v8slrfn5OLMtqw`。元論文の方法・層範囲を示す5・6枚目は、他の図に合わせて白地・細い灰線・青の強調へ統一。5の大きな塗りつぶしカードを除き、6をMatplotlibの角丸なし横棒に変更。画像は幅7.80百万EMU・高さ3.25百万EMUで、大きさを維持しつつ4枚目に近い余白。下部注記を隣接スライドに近い高さへそろえた。最終revisionの全39ページを画像確認、5・6は原寸で確認。42%結果は7枚目、自分の遮断結果は8枚目、選抜10だけの遮断62/156は13枚目、主結果は14枚目。時間配分は825秒＋切替45秒＝14分30秒の計画で発声未測定・実機投影未実施。実験数値は変更なし。詳細 experiments/2026-12-07_slide_visual_consistency.md、同日の slide_image_scale_revision / paper_method_slide_revision。
+- 中間発表の現行版は本編21＋補足15＋参考文献1＋非表示2の計39ページ、Google Slides revision `iCmuG1VuDSE88A`。5枚目は元論文の遮断法を、接続選択→softmax前の−∞マスク→同じ回答の確率比較に修正。14枚目は固定testの既存値をMatplotlibで再描画して目盛りの重なりを解消、21枚目は結果・課題・次を整理した。全39ページを画像確認し、5・14・21は原寸で文字切れ・重なり・ノートを確認。42%結果は7枚目、自分の遮断結果は8枚目、選抜10だけの遮断62/156は13枚目、主結果は14枚目。時間配分は825秒＋切替45秒＝14分30秒の計画で発声未測定・実機投影未実施。実験数値は変更なし。詳細 `experiments/2026-12-07_slide_5_14_21_revision.md` と同日の先行スライドログ。
 - 2026-12-06 CPU監査: 現行TVBench分割はAA開発186＋test134=全320、ST開発99＋test86=全185で未割当なし。AA test76/134が開発と同じ演技の別視点。固定testは既に複数回利用済みで、既存群を組み直しても新規独立確認にならない。ST演技識別は未確定。スライドと並行する新規GPU確認実験は開始しない。experiments/2026-12-06_parallel_experiment_feasibility.md。
 - 以下は既存開発結果の記録。独立testの証拠ではない。
 - 末尾への経路 q2l(層15–24)と質問←映像 v2q(層5–19)に有効ヘッド上位10を確認(既存開発評価集合で +0.804 / +0.511 nat、層一致無作為・必要性・ST 転用も支持)。
@@ -45,7 +45,7 @@
 - **履歴: 05:02 JST Codex確認**: mtf-n8-dec05.service active、GPUはq2l速度dev156のみPID1287696。token220は完走・独立監査済み。後続注意量対照は検証修復を準備、結果未閲覧。以下の停止記録は履歴。
 - **履歴: 2026-12-05 01:45には実行中ジョブなし**。mtf-resume-dec05.serviceは全キュー正常終了、ExecMainStatus0、inactive/dead、GPU compute process0。
 - 順序追試AA134/ST86、token削除8/8、head-count156/156は完走・独立監査・集計公開済み。再推論しない。追加のヘッド・層探索を開始しない。
-- 現行Slides revision `v8slrfn5OLMtqw` は39ページ（本編21）。全画像目視・番号/ノート確認。5・6枚目の図を周辺と同じ白・灰・青基調へ改稿、既存実験値は前版から不変。発表者の通し練習と実機投影確認が残る。一時作業画像は再開根拠にしない。
+- 現行Slides revision `iCmuG1VuDSE88A` は39ページ（本編21）。全画像目視、5・14・21を大型画像で確認。既存実験値は前版から不変。発表者の通し練習と実機投影確認が残る。一時作業画像は再開根拠にしない。
 - 図の生成コードはscripts/mtf_v2/build_thesis_accessible_figures.py、安全な図とmanifestはresults/figures/mtf_thesis_dec07/、台本はdocs/thesis_talk_track_20261207_15min.md。API応答には署名付きURLと画像参照があるためGitへ収録しない。
 - 12/4の21:13/21:48/23:30の停止、23:19等の再開は過去の履歴。詳細はexperiments/2026-12-04_codex_experiment_handoff.md、2026-12-04_all_experiments_stopped_2330.md、2026-12-05_experiment_resume.mdを参照。
 - 30分のユーザー向け報告はこの作業中のチャットで実施。恒久的なチャット自動配信は未設定。不要な常駐監査タイマーや追加GPUジョブを起動しない。
@@ -169,3 +169,4 @@
 - 2026-12-07 Codex: ユーザー指摘で新規5・6枚目の図を再設計。幅と高さ、図内文字を拡大し、説明文を整理。最終revision auur8CkrBMFexg の全39画像と5・6原寸を確認。結果数値・標本は変更せず。詳細 experiments/2026-12-07_slide_image_scale_revision.md。
 - 2026-12-07 Codex: ユーザー指摘で5・6枚目の図をデッキの白地・細線・青の強調に統一。層範囲図はMatplotlibで再生成し、画像を大きく保ったまま4・7枚目に近い余白へ配置。最終revision v8slrfn5OLMtqw の全39画像と5・6原寸を確認。詳細 experiments/2026-12-07_slide_visual_consistency.md。
 - 2026-12-07 Claude: 自由記述(open-ended)拡張の準備。元論文 App. B.1(選択肢なし・文の続き・モデル自身の最大確率トークンの相対確率変化、正解ラベル不要)に合わせた単一トークン版の runner/analyzer/テストを実装(scripts/mtf_v2/{flow_open_ended,open_ended_io,analyze_open_ended,test_open_ended}.py、CPU6件通過、GPU スモーク n=2 完走)。パイロット所見: scope=question では全遮断でも主指標がほぼ動かず(肯定的対照が成立しない可能性)、中断。本実験は未実行、既存多肢選択とのパリティ確認が次。出力 ~/external/mtf_v2/outputs/open_ended_20261207/。詳細 experiments/2026-12-07_open_ended_extension_plan.md。
+- 2026-12-07 Codex 22:00 JST: スライド5・14・21を修正。5は遮断の操作と固定した回答の確率比較を明示。14は既存test集計を再描画して目盛りと説明の重なりを解消。21は結果・課題・次を整理。Google Slides revision iCmuG1VuDSE88A の全39ページ画像を確認し、5・14・21は原寸とノートを照合。新規推論・結果変更なし。詳細 experiments/2026-12-07_slide_5_14_21_revision.md。
