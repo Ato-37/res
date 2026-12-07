@@ -1,46 +1,52 @@
+"""Large, presentation-sized diagram of Map the Flow's attention knockout."""
+
 from PIL import Image, ImageDraw, ImageFont
 
-OUT = '/tmp/mtf-paper-method.png'
-W, H = 2400, 700
-im = Image.new('RGB', (W, H), '#ffffff')
-d = ImageDraw.Draw(im)
-font = '/mnt/c/Windows/Fonts/YuGothM.ttc'
-f48 = ImageFont.truetype(font, 48)
-f42 = ImageFont.truetype(font, 42)
-f34 = ImageFont.truetype(font, 34)
-blue, red, ink, muted = '#2C668D', '#B65349', '#24343D', '#52616B'
-cards = [(25,25,735,525),(845,25,1555,525),(1665,25,2375,525)]
-for x0,y0,x1,y1 in cards:
-    d.rounded_rectangle((x0,y0,x1,y1), radius=28, fill='#F7F9FA', outline='#C9D4D9', width=3)
-for x, n, head in [(65,'1','経路を選ぶ'),(885,'2','マスクで遮断'),(1705,'3','影響を測る')]:
-    d.ellipse((x,60,x+80,140), fill=blue)
-    d.text((x+24,66), n, font=f48, fill='white')
-    d.text((x+105,65), head, font=f48, fill=ink)
-# source to target
-d.rounded_rectangle((90,245,280,345), radius=16, fill='#E6F0F6', outline=blue, width=3)
-d.text((118,265),'動画',font=f48,fill=ink)
-d.line((320,295,490,295),fill=blue,width=12)
-d.polygon([(490,295),(455,274),(455,316)],fill=blue)
-d.rounded_rectangle((525,245,680,345),radius=16,fill='#E6F0F6',outline=blue,width=3)
-d.text((545,265),'質問',font=f48,fill=ink)
-d.text((108,390),'接続は1種類ずつ調べる',font=f34,fill=muted)
-# mask and zero
-d.text((930,230),'注意スコア',font=f42,fill=ink)
-d.text((1200,230),'＋ (−∞)',font=f42,fill=red)
-d.line((940,350,1450,350),fill='#AEBEC7',width=5)
-d.text((930,380),'softmax後の重み = 0',font=f42,fill=ink)
-# probability comparison
-d.text((1725,220),'同じ回答の確率',font=f42,fill=ink)
-d.rounded_rectangle((1740,310,1875,385),radius=12,fill=blue)
-d.text((1765,320),'前',font=f42,fill='white')
-d.line((1900,350,2055,350),fill=red,width=10)
-d.polygon([(2055,350),(2018,329),(2018,371)],fill=red)
-d.rounded_rectangle((2090,310,2225,385),radius=12,fill=red)
-d.text((2115,320),'後',font=f42,fill='white')
-d.text((1735,430),'下がる層を探す',font=f34,fill=muted)
-for x in (775,1595):
-    d.line((x,215,x+50,215),fill='#AEBEC7',width=8)
-    d.polygon([(x+50,215),(x+28,200),(x+28,230)],fill='#AEBEC7')
-d.text((45,575),'9層幅で位置をずらして遮断 → 5層ごとに平均 → 確率が5%超下がる区間を採用',font=f42,fill=ink)
-im.save(OUT)
+
+OUT = "/tmp/mtf-paper-method.png"
+FONT = "/mnt/c/Windows/Fonts/YuGothM.ttc"
+W, H = 2400, 1000
+image = Image.new("RGB", (W, H), "#ffffff")
+draw = ImageDraw.Draw(image)
+f_title = ImageFont.truetype(FONT, 72)
+f_body = ImageFont.truetype(FONT, 65)
+f_small = ImageFont.truetype(FONT, 50)
+blue, red, ink = "#2C668D", "#B65349", "#24343D"
+light, border = "#F4F7F9", "#CBD7DE"
+
+
+def row(top: int, number: str, label: str) -> None:
+    draw.rounded_rectangle((30, top, 2370, top + 292), radius=24, fill=light, outline=border, width=3)
+    draw.ellipse((75, top + 87, 185, top + 197), fill=blue)
+    draw.text((108, top + 92), number, font=f_title, fill="white")
+    draw.text((235, top + 96), label, font=f_title, fill=ink)
+
+
+def arrow(x0: int, y: int, x1: int, color: str = blue) -> None:
+    draw.line((x0, y, x1 - 30, y), fill=color, width=12)
+    draw.polygon(((x1, y), (x1 - 39, y - 24), (x1 - 39, y + 24)), fill=color)
+
+
+row(15, "1", "経路を1つずつ選ぶ")
+draw.rounded_rectangle((1450, 98, 1735, 225), radius=18, fill="white", outline=blue, width=4)
+draw.text((1530, 122), "動画", font=f_body, fill=ink)
+arrow(1765, 162, 1960)
+draw.rounded_rectangle((1990, 98, 2290, 225), radius=18, fill="white", outline=blue, width=4)
+draw.text((2070, 122), "質問", font=f_body, fill=ink)
+draw.text((1455, 42), "例", font=f_small, fill=ink)
+
+row(353, "2", "マスクで接続を遮断")
+draw.text((1350, 445), "注意スコア ＋（−∞）", font=f_body, fill=ink)
+arrow(1675, 557, 1840, red)
+draw.text((1880, 516), "注意重み 0", font=f_body, fill=red)
+
+row(691, "3", "同じ回答の確率を比較")
+draw.rounded_rectangle((1420, 757, 1760, 900), radius=18, fill="white", outline=blue, width=4)
+draw.text((1455, 787), "遮断前", font=f_body, fill=ink)
+arrow(1790, 827, 1960, red)
+draw.rounded_rectangle((1990, 757, 2325, 900), radius=18, fill="white", outline=red, width=4)
+draw.text((2025, 787), "遮断後", font=f_body, fill=ink)
+draw.text((1440, 921), "元の回答を固定して確率の変化を見る", font=f_small, fill=ink)
+
+image.save(OUT)
 print(OUT)
