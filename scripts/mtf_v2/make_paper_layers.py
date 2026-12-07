@@ -1,38 +1,40 @@
-"""Large, presentation-sized layer ranges reported by Map the Flow."""
+"""Layer ranges reported by Map the Flow, as a reproducible Matplotlib chart."""
 
-from PIL import Image, ImageDraw, ImageFont
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib import font_manager
 
 
 OUT = "/tmp/mtf-paper-layers.png"
-FONT = "/mnt/c/Windows/Fonts/YuGothM.ttc"
-W, H = 2400, 1000
-image = Image.new("RGB", (W, H), "white")
-draw = ImageDraw.Draw(image)
-f_label = ImageFont.truetype(FONT, 78)
-f_tick = ImageFont.truetype(FONT, 57)
-f_range = ImageFont.truetype(FONT, 67)
-blue, ink, grid = "#2C668D", "#24343D", "#CAD6DC"
-x0, x1 = 810, 2240
+FONT = font_manager.FontProperties(fname="/mnt/c/Windows/Fonts/YuGothM.ttc")
+RANGES = (
+    ("フレーム間", 6, 15),
+    ("動画→質問", 6, 20),
+    ("質問→末尾", 16, 25),
+)
+BLUE, INK, GRID = "#315F85", "#232323", "#D5DDE2"
 
+fig, ax = plt.subplots(figsize=(12, 5), dpi=200, facecolor="white")
+ax.set_facecolor("white")
+for y, (name, first, last) in zip((2, 1, 0), RANGES):
+    ax.barh(y, last - first + 1, left=first - 0.5, height=0.55, color=BLUE, edgecolor="none")
+    ax.text(last + 0.8, y, f"{first}–{last}", va="center", ha="left", fontsize=27, color=INK, fontproperties=FONT)
 
-def xx(layer: int) -> float:
-    return x0 + (layer - 1) * (x1 - x0) / 31
-
-
-for layer in (1, 6, 15, 20, 25, 32):
-    x = xx(layer)
-    draw.line((x, 90, x, 830), fill=grid, width=4)
-    draw.text((x - 27, 875), str(layer), font=f_tick, fill=ink)
-
-for y, label, first, last in (
-    (140, "フレーム間", 6, 15),
-    (385, "動画→質問", 6, 20),
-    (630, "質問→末尾", 16, 25),
-):
-    draw.text((65, y + 30), label, font=f_label, fill=ink)
-    draw.rounded_rectangle((xx(first), y, xx(last), y + 155), radius=25, fill=blue)
-    draw.text((xx(last) + 25, y + 28), f"{first}–{last}", font=f_range, fill=ink)
-
-draw.text((630, 875), "層", font=f_tick, fill=ink)
-image.save(OUT)
+ax.set_xlim(0.5, 32.5)
+ax.set_ylim(-0.55, 2.55)
+ax.set_yticks((2, 1, 0), (row[0] for row in RANGES), fontproperties=FONT, fontsize=31, color=INK)
+ax.set_xticks((1, 6, 15, 20, 25, 32))
+ax.set_xticklabels(("1", "6", "15", "20", "25", "32"), fontproperties=FONT, fontsize=23, color=INK)
+ax.tick_params(axis="both", length=0, pad=15)
+ax.grid(axis="x", color=GRID, linewidth=1.4)
+ax.set_axisbelow(True)
+for side in ("top", "right", "left"):
+    ax.spines[side].set_visible(False)
+ax.spines["bottom"].set_color(GRID)
+ax.spines["bottom"].set_linewidth(1.4)
+ax.set_xlabel("モデルの層（全32層）", fontproperties=FONT, fontsize=23, color=INK, labelpad=14)
+fig.subplots_adjust(left=0.255, right=0.955, top=0.91, bottom=0.22)
+fig.savefig(OUT, dpi=200, facecolor="white")
 print(OUT)

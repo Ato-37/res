@@ -1,4 +1,4 @@
-"""Large, presentation-sized diagram of Map the Flow's attention knockout."""
+"""Diagram of the original paper's knockout, styled like the thesis deck."""
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -6,47 +6,51 @@ from PIL import Image, ImageDraw, ImageFont
 OUT = "/tmp/mtf-paper-method.png"
 FONT = "/mnt/c/Windows/Fonts/YuGothM.ttc"
 W, H = 2400, 1000
-image = Image.new("RGB", (W, H), "#ffffff")
+image = Image.new("RGB", (W, H), "white")
 draw = ImageDraw.Draw(image)
-f_title = ImageFont.truetype(FONT, 72)
-f_body = ImageFont.truetype(FONT, 65)
-f_small = ImageFont.truetype(FONT, 50)
-blue, red, ink = "#2C668D", "#B65349", "#24343D"
-light, border = "#F4F7F9", "#CBD7DE"
-
-
-def row(top: int, number: str, label: str) -> None:
-    draw.rounded_rectangle((30, top, 2370, top + 292), radius=24, fill=light, outline=border, width=3)
-    draw.ellipse((75, top + 87, 185, top + 197), fill=blue)
-    draw.text((108, top + 92), number, font=f_title, fill="white")
-    draw.text((235, top + 96), label, font=f_title, fill=ink)
+label = ImageFont.truetype(FONT, 76)
+detail = ImageFont.truetype(FONT, 67)
+small = ImageFont.truetype(FONT, 54)
+blue, red, ink = "#315F85", "#A94F45", "#232323"
+line, pale = "#AEB7BF", "#F4F6F8"
 
 
 def arrow(x0: int, y: int, x1: int, color: str = blue) -> None:
-    draw.line((x0, y, x1 - 30, y), fill=color, width=12)
-    draw.polygon(((x1, y), (x1 - 39, y - 24), (x1 - 39, y + 24)), fill=color)
+    draw.line((x0, y, x1 - 30, y), fill=color, width=11)
+    draw.polygon(((x1, y), (x1 - 38, y - 23), (x1 - 38, y + 23)), fill=color)
 
 
-row(15, "1", "経路を1つずつ選ぶ")
-draw.rounded_rectangle((1450, 98, 1735, 225), radius=18, fill="white", outline=blue, width=4)
-draw.text((1530, 122), "動画", font=f_body, fill=ink)
-arrow(1765, 162, 1960)
-draw.rounded_rectangle((1990, 98, 2290, 225), radius=18, fill="white", outline=blue, width=4)
-draw.text((2070, 122), "質問", font=f_body, fill=ink)
-draw.text((1455, 42), "例", font=f_small, fill=ink)
+def box(x0: int, y0: int, x1: int, y1: int, title: str) -> None:
+    draw.rounded_rectangle((x0, y0, x1, y1), radius=13, fill=pale, outline=line, width=4)
+    bounds = draw.textbbox((0, 0), title, font=detail)
+    draw.text(((x0 + x1 - bounds[2]) / 2, (y0 + y1 - bounds[3]) / 2 - 3), title, font=detail, fill=ink)
 
-row(353, "2", "マスクで接続を遮断")
-draw.text((1350, 445), "注意スコア ＋（−∞）", font=f_body, fill=ink)
-arrow(1675, 557, 1840, red)
-draw.text((1880, 516), "注意重み 0", font=f_body, fill=red)
 
-row(691, "3", "同じ回答の確率を比較")
-draw.rounded_rectangle((1420, 757, 1760, 900), radius=18, fill="white", outline=blue, width=4)
-draw.text((1455, 787), "遮断前", font=f_body, fill=ink)
-arrow(1790, 827, 1960, red)
-draw.rounded_rectangle((1990, 757, 2325, 900), radius=18, fill="white", outline=red, width=4)
-draw.text((2025, 787), "遮断後", font=f_body, fill=ink)
-draw.text((1440, 921), "元の回答を固定して確率の変化を見る", font=f_small, fill=ink)
+for y in (335, 665):
+    draw.line((85, y, 2315, y), fill="#D9DFE3", width=3)
+
+for n, y, title in (("1", 120, "経路を1つ選ぶ"), ("2", 450, "マスクで遮断"), ("3", 780, "同じ回答の確率を測る")):
+    draw.ellipse((93, y - 37, 183, y + 53), outline=blue, width=5)
+    draw.text((119, y - 38), n, font=detail, fill=blue)
+    draw.text((245, y - 40), title, font=label, fill=ink)
+
+# One connection is an example; the preceding slide displays all three paths.
+draw.text((1380, 55), "例", font=small, fill="#65727B")
+box(1370, 130, 1730, 266, "動画")
+arrow(1765, 198, 1935)
+box(1970, 130, 2330, 266, "質問")
+
+# Mask before softmax, then the chosen edge has zero attention weight.
+draw.text((1330, 407), "注意スコア", font=detail, fill=ink)
+draw.text((1710, 407), "+", font=detail, fill=ink)
+draw.text((1785, 407), "マスク（−∞）", font=detail, fill=red)
+draw.text((1445, 535), "softmax後の重み = 0", font=detail, fill=ink)
+
+# Follow the same original answer under both conditions; no fabricated values.
+box(1325, 745, 1735, 890, "遮断前")
+arrow(1775, 818, 1910)
+box(1945, 745, 2350, 890, "遮断後")
+draw.text((1360, 913), "元の回答を固定して比較", font=small, fill="#4C5962")
 
 image.save(OUT)
 print(OUT)
