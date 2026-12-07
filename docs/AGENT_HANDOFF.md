@@ -17,7 +17,7 @@
 - **動画トークン削除dev8本完了**: 各3反復、通常/削除の回答24/24一致、正答3/8。通常1.690946秒→削除1.096402秒、対応差−.594545[−.694562,−.444844]秒、約35.2%短縮（N8探索、5+3中断跨ぎ）。選択肢差誤差.01105nat、全語彙差.06607は旧.05基準を超過。事後改訂前の不合格は維持。当時は一般精度維持未確認、後続test220結果は上記。
 - **順序追試完了**: q2l AA134/ST86、重複・失敗0、独立実装監査一致。入替順Yは+1.941[1.723,2.162]/+1.123[.946,1.318]nat、Holm2両方p<.001。回答変更55→7/134、23→9/86。意味判断回復と位置バイアス打消しは識別できず、元test再利用・AA演技重複の限界維持。experiments/2026-12-05_order_swap_followup.md。
 - **固定testの主解析は完了**（4条件とも上位10の復元が同層無作為より通常のロジット差に近い。q2l AA 1.599 [1.410,1.791] nat、q2l ST 1.397、v2q AA 0.238（小）、v2q ST 0.686、全てHolm p<.05）。Claudeが独立再計算で一致を確認。詳細 experiments/2026-12-04_heldout_primary_analysis.md、集計 results/mtf_heldout_primary_20261204.json。再解析・条件変更はしない。
-- 中間発表の現行版は本編19＋補足15＋参考文献1＋非表示2の計37ページ、Google Slides revision `1F8ATzzqzWBBPQ`。15分指定に合わせ、元論文42%の結果を5枚目、自分の経路遮断結果を6枚目、選抜10だけの遮断62/156を11枚目、主結果を12枚目に置いた。1例・0–10個曲線と、別実験と明示した動画トークン削除を本編に追加。元論文・モデル・データ・通常の定義・正解との違い・演技重複を明記。4図はmatplotlibで既存結果から再生成・独立監査一致。全37ページを画像目視、ページ番号とノートを確認。時間配分は14分30秒の計画で発声未測定・実機投影未実施。詳細 experiments/2026-12-07_slide_accessibility_revision.md、experiments/2026-12-07_fifteen_minute_slides.md。
+- 中間発表の現行版は本編19＋補足15＋参考文献1＋非表示2の計37ページ、Google Slides revision `bpLSOTT74q7yDA`。15分指定に合わせ、元論文42%の結果を5枚目、自分の経路遮断結果を6枚目、選抜10だけの遮断62/156を11枚目、主結果を12枚目に置いた。1例・0–10個曲線と、別実験と明示した動画トークン削除を本編に追加。元論文・モデル・データ・通常の定義・正解との違い・演技重複を明記。4図はmatplotlibで既存結果から再生成・独立監査一致。全37ページを画像目視、ページ番号とノートを確認。時間配分は14分30秒の計画で発声未測定・実機投影未実施。詳細 experiments/2026-12-07_slide_accessibility_revision.md、experiments/2026-12-07_fifteen_minute_slides.md、experiments/2026-12-07_beginner_slide_refinement.md。
 - 2026-12-06 CPU監査: 現行TVBench分割はAA開発186＋test134=全320、ST開発99＋test86=全185で未割当なし。AA test76/134が開発と同じ演技の別視点。固定testは既に複数回利用済みで、既存群を組み直しても新規独立確認にならない。ST演技識別は未確定。スライドと並行する新規GPU確認実験は開始しない。experiments/2026-12-06_parallel_experiment_feasibility.md。
 - 以下は既存開発結果の記録。独立testの証拠ではない。
 - 末尾への経路 q2l(層15–24)と質問←映像 v2q(層5–19)に有効ヘッド上位10を確認(既存開発評価集合で +0.804 / +0.511 nat、層一致無作為・必要性・ST 転用も支持)。
@@ -45,8 +45,8 @@
 - **履歴: 05:02 JST Codex確認**: mtf-n8-dec05.service active、GPUはq2l速度dev156のみPID1287696。token220は完走・独立監査済み。後続注意量対照は検証修復を準備、結果未閲覧。以下の停止記録は履歴。
 - **履歴: 2026-12-05 01:45には実行中ジョブなし**。mtf-resume-dec05.serviceは全キュー正常終了、ExecMainStatus0、inactive/dead、GPU compute process0。
 - 順序追試AA134/ST86、token削除8/8、head-count156/156は完走・独立監査・集計公開済み。再推論しない。追加のヘッド・層探索を開始しない。
-- 現行Slides revision `1F8ATzzqzWBBPQ` は37ページ（本編19）。全画像目視・番号/ノート確認。4図の値・入力ハッシュは前版から不変で独立監査済み。発表者の通し練習と実機投影確認が残る。一時作業ファイル `/tmp/mtf-slides-dec07/` は再開根拠にしない。
-- 図の生成コードはscripts/mtf_v2/build_thesis_accessible_figures.py、安全な図とmanifestはresults/figures/mtf_thesis_dec07/、台本はdocs/thesis_talk_track_20261207.md。API応答には署名付きURLと画像参照があるためGitへ収録しない。
+- 現行Slides revision `bpLSOTT74q7yDA` は37ページ（本編19）。全画像目視・番号/ノート確認。4図の値・入力ハッシュは前版から不変で独立監査済み。発表者の通し練習と実機投影確認が残る。一時作業ファイル `/tmp/mtf-slides-dec07/` は再開根拠にしない。
+- 図の生成コードはscripts/mtf_v2/build_thesis_accessible_figures.py、安全な図とmanifestはresults/figures/mtf_thesis_dec07/、台本はdocs/thesis_talk_track_20261207_15min.md。API応答には署名付きURLと画像参照があるためGitへ収録しない。
 - 12/4の21:13/21:48/23:30の停止、23:19等の再開は過去の履歴。詳細はexperiments/2026-12-04_codex_experiment_handoff.md、2026-12-04_all_experiments_stopped_2330.md、2026-12-05_experiment_resume.mdを参照。
 - 30分のユーザー向け報告はこの作業中のチャットで実施。恒久的なチャット自動配信は未設定。不要な常駐監査タイマーや追加GPUジョブを起動しない。
 
@@ -164,3 +164,4 @@
 - 2026-12-06 Codex 02:11 JST: 注意量対照を反映したSlides36ページの前作業画像監査と、同一revisionのライブ照合・独立の科学/構造監査を記録。10分の発声練習は未実施。同時に固定TVBench分割の全件使用とAA演技重複をCPUで再確認し、新規独立群がないためスライドと並行するGPU実験を見送った。詳細 experiments/2026-12-06_attention_slide_final_review.md、2026-12-06_parallel_experiment_feasibility.md。
 - 2026-12-07 Codex: 中間発表を本編13・総37ページに再構成。データ生成4図、初学者向け用語と流れ、選抜10だけ遮断の62/156、正答との区別を前面化。元テンプレートを保持し全画像・ノート・ページ番号・構造チェックを確認。独立の数値/図コード/本文監査の指摘を修復。詳細 experiments/2026-12-07_slide_accessibility_revision.md。
 - 2026-12-07 Codex: 15分発表指定に合わせ本編19・総37ページへ再構成。元論文の42%結果と自分の経路結果を5・6枚目、ヘッド主結果を11・12枚目に配置。選んだ1例、ヘッド数曲線、別実験の動画削除を追加。全37ページの画像、番号、ノートを確認。時間配分は14分30秒計画で発声未測定。詳細 experiments/2026-12-07_fifteen_minute_slides.md。
+- 2026-12-07 Codex: 現行19枚版を旧評価に照らして再修正。6枚目の支持判定と棒の違い、7枚目の元論文との差、13枚目の条件付き例、14枚目の遮断/復元方向、17–18枚目の用語と評価群、19枚目の結論を明確化。全37ページを画像で再確認し、折返しを修復。新実験なし。詳細 experiments/2026-12-07_beginner_slide_refinement.md。
