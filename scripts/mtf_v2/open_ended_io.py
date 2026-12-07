@@ -3,7 +3,8 @@ CPU-testable: no model needed. The first generated token after the forced answer
 import random
 from collections import defaultdict
 
-RANGES = {"v2q": range(5, 20), "q2l": range(15, 25)}  # 0-based layers, same as flow_attention_control.py
+RANGES = {"v2q": range(5, 20), "q2l": range(15, 25),  # 0-based layers, same as flow_attention_control.py
+          "v2l": range(9, 24)}  # free-form only: video -> last; layers 9-23 = union of the 9-layer windows starting 9, 12, 15 that moved the endpoint most (layers_dev20.jsonl, dev)
 
 
 def gold_foil(item):
