@@ -176,3 +176,4 @@
 - 2026-12-08 Claude 07:45 JST: 自由記述用ヘッド選抜が完走(30/30本、14,400件)。上位10は results/open_ended_v2l_heads_20261208.json(video→末尾、層9–23)。探索的で未確認、test 未実行。次: ランナーに v2l と対照集合を追加し、集合を固定、delta_min と主解析を固定してから dev 156本。詳細は計画ログ §7。定期報告は終了。
 - 2026-12-08 Claude: 利用者指示で自由記述vs多肢選択の比較を開始。解析固定 experiments/2026-12-08_format_compare_protocol.md、キュー scripts/mtf_v2/queues/queue_format_compare_20261208.sh(systemd user mtf-fmt-dec08、順: mc層地図→AA dev30→AA test→ST test→解析、見込み約10時間)。出力 ~/external/mtf_v2/outputs/format_compare_20261208/。途中の効果は読まない。中断時は flow_format_compare.py を --done_from と新しい出力名で再開。
 - 2026-12-08 Claude: 追加学習(経路抑制)の計画を experiments/2026-12-08_pathway_regularization_training_plan.md に作成(未実行、別セッションへ引き継ぎ予定)。冒頭§0に実行中の形式比較ジョブの引き継ぎ手順あり。
+- 2026-12-08 Claude: 追加学習は研究室サーバーで行う(利用者指示)。計画書の§5を環境移行に差し替え、学習前に NExT-QA 上で上位10ヘッドの支配性を確認する段階を追加。
