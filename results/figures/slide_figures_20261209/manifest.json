@@ -1,0 +1,15 @@
+{
+  "inputs_sha256": {
+    "head_count": "0175bc9bb012122c01927e36a2b55c8dde46cca2b8ceef1cd862efe084911785",
+    "attn": "3b56f227ca4c42eff186ce3dfcb792305642a2f489e074f063c5c443d9cb7a9f",
+    "offset": "c8a06bee05fa5f4e1660a907934bfe120e139092af85496e638b75fd06dbab94"
+  },
+  "script_sha256": "c7e8442ae3c287815a270d5a6e0a68368f212da10c4edb7e14e621ac21f2a39a",
+  "matplotlib": "3.11.2",
+  "font_sha256": "457b306f719a002f1d037b2a3942f2abfa8a55d7bb109bf8950341a3129adb46",
+  "figures_sha256": {
+    "disagree.png": "b875ad5af30dab25f82738edd086449a830e65257a5d6355893b7642b21ea569",
+    "attn.png": "f2d5d40ba8e798877198862f4e08e27ac6ff40be86793e26cf865099d922f1c7",
+    "offset.png": "0d0864e9560f54583d1cd1b489213198741bcc496636aa5bad77ac2096ff2459"
+  }
+}

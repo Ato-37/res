@@ -15,7 +15,7 @@ def main():
     out = {"delta_min": delta, "tasks": {}, "files_sha256": {}}; family = []
     for task, f in zip(TASKS, a.files):
         meta, byv = load(f); rows = list(byv.values()); assert meta["task"] == task and meta["part"] == "test" and set(byv) == set(meta["cohort"])
-        out["files_sha256"][os.path.basename(f)] = hashlib.sha256(open(f, "rb").read()).hexdigest()
+        for fp in f.split(","): out["files_sha256"][os.path.basename(fp)] = hashlib.sha256(open(fp, "rb").read()).hexdigest()  # f may be comma-joined shards
         F = [r["fmt"]["mc"] for r in rows]
         t = {"n": len(rows), "cells": {}, "normal": {"p_top1_mean": float(np.mean([x["p_normal"] for x in F])), "correct": int(sum(x["normal"]["m"] > 0 for x in F))}}
         for path in ("q2l", "v2q"):
