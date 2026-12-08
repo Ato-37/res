@@ -27,7 +27,7 @@ ap.add_argument("--cond", default="")
 ap.add_argument("--limit", type=int, default=0, help="use only the first N items (stage-2 preliminary runs / smoke)")
 ap.add_argument("--epochs", type=int, default=0, help="override config epochs (stage-2 preliminary runs only)")
 ap.add_argument("--adapter", default="")
-ap.add_argument("--part", choices=["monitor", "test"], default="monitor")
+ap.add_argument("--part", choices=["monitor", "test", "transfer"], default="monitor")  # transfer: dev videos of tasks never trained on
 ap.add_argument("--allow_test", action="store_true")
 ap.add_argument("--model_path", default=os.path.expanduser(os.environ.get("MTF_MODEL_PATH", "~/external/models/LLaVA-NeXT-7B-Video-FT")))
 a = ap.parse_args()
@@ -320,10 +320,13 @@ elif a.mode == "eval":
     if a.adapter:
         model.language_model = PeftModel.from_pretrained(llama, a.adapter)
     model.eval()
-    items = monitor_items if a.part == "monitor" else test_items(split, cfg["tasks"])
+    TRANSFER = ["Moving Direction", "Action Sequence", "Object Count"]
+    items = {"monitor": lambda: monitor_items, "test": lambda: test_items(split, cfg["tasks"]),
+             "transfer": lambda: [(t, v) for t in TRANSFER for v in split["tasks"][t]["dev"]]}[a.part]()
+    conds = ["normal"] if a.part == "transfer" else EVAL_CONDS
     json.dump(manifest({"part": a.part, "adapter": (a.adapter or "none").replace(os.path.expanduser("~"), "~"), "adapter_sha256": sha256_file(os.path.join(a.adapter, "adapter_model.safetensors")) if a.adapter else None,
                         "n_items": len(items)}), open(os.path.join(a.out, "manifest.json"), "x"), indent=1)
     for t, v in items:
-        emit(evaluate(prepare(t, v), EVAL_CONDS))
+        emit(evaluate(prepare(t, v), conds))
 
 log.close()
