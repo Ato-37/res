@@ -304,6 +304,8 @@ elif a.mode == "train":
                 emit({"opt_step": step, "lr": lr, "grad_norm": round(gn, 6), "mean_loss": round(sum(acc_loss) / len(acc_loss), 5),
                       "elapsed_min": round((time.time() - t_start) / 60, 2)})
                 acc_loss = []; step += 1
+        if ep not in cfg.get("monitor_epochs", range(epochs)) and ep != epochs - 1:
+            continue
         model.eval()
         rows = [evaluate(prepare(t, v), EVAL_CONDS) for t, v in mon]
         for r in rows: emit({"monitor_ep": ep, **r})
