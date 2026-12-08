@@ -54,9 +54,9 @@ vals_o = opt + [float(np.mean(oth))]; vals_s = stem + [float(np.mean([100 * shar
 y = np.arange(len(lab))[::-1]
 f, ax = plt.subplots(figsize=(9.6, 4.3))
 ax.barh(y, vals_o, color=[NAVY] * 10 + [GRAY], height=.68, label="選択肢の文")
-ax.barh(y, vals_s, left=vals_o, color=[ORANGE] * 10 + [LGRAY], height=.68, label="問題文")
+ax.barh(y, vals_s, left=vals_o, color=["#9DB4C9"] * 10 + [LGRAY], height=.68, label="問題文")
 ax.text(-2, float(np.mean(y[:10])), "選んだ\n10個", ha="right", va="center", fontsize=15); ax.plot([-1, -1], [y[9] - .35, y[0] + .35], color=INK, lw=1, clip_on=False)
-ax.text(vals_o[9] + vals_s[9] + 1, y[9], f"問題文 {vals_s[9]:.0f}%", va="center", ha="left", color=ORANGE, fontsize=13)
+ax.text(vals_o[9] + vals_s[9] + 1, y[9], f"問題文 {vals_s[9]:.0f}%", va="center", ha="left", color=INK, fontsize=13)
 for yi, v in zip(y, vals_o): ax.text(v - 1.2 if v > 12 else v + 1, yi, f"{v:.0f}%", va="center", ha="right" if v > 12 else "left", color="white" if v > 12 else INK, fontsize=13)
 ax.set_yticks(y); ax.set_yticklabels(lab, fontsize=13); ax.set_xlim(0, 100); ax.set_xticks([0, 50, 100]); ax.set_xticklabels(["0%", "50%", "100%"])
 ax.set_xlabel("末尾からの注意の割合"); ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, frameon=False, fontsize=13)
