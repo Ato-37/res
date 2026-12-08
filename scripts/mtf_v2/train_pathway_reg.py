@@ -211,9 +211,9 @@ if a.mode == "smoke":
         finally: undo()
         return lora_grads()
     # (i) count how often the installed mask is substituted in each blocked layer: forward + recompute-in-backward = 2 per layer
-    calls = defaultdict(int)
+    calls = defaultdict(int); real_install = install
     def counting_install(layer_list, masks):
-        undo_inner = install(layer_list, masks); saved = {}
+        undo_inner = real_install(layer_list, masks); saved = {}
         for l in masks:
             f = layer_list[l].self_attn.forward; saved[l] = f
             def w(*args, _f=f, _l=l, **kw):
@@ -224,7 +224,6 @@ if a.mode == "smoke":
             for l, f in saved.items(): layer_list[l].self_attn.forward = f
             undo_inner()
         return undo
-    real_install = install
     globals()["install"] = counting_install
     torch.cuda.reset_peak_memory_stats(); t0 = time.time()
     g_ck = grad_with(True, heads); t_step = time.time() - t0; mem_ck = torch.cuda.max_memory_allocated() / 2**30
