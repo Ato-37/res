@@ -177,3 +177,4 @@
 - 2026-12-08 Claude: 利用者指示で自由記述vs多肢選択の比較を開始。解析固定 experiments/2026-12-08_format_compare_protocol.md、キュー scripts/mtf_v2/queues/queue_format_compare_20261208.sh(systemd user mtf-fmt-dec08、順: mc層地図→AA dev30→AA test→ST test→解析、見込み約10時間)。出力 ~/external/mtf_v2/outputs/format_compare_20261208/。途中の効果は読まない。中断時は flow_format_compare.py を --done_from と新しい出力名で再開。
 - 2026-12-08 Claude: 追加学習(経路抑制)の計画を experiments/2026-12-08_pathway_regularization_training_plan.md に作成(未実行、別セッションへ引き継ぎ予定)。冒頭§0に実行中の形式比較ジョブの引き継ぎ手順あり。
 - 2026-12-08 Claude: 追加学習は研究室サーバーで行う(利用者指示)。計画書の§5を環境移行に差し替え、学習前に NExT-QA 上で上位10ヘッドの支配性を確認する段階を追加。
+- 2026-12-08 Claude: 利用者決定で追加学習の本命を経路全体の遮断(末尾→質問欄、層15–24)に変更。主対照は層0–9の同じ遮断。上位10ヘッド版は追加条件。計画書 §2/§6/§7 更新。
