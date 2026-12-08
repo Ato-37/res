@@ -1,6 +1,6 @@
 # 固定ヘッドを未使用の3課題で確認する: 事前固定(2026-12-08 夜, Claude)
 
-発端: 利用者指摘「2課題では弱い」。この文書は AA/ST の比較実験(2026-12-08_format_compare_protocol.md)の結果を見る前、かつ本実行の前にコミットする。ASSUMED-CLEARED (pending user confirmation): 追加の GPU 時間(約13時間)。
+発端: 利用者指摘「2課題では弱い」。この文書は AA/ST の比較実験(2026-12-08_format_compare_protocol.md)の結果を見る前、かつ本実行の前にコミットする。ASSUMED-CLEARED (pending user confirmation): 追加の GPU 時間(約4時間)。
 
 ## 対象
 TVBench の Action Sequence(test 164本)、Moving Direction(test 108本)、Object Count(test 87本)。全数。これらの動画は経路全体の解析(再現・層地図)には使ったが、**固定したヘッド集合の評価には一度も使っていない**。
@@ -15,4 +15,4 @@ TVBench の Action Sequence(test 164本)、Moving Direction(test 108本)、Objec
 - 全課題をまとめた1つの値は出さない(課題ごとに報告)。
 
 ## 限界
-同じベンチマーク・同じモデル。Moving Direction は4択で正答率がほぼ偶然水準のため、正答数は解釈しない(出力の復元は測れる)。Moving Direction / Object Count の自由記述は正解と誤答の先頭語の差を定義できないので記述しない。
+同じベンチマーク・同じモデル。Moving Direction は4択で正答率がほぼ偶然水準のため、正答数は解釈しない(出力の復元は測れる)。
