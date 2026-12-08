@@ -184,3 +184,8 @@
 - 2026-12-08 Claude 夜: 固定ヘッドを未使用の3課題(AS/MD/OC test)で確認する実験を予約(systemd user mtf-tasks-dec08、混合実験の後、多肢選択のみ・q2l/v2qに変更(21時台の利用者指示)、約4時間、翌6時ごろ終了見込み)。protocol experiments/2026-12-08_more_tasks_protocol.md、出力 ~/external/mtf_v2/outputs/more_tasks_20261208/。GPU スモークはキュー内。
 - 2026-12-08 Codex 21:10 JST: 中間発表の本編・補足17図を共通Matplotlib生成器で揃え、全39ページを描画監査。独立監査の6枚目ラベル接触を修復して原寸再確認。元データとの照合、`py_compile` 通過。新実験なし。詳細 `experiments/2026-12-08_unified_slide_chart_style.md`。
 - 2026-12-08 Codex 21:35 JST: 利用者指摘に対応し図の線・文字・画像枠を拡大。本編9図の左端と幅を揃え、補足8図も更新。全40ページを再描画し、7と補足33の説明被りと補足ページ番号を修正。新実験なし。詳細 `experiments/2026-12-08_slide_legibility_revision.md`。
+
+## 2026-12-08 22時台 (Claude) 追加解析とスライド改訂
+- `experiments/2026-12-08_offset_control_result.md`: q2l 上位10復元は「A側への一律補正(事後に最良値)」より通常回答に近い(4条件すべて。127 vs 115 など)。事後・探索的。
+- 利用者指摘: 最大の弱点は8フレーム(元論文の解析と同じ設定)。16フレームの頑健性確認は未計画・未実行。
+- 実行中の GPU ジョブ(fmt → mix → tasks)は変更なし。
