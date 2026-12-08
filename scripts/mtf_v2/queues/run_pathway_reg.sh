@@ -2,12 +2,12 @@
 # Pathway-regularization fine-tuning runner for the lab server (perseverance). Plan: experiments/2026-12-08_pathway_regularization_training_plan.md
 # Usage: bash scripts/mtf_v2/queues/run_pathway_reg.sh NAME -- <train_pathway_reg.py args except --out>
 # Writes ~/mtf/outputs/pathway_reg/NAME (never overwritten), then copies log.jsonl + manifest.json (no adapters, no media)
-# to results/pathway_reg/NAME, left uncommitted: the server has no GitHub credentials, so publish from the workstation.
+# to ~/mtf/publish/pathway_reg/NAME (outside the checkout, so git pull never collides): the server has no GitHub credentials, so publish from the workstation.
 set -euo pipefail
 NAME="$1"; shift; [ "${1:-}" = "--" ] && shift
 REPO="$(cd "$(dirname "$0")/../../.." && pwd)"; cd "$REPO"
 source "$HOME/mtf/env.sh"
-PY="$HOME/mtf/venv310/bin/python"; OUT="$HOME/mtf/outputs/pathway_reg/$NAME"; PUB="results/pathway_reg/$NAME"
+PY="$HOME/mtf/venv310/bin/python"; OUT="$HOME/mtf/outputs/pathway_reg/$NAME"; PUB="$HOME/mtf/publish/pathway_reg/$NAME"
 [ -e "$OUT" ] && { echo "exists $OUT"; exit 1; }
 [ -e "$PUB" ] && { echo "exists $PUB"; exit 1; }
 mkdir -p "$(dirname "$OUT")" "$HOME/mtf/logs"
@@ -24,5 +24,5 @@ for f in log.jsonl manifest.json; do [ -f "$OUT/$f" ] && cp "$OUT/$f" "$PUB/"; d
 echo "{\"exit_code\": $RC, \"finished\": \"$(date '+%FT%T%z')\"}" > "$PUB/status.json"
 if grep -q "$HOME" "$PUB"/*; then echo "WARNING: absolute path found in $PUB; do not publish as is"; fi
 du -sh "$PUB"
-echo "== wrote $PUB (uncommitted)"
+echo "== wrote $PUB"
 exit "$RC"

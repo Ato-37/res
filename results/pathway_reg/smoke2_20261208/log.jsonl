@@ -1,0 +1,5 @@
+{"check": "lora_init_parity", "max_abs_margin_diff": 0.0, "pass": true, "n_lora_params": 67108864}
+{"check": "mask_applied_in_forward_and_recompute", "calls_per_layer": {"15": 2, "16": 2, "17": 2, "18": 2, "19": 2, "20": 2, "21": 2, "22": 2, "23": 2, "24": 2}, "pass": true}
+{"check": "grad_ckpt_vs_nockpt_under_C1_block", "skipped": "OOM without checkpointing"}
+{"check": "grad_blocked_vs_unblocked", "rel_diff": 39.249271981432756, "pass": true}
+{"check": "cost", "fwd_bwd_sec_ckpt": [1.514, 1.354, 1.35, 1.349], "prepare_sec": 0.357, "first_step_sec": 3.404, "peak_mem_gib_ckpt": 18.08, "peak_mem_gib_nockpt": null, "peak_mem_gib_train_steps": 18.74}

@@ -135,7 +135,7 @@ def evaluate(c, conds):
 
 def manifest(extra):
     m = {"script": "train_pathway_reg.py", "script_sha256": sha256_file(__file__), "lib_sha256": sha256_file(os.path.join(HERE, "pathway_reg_lib.py")),
-         "config": a.config, "config_sha256": sha256_file(a.config), "config_body": cfg, "git_commit": git_commit(), "mode": a.mode,
+         "config": os.path.relpath(a.config, REPO), "config_sha256": sha256_file(a.config), "config_body": cfg, "git_commit": git_commit(), "mode": a.mode,
          "argv": [x.replace(os.path.expanduser("~"), "~") for x in sys.argv[1:]], "host": socket.gethostname(), "gpu": torch.cuda.get_device_name(0), "python": platform.python_version(),
          "torch": torch.__version__, "cuda": torch.version.cuda, "transformers": transformers.__version__, "peft": peft.__version__,
          "model_config_sha256": sha256_file(os.path.join(a.model_path, "config.json")), "readout": "fp32_lm_head", "attn": "eager",
