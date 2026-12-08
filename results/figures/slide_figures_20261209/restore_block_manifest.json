@@ -1,0 +1,34 @@
+{
+  "inputs_sha256": {
+    "heldout_20261203/q2l_AA.jsonl": "6f713556407c2184ce5d89385e788479eb8958a8ea741289379c4c6df7454b51",
+    "heldout_20261203/q2l_AA_resume20261204.jsonl": "47b018a1e757527203fe4602b18387ff3c5713b88e5922607395b4f3d1240420",
+    "heldout_20261203/q2l_ST_resume20261204.jsonl": "6a23201a6881a3dd2bb5d9605ca2d66d60b150917b2faee6d540de3ac4c27d6a",
+    "hc_knock_AA_q2l_20261130.jsonl": "d51053c064780cd49c8e30dd4eda5abfb424cbbabc0775ce131e12409a10fa48"
+  },
+  "values_pct": {
+    "restore": {
+      "動作": [
+        63.43283582089553,
+        63.507462686567166,
+        94.77611940298507
+      ],
+      "場面": [
+        68.6046511627907,
+        68.6046511627907,
+        88.37209302325581
+      ]
+    },
+    "block": [
+      60.256410256410255,
+      60.256410256410255,
+      99.55128205128206
+    ]
+  },
+  "script_sha256": "f817f74034b8efabaea5bfdfcfb4cb95598b8478d7ee98d7bbb739b971341ef3",
+  "matplotlib": "3.11.2",
+  "font_sha256": "457b306f719a002f1d037b2a3942f2abfa8a55d7bb109bf8950341a3129adb46",
+  "figures_sha256": {
+    "restore.png": "e82b028002c96db7838aeba219a01c26c9298fc1ba6fcab4fcb904810c079836",
+    "block.png": "e5b1700980481a79c29efcfa98eea3f952f04e051af237118823056be18b668b"
+  }
+}
