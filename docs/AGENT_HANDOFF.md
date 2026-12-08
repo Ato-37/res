@@ -248,3 +248,13 @@
 - 16枚目: 「質問→末尾の10個」と経路を明記、開発本数と「分散」を削除(表: 4個 62〜78% vs 同層の他ヘッド 4〜8%、残り1個は問題文に80%)。ノートの「分散」も置換。
 - 17枚目タイトル「動画ごとに答えを戻している」。19枚目: 元論文の再確認にあたる結論を削り、分かったこと3点・残る課題2点に。
 - PDF出力で全45枚を描画し確認: 12/15/16/17/19に重なり・はみ出しなし。10枚目の見た目改善は未着手(カード型は不採用なので別案を要提示)。
+
+## 2026-12-09 (Claude) 追加3課題の実験を再開
+- 利用者指示「実験再開して」。`scripts/mtf_v2/queues/queue_more_tasks_resume_20261209.sh` を systemd user `mtf-tasks-resume-dec09` で起動(ログ `~/external/mtf_v2/outputs/more_tasks_20261208/queue_resume_20261209.log`)。
+- 順: OC 残り(--done_from 旧 test_OC.jsonl 9本 → 新 shard `test_OC_resume_20261209.jsonl`)→ MD 全108 → AS 全164 → 解析(OC は2 shard をカンマ連結、loader が重複拒否・cohort 完全性を確認)。解析器はカンマ連結のハッシュ記録に対応するよう1行修正。プロトコル・閾値は不変(2026-12-08_more_tasks_protocol.md)。途中の値は見ない。
+- 中断時: 各 shard を --done_from に足して新しい出力名で再開。
+
+## 2026-12-09 (Claude) スライドのグラフを Matplotlib 化(利用者指摘「グラフを直接作るのは誠実でない」)
+- 図形で手描きしていたグラフを、保存済みの結果ファイルから Matplotlib で描いた画像に置換: 10(動画の使い分け、split ファイルから)、13(test 復元、heldout 生出力から再計算)、14(dev 遮断、hc_knock 生出力から)、15(head_count 要約)、16(注意の向き先、hc_attn 生出力から)、17(offset_control 要約)。スクリプト `scripts/mtf_v2/build_dec09_{slide_figures,split_figure,restore_block_figures}.py`、図と manifest(入力 sha256)は `results/figures/slide_figures_20261209/`。画像は raw.githubusercontent の commit 固定 URL で挿入。
+- 再計算で判明: 13枚目の動作「無作為10個を戻す」は 63.5% で、四捨五入すると 64%(旧表は 63%)。図は 64%。他の値は一致(60.3/60.3/99.6、63/95、69/69/88)。
+- 利用者指摘で 10・16枚目の橙をやめ紺の濃淡に、10枚目は本数を表示しない。17枚目の注は1行に(選択肢入替の記述を削除)。6枚目(元論文の値)は図形のまま。
