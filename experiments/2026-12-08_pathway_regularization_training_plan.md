@@ -2,6 +2,17 @@
 
 状態: **計画のみ。学習は一切未実行。** データ取得・GPU の確保は未了。
 
+## 更新(2026-12-08 夜, 利用者決定)— §3・§5・§6 より優先
+- **データは TVBench に変更**(NExT-QA は使わない)。TVBench で見つけた有効な経路・ヘッド(q2l, 層15–24, 上位10)をもとに追加学習する。
+  - 学習・監視: 固定 split `scripts/mtf_v2/tvbench_split_v1.json`(SHA d8a689bf…)の **dev** の Action Antonym 186本 + Scene Transition 99本。`sha256('pathreg-v1|task|video')` の先頭16進が 0/1/2 なら監視用 → 学習 228本(AA 147, ST 81)、監視 57本(AA 39, ST 18)。
+  - 主評価: 同 split の **test** AA 134本 + ST 86本(計220本)。全条件の学習が終わってから一度だけ開く(`--allow_test`)。
+  - 注意: test はヘッドの確認・対照解析で何度も使用済み(学習済みモデルの評価には未使用)。ヘッド選抜には AA dev の先頭30本を使ったので、学習データと選抜データは重なる。NExT-QA の「別データへの汎化」は問えなくなり、問いは「同じベンチマークの別動画」での正答率になる。AA test の76本は dev と同じ演技の別カメラ映像(`2026-12-05_attention_control_result.md`)。
+  - 学習例が少ない: 228問 × 2周 / 勾配蓄積16 = **最適化 30 step**。効果が出にくい設定であることを結果を見る前に記録する。step 数の見直しは段階2で監視データだけを見て一度だけ行う。
+  - 主解析(§7)は「NExT-QA test 500本」を「TVBench test 220本(AA+ST)」に読み替え、C1−C2、対応のある exact McNemar。検出力は §7 の目安より低い(n=220)。
+- **サーバーは perseverance**(RTX 3090 24GB, ドライバ 590.48.01)。環境は NAS 上の `~/mtf`(atlantis 用に 11/20 に作った venv310: Python 3.10, torch 2.2.1+cu118, transformers 4.40.0, peft 0.10.0。perseverance から import と CUDA を確認済み)。公式コードは `~/mtf/map-the-flow`(566f3ed + データパス1行)。5070Ti の高速版の変更は入れない。
+- 実装: `scripts/mtf_v2/train_pathway_reg.py`(smoke / layer_check / train / eval)、`pathway_reg_lib.py`、設定 `configs/pathway_reg_v1.json`、CPU テスト `test_pathway_reg.py`、実行・公開 `queues/run_pathway_reg.sh`(log と manifest だけを `results/pathway_reg/NAME/` に push。アダプタはサーバーに残す)。
+- 実装上の決定: peft 0.10 は LoRA 重みを bf16 にするので fp32 に戻して学習する。公式設定に合わせ勾配クリップなし(max_grad_norm=-1)、warmup は ceil(全step×0.2)。LoRA 初期値は全条件で同じ seed。遮断する例(確率0.5)と順序は全条件で共通。
+
 ## 0. 引き継ぎ時の注意(最初に読む)
 - **学習は研究室のサーバーの GPU で行う(2026-12-08 利用者指示。GPU の空き容量は検討不要)。** 以下はローカル機の話。
 - 別の実験(自由記述 vs 多肢選択の比較)がローカル GPU で実行中。systemd user `mtf-fmt-dec08.service`、ログ `~/external/mtf_v2/logs/fmt_20261208.log`、2026-12-08 23:20 JST ごろ終了見込み。**終了まで GPU を使わない。途中の効果の値は読まない。**
