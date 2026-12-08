@@ -22,19 +22,20 @@ def main():
     ax.set_ylim(0, 4.1)
     ax.axis("off")
     blue, dark, gray = "#2F5D8A", "#25292D", "#DCE1E4"
-    rows = [
-        (3.42, "結果", "質問→末尾の10ヘッド復元で、回答変更率 36.6% → 5.2%", "動作134本。遮断なしの回答との比較"),
-        (2.35, "課題", "映像の内容判断と、選択肢の位置への影響を切り分ける", "動画→質問の復元は限定的"),
-        (1.28, "次へ", "新しい演技の映像で、選択肢の順序を入れ替えて検証", ""),
-    ]
-    for y, label, main, sub in rows:
-        ax.text(.25, y, label, color=blue, fontsize=22, va="center", weight="bold")
-        ax.text(1.8, y+.12 if sub else y, main, color=dark, fontsize=20, va="center")
-        if sub:
-            ax.text(1.8, y-.33, sub, color="#555C61", fontsize=15, va="center")
-        if y > 1.3:
-            ax.plot([.25, 11.75], [y-.57, y-.57], color=gray, lw=1.4)
-    ax.text(.25, .28, "別実験：動画トークンの削除により、2択採点の時間も短縮", color="#555C61", fontsize=15)
+    ax.text(.3, 3.75, "質問→末尾｜動作134本", color=dark, fontsize=19)
+    columns = [(.3, "全遮断", "36.6%", "#737A80"),
+               (4.25, "無作為10個を復元（10組平均）", "36.5%", "#737A80"),
+               (8.3, "選抜10個を復元", "5.2%", blue)]
+    for x, label, number, color in columns:
+        ax.text(x, 3.1, label, fontsize=15 if x == 4.25 else 17, color=dark)
+        ax.text(x, 2.35, number, fontsize=34, color=color)
+    ax.text(.3, 1.98, "遮断なしの回答と異なる割合", fontsize=15, color="#555C61")
+    ax.plot([.3, 11.7], [1.75, 1.75], color=gray, lw=1.4)
+    ax.text(.3, 1.3, "課題", color=blue, fontsize=20, va="center")
+    ax.text(1.65, 1.3, "内容判断と選択肢位置の影響を切り分ける", color=dark, fontsize=20, va="center")
+    ax.text(.3, .68, "次へ", color=blue, fontsize=20, va="center")
+    ax.text(1.65, .68, "新しい演技の映像で、選択肢の順序を入れ替えて検証", color=dark, fontsize=20, va="center")
+    ax.text(.3, .11, "別実験：動画トークンの削除で2択採点の時間を短縮", color="#555C61", fontsize=14)
     fig.savefig(a.out, dpi=180, facecolor="white", bbox_inches="tight", pad_inches=.08)
     plt.close(fig)
 

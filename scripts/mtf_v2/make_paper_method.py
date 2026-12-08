@@ -26,10 +26,10 @@ def box(x0: int, y0: int, x1: int, y1: int, title: str) -> None:
     draw.text(((x0 + x1 - bounds[2]) / 2, (y0 + y1 - bounds[3]) / 2 - 3), title, font=detail, fill=ink)
 
 
-for y in (335, 665):
+for y in (335, 685):
     draw.line((85, y, 2315, y), fill="#D9DFE3", width=3)
 
-for n, y, title in (("1", 120, "接続を1つ選ぶ"), ("2", 450, "その接続を遮断"), ("3", 780, "元の回答の確率を比較")):
+for n, y, title in (("1", 120, "経路を1つ選ぶ"), ("2", 450, "対象の接続を遮断"), ("3", 780, "元の回答の確率を比較")):
     draw.ellipse((93, y - 37, 183, y + 53), outline=blue, width=5)
     draw.text((119, y - 38), n, font=detail, fill=blue)
     draw.text((245, y - 40), title, font=label, fill=ink)
@@ -41,16 +41,16 @@ arrow(1765, 198, 1935)
 box(1970, 130, 2330, 266, "質問")
 
 # Show the same connection again so the red cross has an unambiguous target.
-draw.text((1400, 359), "softmax前のマスクに −∞", font=small, fill=red)
+draw.text((1300, 359), "softmax前の注意スコアに −∞", font=small, fill=red)
 box(1370, 454, 1730, 590, "動画")
 arrow(1765, 522, 1935)
 draw.line((1817, 489, 1871, 555), fill=red, width=11)
 draw.line((1871, 489, 1817, 555), fill=red, width=11)
 box(1970, 454, 2330, 590, "質問")
-draw.text((1430, 601), "この接続の注意重み = 0", font=small, fill=ink)
+draw.text((1430, 601), "対象の注意重み = 0", font=small, fill=ink)
 
 # Follow the same original answer under both conditions; no fabricated values.
-draw.text((1390, 691), "同じ回答を固定して追う", font=small, fill="#4C5962")
+draw.text((1390, 706), "同じ回答を固定して追う", font=small, fill="#4C5962")
 box(1300, 790, 1735, 935, "遮断なし")
 arrow(1775, 862, 1910)
 box(1945, 790, 2370, 935, "遮断あり")
