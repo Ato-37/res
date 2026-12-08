@@ -17,7 +17,7 @@
 - **動画トークン削除dev8本完了**: 各3反復、通常/削除の回答24/24一致、正答3/8。通常1.690946秒→削除1.096402秒、対応差−.594545[−.694562,−.444844]秒、約35.2%短縮（N8探索、5+3中断跨ぎ）。選択肢差誤差.01105nat、全語彙差.06607は旧.05基準を超過。事後改訂前の不合格は維持。当時は一般精度維持未確認、後続test220結果は上記。
 - **順序追試完了**: q2l AA134/ST86、重複・失敗0、独立実装監査一致。入替順Yは+1.941[1.723,2.162]/+1.123[.946,1.318]nat、Holm2両方p<.001。回答変更55→7/134、23→9/86。意味判断回復と位置バイアス打消しは識別できず、元test再利用・AA演技重複の限界維持。experiments/2026-12-05_order_swap_followup.md。
 - **固定testの主解析は完了**（4条件とも上位10の復元が同層無作為より通常のロジット差に近い。q2l AA 1.599 [1.410,1.791] nat、q2l ST 1.397、v2q AA 0.238（小）、v2q ST 0.686、全てHolm p<.05）。Claudeが独立再計算で一致を確認。詳細 experiments/2026-12-04_heldout_primary_analysis.md、集計 results/mtf_heldout_primary_20261204.json。再解析・条件変更はしない。
-- 中間発表の現行版は本編21＋補足15＋参考文献1＋非表示2の計39ページ、Google Slides revision `mahlwsSqF0gjuw`。2026-12-08に5・7・12・17・21の図をデッキ共通の白地・青（経路／選抜）・灰（比較）へ揃え、6の論文選択基準を「相対5%」と明記、14に場面タスクの経路遮断未確証と復元結果の橋渡しを追加。全39ページを新規画像で確認し、5・6・12・14・17・21は1600×900で文字切れ・重なりを確認。42%結果は7枚目、自分の遮断結果は8枚目、選抜10だけの遮断62/156は13枚目、主結果は14枚目。時間配分は825秒＋切替45秒＝14分30秒の計画で発声未測定・実機投影未実施。実験数値は変更なし。詳細 `experiments/2026-12-08_slide_visual_consistency_and_replication_audit.md`。
+- 中間発表の現行版は本編21＋補足15＋参考文献1＋非表示2の計39ページ、Google Slides revision `DXBoCCItTFCLFA`。2026-12-08に5・7・12・17・21の図を修正後、6・7・8・13・14・16・17・20・21・22・23・28・29・31・33・34・36を共通Matplotlib生成器で白地・青（主条件）・灰（比較）・Yu Gothic・共通軸へ統一した。6の論文選択基準は「相対5%」、14には場面タスクの経路遮断未確証を明記。全39ページを画像確認し、最後に6のラベル接触を解消して原寸で再確認。数値の変更、新規推論なし。42%結果は7枚目、自分の遮断結果は8枚目、選抜10だけの遮断62/156は13枚目、主結果は14枚目。時間配分は825秒＋切替45秒＝14分30秒の計画で発声未測定・実機投影未実施。詳細 `experiments/2026-12-08_slide_visual_consistency_and_replication_audit.md` と `experiments/2026-12-08_unified_slide_chart_style.md`。
 - 2026-12-06 CPU監査: 現行TVBench分割はAA開発186＋test134=全320、ST開発99＋test86=全185で未割当なし。AA test76/134が開発と同じ演技の別視点。固定testは既に複数回利用済みで、既存群を組み直しても新規独立確認にならない。ST演技識別は未確定。スライドと並行する新規GPU確認実験は開始しない。experiments/2026-12-06_parallel_experiment_feasibility.md。
 - 以下は既存開発結果の記録。独立testの証拠ではない。
 - 末尾への経路 q2l(層15–24)と質問←映像 v2q(層5–19)に有効ヘッド上位10を確認(既存開発評価集合で +0.804 / +0.511 nat、層一致無作為・必要性・ST 転用も支持)。
@@ -45,7 +45,7 @@
 - **履歴: 05:02 JST Codex確認**: mtf-n8-dec05.service active、GPUはq2l速度dev156のみPID1287696。token220は完走・独立監査済み。後続注意量対照は検証修復を準備、結果未閲覧。以下の停止記録は履歴。
 - **履歴: 2026-12-05 01:45には実行中ジョブなし**。mtf-resume-dec05.serviceは全キュー正常終了、ExecMainStatus0、inactive/dead、GPU compute process0。
 - 順序追試AA134/ST86、token削除8/8、head-count156/156は完走・独立監査・集計公開済み。再推論しない。追加のヘッド・層探索を開始しない。
-- 現行Slides revision `mahlwsSqF0gjuw` は39ページ（本編21）。全画像目視、5・6・12・14・17・21を大型画像で確認。既存実験値は前版から不変。発表者の通し練習と実機投影確認が残る。一時作業画像は再開根拠にしない。
+- 現行Slides revision `DXBoCCItTFCLFA` は39ページ（本編21）。全画像目視と変更図の原寸確認を実施し、独立監査で補足図の値を照合。既存実験値は前版から不変。発表者の通し練習と実機投影確認が残る。一時作業画像は再開根拠にしない。
 - 図の生成コードはscripts/mtf_v2/build_thesis_accessible_figures.py、安全な図とmanifestはresults/figures/mtf_thesis_dec07/、台本はdocs/thesis_talk_track_20261207_15min.md。API応答には署名付きURLと画像参照があるためGitへ収録しない。
 - 12/4の21:13/21:48/23:30の停止、23:19等の再開は過去の履歴。詳細はexperiments/2026-12-04_codex_experiment_handoff.md、2026-12-04_all_experiments_stopped_2330.md、2026-12-05_experiment_resume.mdを参照。
 - 30分のユーザー向け報告はこの作業中のチャットで実施。恒久的なチャット自動配信は未設定。不要な常駐監査タイマーや追加GPUジョブを起動しない。
@@ -182,3 +182,4 @@
 - 2026-12-08 Claude: 有効経路の混合実験(30:13に訂正、基準は再現の43.0%)を準備し systemd user mtf-mix-dec08 を予約(mtf-fmt-dec08 の終了後に smoke→パリティ→全320問→解析)。protocol experiments/2026-12-08_pathway_mix_protocol.md、出力 ~/external/mtf_v2/outputs/pathway_mix_20261208/。GPU スモークは未実施(キュー内で実施)。
 - 2026-12-08 Claude 19時台: 利用者の訂正で混合比を 30:13(全接続に対し約30%+13%)へ変更。本実行前、予約中の mtf-mix-dec08 はそのまま(Python は開始時に読み込まれる)。
 - 2026-12-08 Claude 夜: 固定ヘッドを未使用の3課題(AS/MD/OC test)で確認する実験を予約(systemd user mtf-tasks-dec08、混合実験の後、約13時間、翌14時ごろ終了見込み)。protocol experiments/2026-12-08_more_tasks_protocol.md、出力 ~/external/mtf_v2/outputs/more_tasks_20261208/。GPU スモークはキュー内。
+- 2026-12-08 Codex 21:10 JST: 中間発表の本編・補足17図を共通Matplotlib生成器で揃え、全39ページを描画監査。独立監査の6枚目ラベル接触を修復して原寸再確認。元データとの照合、`py_compile` 通過。新実験なし。詳細 `experiments/2026-12-08_unified_slide_chart_style.md`。
