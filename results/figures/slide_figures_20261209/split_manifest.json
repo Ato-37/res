@@ -1,0 +1,8 @@
+{
+  "split_sha256": "d8a689bf2f7702387e6aba08493b2b5469b2c13322e8aa85a58bb2955d521c6d",
+  "selection_n": 30,
+  "script_sha256": "1919f450badf2c88e9a84ac62217b4bbddaf52eae29f36bf2060a6d7a32a9718",
+  "matplotlib": "3.11.2",
+  "font_sha256": "457b306f719a002f1d037b2a3942f2abfa8a55d7bb109bf8950341a3129adb46",
+  "figure_sha256": "41096728679eec326eb2686b4c7999fc0dbc6d51752fd00b50ca3eb8b360c091"
+}
