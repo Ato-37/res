@@ -1,14 +1,14 @@
 """Effective-pathway mix experiment (protocol: experiments/2026-12-08_pathway_mix_protocol.md).
 Same prompt, token ranges and masks as the official analysis/effective_pathway_analysis.py (target effective-pathway-7b),
 Action Antonym, all questions, paired per question with the stored 2026-11-09 reproduction.
-Conditions: full, effective, mix{seed} (5/7 of the effective edges in R + 2/7 random from outside, same total),
+Conditions: full, effective, mix{seed} (30/43 of the kept edges from the effective pathway + 13/43 random from outside, same total),
 random{seed} (official random blocking, ratio matched to this question's effective kept fraction).
 Usage: flow_pathway_mix.py --out OUT.jsonl [--n 0] [--done_from A,B]"""
 import sys, os, json, argparse, time, hashlib, subprocess
 sys.path.insert(0, os.path.expanduser(os.environ.get("MTF_CODE_DIR", "~/external/map-the-flow-fast")))
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True); ap.add_argument("--n", type=int, default=0); ap.add_argument("--done_from", default="")
-ap.add_argument("--share", type=float, default=30 / 42); ap.add_argument("--seeds", type=int, default=3)
+ap.add_argument("--share", type=float, default=30 / 43); ap.add_argument("--seeds", type=int, default=3)
 ap.add_argument("--model_path", default=os.path.expanduser(os.environ.get("MTF_MODEL_PATH", "~/external/models/LLaVA-NeXT-7B-Video-FT")))
 a = ap.parse_args()
 sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
@@ -89,7 +89,7 @@ for k, idx in enumerate(indices):
         gens = lambda l, seed=seed: torch.Generator(device=dev).manual_seed(seed * 1_000_000 + idx * 100 + l)
         mix = mix_keep_masks(eff, R, a.share, gens)
         rec["kept_pct"][f"mix{seed}"] = 100 * sum(int(x.sum()) for x in mix) / (base * L)
-        rec["effective_share_of_R_kept"] = sum(int((m & e & R).sum()) for m, e in zip(mix, eff)) / sum(int((m & R).sum()) for m in mix)
+        rec["effective_pct_in_mix"] = 100 * sum(int((m & e).sum()) for m, e in zip(mix, eff)) / (base * L)
         rec["cond"][f"mix{seed}"] = run(inputs, [additive(x) for x in mix], letters, gt); del mix
         rows, cols = R.nonzero(as_tuple=True); valid = torch.stack([rows, cols], 1)
         torch.manual_seed(seed * 1_000_000 + idx)

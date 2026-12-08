@@ -179,4 +179,5 @@
 - 2026-12-08 Claude: 追加学習は研究室サーバーで行う(利用者指示)。計画書の§5を環境移行に差し替え、学習前に NExT-QA 上で上位10ヘッドの支配性を確認する段階を追加。
 - 2026-12-08 Claude: 利用者決定で追加学習の本命を経路全体の遮断(末尾→質問欄、層15–24)に変更。主対照は層0–9の同じ遮断。上位10ヘッド版は追加条件。計画書 §2/§6/§7 更新。
 - 2026-12-08 Codex 16:00 JST: 中間発表の5・7・12・17・21枚目の図を共通意匠で再生成し、6・11・14・18の表現と注を修正。Google Slides revision `mahlwsSqF0gjuw` の全39ページを画像確認。元論文の相対5%基準と本研究の範囲遮断の再現範囲を照合。新実験なし。詳細 `experiments/2026-12-08_slide_visual_consistency_and_replication_audit.md`。
-- 2026-12-08 Claude: 有効経路の混合実験(30:12、基準は再現の43.0%)を準備し systemd user mtf-mix-dec08 を予約(mtf-fmt-dec08 の終了後に smoke→パリティ→全320問→解析)。protocol experiments/2026-12-08_pathway_mix_protocol.md、出力 ~/external/mtf_v2/outputs/pathway_mix_20261208/。GPU スモークは未実施(キュー内で実施)。
+- 2026-12-08 Claude: 有効経路の混合実験(30:13に訂正、基準は再現の43.0%)を準備し systemd user mtf-mix-dec08 を予約(mtf-fmt-dec08 の終了後に smoke→パリティ→全320問→解析)。protocol experiments/2026-12-08_pathway_mix_protocol.md、出力 ~/external/mtf_v2/outputs/pathway_mix_20261208/。GPU スモークは未実施(キュー内で実施)。
+- 2026-12-08 Claude 19時台: 利用者の訂正で混合比を 30:13(全接続に対し約30%+13%)へ変更。本実行前、予約中の mtf-mix-dec08 はそのまま(Python は開始時に読み込まれる)。

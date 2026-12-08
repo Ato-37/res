@@ -27,12 +27,13 @@ def pick(candidates, k, gen):
 
 
 def mix_keep_masks(eff, R, share, gen_for_layer):
-    """eff: list (per layer) of bool keep-masks of the effective pathway. Keeps, inside R, a fraction `share` of the effective
-    edges and fills the rest of the same TOTAL (pooled over layers) with random non-effective edges of R."""
+    """eff: list (per layer) of bool keep-masks of the effective pathway. Of ALL kept edges (K, pooled over layers), a fraction
+    `share` stays from the effective pathway and (1-share) is replaced by random non-effective edges of R; the removed edges
+    are taken from the effective edges inside R (edges outside R are always kept and count toward the effective part)."""
     E = [e & R for e in eff]; N = [R & ~e for e in eff]
     ne = [int(x.sum()) for x in E]; nn = [int(x.sum()) for x in N]
-    total_e = sum(ne); keep_e = round(share * total_e)
-    from_e = alloc(keep_e, ne); from_n = alloc(total_e - keep_e, nn)
+    swap = round((1 - share) * sum(int(e.sum()) for e in eff))
+    from_e = alloc(sum(ne) - swap, ne); from_n = alloc(swap, nn)
     out = []
     for l, e in enumerate(eff):
         g = gen_for_layer(l)
