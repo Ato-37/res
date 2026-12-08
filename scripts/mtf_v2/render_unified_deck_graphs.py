@@ -11,11 +11,11 @@ from pathlib import Path
 
 
 BLUE = "#315F85"       # focal condition throughout the deck
-GRAY = "#A8ADB3"       # comparison conditions
+GRAY = "#8B939B"       # comparison conditions: readable at projector scale
 INK = "#25292D"
 MUTED = "#59636B"
-AXIS = "#B9BEC2"
-GRID = "#DCE2E6"
+AXIS = "#A6ADB3"
+GRID = "#D4DADF"
 
 
 def setup(font: Path):
@@ -29,7 +29,7 @@ def setup(font: Path):
     family = font_manager.FontProperties(fname=str(font)).get_name()
     plt.rcParams.update({
         "font.family": family,
-        "font.size": 19,
+        "font.size": 21,
         "text.color": INK,
         "axes.labelcolor": INK,
         "xtick.color": INK,
@@ -38,7 +38,7 @@ def setup(font: Path):
         "axes.spines.right": False,
         "axes.spines.left": False,
         "axes.edgecolor": AXIS,
-        "axes.linewidth": 1.2,
+        "axes.linewidth": 2.2,
         "savefig.facecolor": "white",
     })
     return plt
@@ -47,14 +47,14 @@ def setup(font: Path):
 def axis(ax, ticks, xlabel, xlim):
     ax.set_xlim(0, xlim)
     ax.set_xticks(ticks)
-    ax.tick_params(axis="both", length=0, pad=9, labelsize=18)
-    ax.set_xlabel(xlabel, fontsize=19, labelpad=11)
+    ax.tick_params(axis="both", length=0, pad=9, labelsize=21)
+    ax.set_xlabel(xlabel, fontsize=22, labelpad=11)
     ax.spines["bottom"].set_color(AXIS)
-    ax.spines["bottom"].set_linewidth(1.2)
+    ax.spines["bottom"].set_linewidth(2.2)
 
 
 def bars(ax, labels, values, colors, suffix, xlim, ticks, xlabel, value_fmt=None,
-         label_size=21, value_size=22, height=.51):
+         label_size=23, value_size=24, height=.68):
     positions = list(range(len(labels) - 1, -1, -1))
     ax.barh(positions, values, height=height, color=colors, edgecolor="none")
     ax.set_yticks(positions, labels, fontsize=label_size)
@@ -147,7 +147,7 @@ def main():
     save(fig, args.out / "slide13.png"); plt.close(fig)
 
     # 14: fixed file-level test; gray full/random versus blue selected restoration.
-    fig, ax = plt.subplots(figsize=(12.8, 4.5))
+    fig, ax = plt.subplots(figsize=(15.1, 4.5))
     positions = [6, 5, 4, 2, 1, 0]
     labels = ["全遮断", "無作為10個を復元", "選抜10個を復元"] * 2
     values = []
@@ -156,30 +156,30 @@ def main():
         values.extend([100 * d["full"] / d["n"],
                        100 * d["random_restore10_mean"] / d["n"],
                        100 * d["restore_top10"] / d["n"]])
-    ax.barh(positions, values, height=.43, color=[GRAY, GRAY, BLUE] * 2)
-    ax.set_yticks(positions, labels, fontsize=20)
-    ax.set_ylim(-.55, 7.25)
+    ax.barh(positions, values, height=.58, color=[GRAY, GRAY, BLUE] * 2)
+    ax.set_yticks(positions, labels, fontsize=23)
+    ax.set_ylim(-.55, 7.15)
     axis(ax, [0, 20, 40], "遮断なしと異なる回答（%）", 47)
-    ax.text(0, 6.73, "動作 134本", fontsize=20, color=INK)
-    ax.text(0, 2.73, "場面 86本", fontsize=20, color=INK)
+    ax.text(0, 6.70, "動作 134本", fontsize=22, color=INK)
+    ax.text(0, 2.70, "場面 86本", fontsize=22, color=INK)
     for y, value in zip(positions, values):
-        ax.text(value + .65, y, f"{value:.1f}%", va="center", fontsize=20, color=INK)
-    fig.subplots_adjust(left=.28, right=.93, top=.92, bottom=.18)
+        ax.text(value + .65, y, f"{value:.1f}%", va="center", fontsize=23, color=INK)
+    fig.subplots_adjust(left=.24, right=.96, top=.97, bottom=.16)
     save(fig, args.out / "slide14.png"); plt.close(fig)
 
     # 16: a different cohort and endpoint (dev 156; number of changed answers).
     fig, ax = plt.subplots(figsize=(12.8, 4.1))
     x = [row["k"] for row in hc]
     y = [row["changed"] / row["n"] * 100 for row in hc]
-    ax.plot(x, y, color=BLUE, linewidth=2.6, marker="o", markersize=7)
-    ax.scatter([0, 10], [y[0], y[-1]], s=75, color=BLUE, zorder=3)
+    ax.plot(x, y, color=BLUE, linewidth=4.0, marker="o", markersize=9)
+    ax.scatter([0, 10], [y[0], y[-1]], s=100, color=BLUE, zorder=3)
     axis(ax, [0, 2, 4, 6, 8, 10], "復元した選抜ヘッド数", 10)
     ax.set_xlim(-.3, 10.3); ax.set_ylim(0, 48)
     ax.set_yticks([0, 20, 40], ["0%", "20%", "40%"])
-    ax.tick_params(axis="y", labelsize=18)
-    ax.grid(axis="y", color=GRID, linewidth=1.1)
+    ax.tick_params(axis="y", labelsize=21)
+    ax.grid(axis="y", color=GRID, linewidth=1.5)
     ax.set_axisbelow(True)
-    for xx, yy in ((0, y[0]), (5, y[5]), (10, y[-1])):
+    for xx, yy in ((5, y[5]), (10, y[-1])):
         ax.annotate(f"{yy:.0f}%", (xx, yy), xytext=(0, 12), textcoords="offset points",
                     ha="center", fontsize=21, color=INK)
     fig.subplots_adjust(left=.13, right=.95, top=.91, bottom=.22)
@@ -203,7 +203,7 @@ def main():
     # 20: fixed 220-video timing, mean seconds, not a GPU-throughput claim.
     times = td["time"]["mean_seconds"]
     assert abs(times["standard"] - 1.3567816962405976) < 1e-9
-    fig, ax = plt.subplots(figsize=(12.8, 4.1))
+    fig, ax = plt.subplots(figsize=(14.5, 4.1))
     bars(ax, ["遮断なし", "動画→質問を遮断", "動画トークンを削除"],
          [times["standard"], times["block_video_keys"], times["drop_video"]],
          [GRAY, GRAY, BLUE], "秒", 1.7, [0, .5, 1.0, 1.5],
@@ -214,16 +214,17 @@ def main():
     # 21: final summary uses the same bar grammar as the primary result.
     d = manifest["heldout_answer_changes"]["AA"]
     fig = plt.figure(figsize=(12.8, 4.6))
-    ax = fig.add_axes([.26, .48, .68, .42])
+    ax = fig.add_axes([.19, .51, .76, .39])
     bars(ax, ["全遮断", "無作為10個を復元", "選抜10個を復元"],
          [100 * d["full"] / d["n"], 100 * d["random_restore10_mean"] / d["n"],
           100 * d["restore_top10"] / d["n"]], [GRAY, GRAY, BLUE], "%", 47,
-         [0, 20, 40], "遮断なしと異なる回答（%）", label_size=18, value_size=19)
-    fig.text(.03, .94, "質問→末尾｜動作134本", fontsize=21, color=INK)
-    fig.text(.05, .22, "課題", fontsize=21, color=BLUE)
-    fig.text(.16, .22, "内容判断と選択肢位置の影響を切り分ける", fontsize=21, color=INK)
-    fig.text(.05, .09, "次へ", fontsize=21, color=BLUE)
-    fig.text(.16, .09, "新しい演技の映像で、選択肢の順序を入れ替えて検証", fontsize=21, color=INK)
+         [0, 20, 40], "遮断なしと異なる回答（%）", label_size=22, value_size=23)
+    ax.set_xlabel("")  # the subtitle carries the measure; keep the lower text clear
+    fig.text(.03, .95, "質問→末尾｜動作134本・遮断なしと異なる回答", fontsize=23, color=INK)
+    fig.text(.05, .26, "課題", fontsize=23, color=BLUE)
+    fig.text(.16, .26, "内容判断と選択肢位置の影響を切り分ける", fontsize=23, color=INK)
+    fig.text(.05, .12, "次へ", fontsize=23, color=BLUE)
+    fig.text(.16, .12, "新しい演技の映像で、選択肢の順序を入れ替えて検証", fontsize=23, color=INK)
     fig.text(.05, .015, "別実験：動画トークン削除で2択採点の時間を短縮", fontsize=15, color=MUTED)
     save(fig, args.out / "slide21.png"); plt.close(fig)
 
@@ -258,7 +259,7 @@ def main():
         mean = ep["mean_nat"]
         lo, hi = ep["bootstrap_percentile_95_nat"]
         ax.errorbar(mean, y, xerr=[[mean - lo], [hi - mean]], fmt="o",
-                    color=BLUE, ecolor=BLUE, capsize=5, lw=2.5, ms=9)
+                    color=BLUE, ecolor=BLUE, capsize=7, lw=4.0, ms=11)
         ax.text(2.45, y, f"{mean:.2f} [{lo:.2f}, {hi:.2f}]", va="center", fontsize=18)
     ax.axvline(0, color=AXIS, lw=1.2)
     ax.set_yticks([3, 2, 1, 0], labels, fontsize=20)
@@ -277,16 +278,16 @@ def main():
             fig, ax = plt.subplots(figsize=(12.8, 3.9))
             xs = [row["k"] for row in rows]
             ax.plot(xs, [row["R"] * 100 for row in rows], "-o", color=BLUE,
-                    lw=2.6, ms=7)
+                    lw=4.0, ms=9)
             for index in (0, 1):
                 ax.plot(xs, [row["random"][index][0] * 100 for row in rows],
-                        ":", color=GRAY, lw=2.2)
-            ax.axhline(0, color=AXIS, lw=1.2)
+                        ":", color=GRAY, lw=3.0)
+            ax.axhline(0, color=AXIS, lw=2.0)
             ax.set_xlim(4, 166); ax.set_ylim(-15, 105)
             ax.set_xticks(xs)
             ax.set_yticks([0, 50, 100], ["0%", "50%", "100%"])
             ax.tick_params(axis="both", length=0, pad=9, labelsize=19)
-            ax.grid(axis="y", color=GRID, lw=1.1)
+            ax.grid(axis="y", color=GRID, lw=1.5)
             ax.set_axisbelow(True)
             fig.subplots_adjust(left=.09, right=.97, top=.94, bottom=.14)
             save(fig, args.out / f"slide{slide_no}.png"); plt.close(fig)
@@ -323,7 +324,7 @@ def main():
         mean = d["contrast_attn_minus_top10_nat"]
         lo, hi = d["bootstrap95"]
         ax.errorbar(mean, y, xerr=[[mean - lo], [hi - mean]], fmt="o",
-                    color=BLUE, ecolor=BLUE, capsize=5, lw=2.5, ms=9)
+                    color=BLUE, ecolor=BLUE, capsize=7, lw=4.0, ms=11)
         ax.text(1.65, y, f"+{mean:.2f}", va="center", fontsize=19)
     ax.axvline(0, color=AXIS, lw=1.2)
     ax.set_yticks([3, 2, 1, 0], labels, fontsize=20)
