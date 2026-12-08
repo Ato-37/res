@@ -14,13 +14,13 @@ sys.path.insert(0, os.path.expanduser(os.environ.get("MTF_CODE_DIR", "~/external
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from open_ended_io import RANGES, matched_random_sets, restore_set, by_layer, gold_foil, first_token_pair
 
-TASKS = ("Action Sequence", "Moving Direction", "Object Count")  # copy of flow_format_compare.py (AA/ST run) with only the task list changed
+TASKS = ("Action Sequence", "Moving Direction", "Object Count")  # variant of flow_format_compare.py (AA/ST run): other tasks, multiple choice only, q2l/v2q only
 PINNED = {"split": "d8a689bf2f7702387e6aba08493b2b5469b2c13322e8aa85a58bb2955d521c6d",
           "mc_sets": "426f1ad1b3958b3def9691481e10a6af7cd3c619204330ea2e89eb9dc7cedb71"}
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True); ap.add_argument("--part", choices=["dev", "test"], required=True); ap.add_argument("--task", choices=TASKS, required=True)
 ap.add_argument("--n", type=int, default=0); ap.add_argument("--skip_n", type=int, default=30, help="dev only: the first 30 dev videos selected the heads")
-ap.add_argument("--done_from", default="")
+ap.add_argument("--done_from", default="")  # formats/paths fixed: mc; q2l, v2q
 ap.add_argument("--split", default=os.path.join(HERE, "tvbench_split_v1.json"))
 ap.add_argument("--mc_sets", default=os.path.join(HERE, "..", "..", "results", "mtf_attention_control_sets_20261205.json"))
 ap.add_argument("--v2l_sets", default=os.path.join(HERE, "..", "..", "results", "open_ended_v2l_sets_20261208.json"))
@@ -53,7 +53,7 @@ encode = lambda s: tok(s, add_special_tokens=False)["input_ids"]
 IDX = {f: {d.data_list[i]["data"]["video"]: i for i in reversed(range(len(d.data_list))) if d.data_list[i]["task_type"] == a.task} for f, d in DS.items()}  # first question per video
 
 conds = {}
-for p, s in SETS.items():
+for p, s in ((x, SETS[x]) for x in ("q2l", "v2q")):
     universe = [(l, h) for l in RANGES[p] for h in range(H)]
     c = {"full": universe, "restore_top10": restore_set(universe, s["top"]), "restore_attn": restore_set(universe, s["control"])}
     c.update({f"restore_lm{i}": restore_set(universe, r) for i, r in enumerate(matched_random_sets(s["top"], H, 10, 777))})
@@ -124,7 +124,7 @@ for i, vid in enumerate(vids):
     if i % 2 == 0: subprocess.run([sys.executable, os.path.expanduser("~/external/mtf_v2/scripts/drop_cache_user.py")], check=True, stdout=subprocess.DEVNULL)
     if vid in done: continue
     rec = {"video": vid, "task": a.task, "fmt": {}}
-    for fmt in ("mc", "ff"):
+    for fmt in ("mc",):
         c = prepare(fmt, vid); lp = forward(c); tgt = int(lp.argmax()); top2 = lp.topk(2).values
         out = {"tgt": tgt, "tgt_text": tok.decode([tgt]), "p_normal": float(lp[tgt].exp()), "gap12": float(top2[0] - top2[1]), "n_question_tokens": c["nq"], "normal": read(c, lp, tgt), "cells": {}}
         for path, cs in conds.items():
