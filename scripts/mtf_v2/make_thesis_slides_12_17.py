@@ -11,12 +11,13 @@ def selection(out: Path, font: Path) -> None:
     w, h = 2400, 680
     im = Image.new("RGB", (w, h), "white")
     d = ImageDraw.Draw(im)
-    blue, ink, muted, rule = "#315F85", "#232323", "#58636B", "#D9DFE3"
-    title = ImageFont.truetype(str(font), 61)
-    body = ImageFont.truetype(str(font), 51)
-    note = ImageFont.truetype(str(font), 43)
+    blue, ink, muted, rule = "#315F85", "#232323", "#40505A", "#AEB8C0"
+    bold_font = Path("/mnt/c/Windows/Fonts/YuGothB.ttc")
+    title = ImageFont.truetype(str(bold_font), 64)
+    body = ImageFont.truetype(str(font), 54)
+    note = ImageFont.truetype(str(font), 50)
     for x in (810, 1600):
-        d.line((x, 75, x, 605), fill=rule, width=4)
+        d.line((x, 75, x, 605), fill=rule, width=7)
     columns = [
         (70, "① 経路を遮断", ["対象経路の", "注意接続を遮断"], "全候補の比較基準"),
         (865, "② 1個ずつ試す", ["候補ヘッドを", "個別に復元"], "30動画で点数差を平均"),

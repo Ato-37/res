@@ -11,7 +11,7 @@ from pathlib import Path
 
 
 BLUE = "#315F85"       # focal condition throughout the deck
-GRAY = "#8B939B"       # comparison conditions: readable at projector scale
+GRAY = "#73808A"       # comparison conditions: readable at projector scale
 INK = "#25292D"
 MUTED = "#59636B"
 AXIS = "#A6ADB3"
@@ -156,12 +156,12 @@ def main():
         values.extend([100 * d["full"] / d["n"],
                        100 * d["random_restore10_mean"] / d["n"],
                        100 * d["restore_top10"] / d["n"]])
-    ax.barh(positions, values, height=.58, color=[GRAY, GRAY, BLUE] * 2)
+    ax.barh(positions, values, height=.66, color=[GRAY, GRAY, BLUE] * 2)
     ax.set_yticks(positions, labels, fontsize=23)
     ax.set_ylim(-.55, 7.15)
     axis(ax, [0, 20, 40], "遮断なしと異なる回答（%）", 47)
-    ax.text(0, 6.70, "動作 134本", fontsize=22, color=INK)
-    ax.text(0, 2.70, "場面 86本", fontsize=22, color=INK)
+    ax.text(0, 6.70, "動作 134本", fontsize=24, fontweight="bold", color=INK)
+    ax.text(0, 2.70, "場面 86本", fontsize=24, fontweight="bold", color=INK)
     for y, value in zip(positions, values):
         ax.text(value + .65, y, f"{value:.1f}%", va="center", fontsize=23, color=INK)
     fig.subplots_adjust(left=.24, right=.96, top=.97, bottom=.16)
@@ -221,11 +221,11 @@ def main():
          [0, 20, 40], "遮断なしと異なる回答（%）", label_size=22, value_size=23)
     ax.set_xlabel("")  # the subtitle carries the measure; keep the lower text clear
     fig.text(.03, .95, "質問→末尾｜動作134本・遮断なしと異なる回答", fontsize=23, color=INK)
-    fig.text(.05, .26, "課題", fontsize=23, color=BLUE)
-    fig.text(.16, .26, "内容判断と選択肢位置の影響を切り分ける", fontsize=23, color=INK)
-    fig.text(.05, .12, "次へ", fontsize=23, color=BLUE)
-    fig.text(.16, .12, "新しい演技の映像で、選択肢の順序を入れ替えて検証", fontsize=23, color=INK)
-    fig.text(.05, .015, "別実験：動画トークン削除で2択採点の時間を短縮", fontsize=15, color=MUTED)
+    fig.text(.05, .29, "課題", fontsize=26, fontweight="bold", color=BLUE)
+    fig.text(.16, .29, "内容判断と選択肢位置の影響を切り分ける", fontsize=25, color=INK)
+    fig.text(.05, .15, "次へ", fontsize=26, fontweight="bold", color=BLUE)
+    fig.text(.16, .15, "新しい演技で選択肢の順序を入れ替えて検証", fontsize=25, color=INK)
+    fig.text(.05, .035, "別実験：動画トークン削除で2択採点の時間を短縮", fontsize=19, color="#3E4B54")
     save(fig, args.out / "slide21.png"); plt.close(fig)
 
     # 22 (appendix): original-paper Table E with the same restrained blue.
