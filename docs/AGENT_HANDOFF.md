@@ -181,3 +181,4 @@
 - 2026-12-08 Codex 16:00 JST: 中間発表の5・7・12・17・21枚目の図を共通意匠で再生成し、6・11・14・18の表現と注を修正。Google Slides revision `mahlwsSqF0gjuw` の全39ページを画像確認。元論文の相対5%基準と本研究の範囲遮断の再現範囲を照合。新実験なし。詳細 `experiments/2026-12-08_slide_visual_consistency_and_replication_audit.md`。
 - 2026-12-08 Claude: 有効経路の混合実験(30:13に訂正、基準は再現の43.0%)を準備し systemd user mtf-mix-dec08 を予約(mtf-fmt-dec08 の終了後に smoke→パリティ→全320問→解析)。protocol experiments/2026-12-08_pathway_mix_protocol.md、出力 ~/external/mtf_v2/outputs/pathway_mix_20261208/。GPU スモークは未実施(キュー内で実施)。
 - 2026-12-08 Claude 19時台: 利用者の訂正で混合比を 30:13(全接続に対し約30%+13%)へ変更。本実行前、予約中の mtf-mix-dec08 はそのまま(Python は開始時に読み込まれる)。
+- 2026-12-08 Claude 夜: 固定ヘッドを未使用の3課題(AS/MD/OC test)で確認する実験を予約(systemd user mtf-tasks-dec08、混合実験の後、約13時間、翌14時ごろ終了見込み)。protocol experiments/2026-12-08_more_tasks_protocol.md、出力 ~/external/mtf_v2/outputs/more_tasks_20261208/。GPU スモークはキュー内。
