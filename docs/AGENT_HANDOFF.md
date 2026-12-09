@@ -355,3 +355,7 @@
 - State: Moving Direction LOO partial (9069 of 9600 data lines + meta, ~28/30 videos; incomplete, no selection computed); Object Count and Action Sequence LOO not started; no test run; P10 not frozen. Partial file kept: ~/external/mtf_v2/outputs/pooled_heads_20261209/loo_MD_q2l_20261209.jsonl.
 - Resume: flow_loo.py supports --done_from (skips completed (path,task,video,layer,head)); resume MD with a new --out and --done_from the partial file, then OC, AS (edit queue_pooled_heads_20261209.sh accordingly; select_pooled.py must then be given both MD files concatenated — it asserts 30 videos x 320 heads). Then restart queue_pooled_test_20261209.sh.
 - Page cache: ran drop_cache_user.py (posix_fadvise); buff/cache 13.1 GB -> 3.1 GB. No root, so a full drop_caches was not possible.
+
+## 2026-12-10 slide 10 wording; balanced-N plan (Claude)
+- Slide 10 (ヘッドの選び方): "測るもの" removed; top line is one line ("選び方：別の動画で1個ずつ戻し、元の答えに近づく順に上位10個を選ぶ"); bottom line "比べる：選ぶのに使っていない動画で、各状態の元と同じ答えの割合".
+- Data-count imbalance across tasks (134/86, 164/108/87, 156, 30 per task for selection) recorded with a plan: experiments/2026-12-10_balanced_n_plan.md (CPU re-analysis with equal-N subsampling first; GPU additions only after a protocol). Not run.
