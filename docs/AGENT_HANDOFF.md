@@ -400,3 +400,9 @@
 - 利用者指示「データ数を増やすのはasap」→ 追加コホートを先に実行: systemd user `mtf-extra-dec10`(queue_extra_cohort_20261210.sh): スモーク→AS dev31+ (142)→MD (94)→OC (30)、完了後に LOO を再開(OC --done_from、AS)。出力 ~/external/mtf_v2/outputs/extra_cohort_20261210/、ログ ~/external/mtf_v2/logs/extra_cohort_20261210.log。プロトコル: experiments/2026-12-10_extra_cohort_protocol.md。中間値は見ない。
 - 再起動で止まった場合: dev31_*.jsonl を --done_from に足して新しい出力名で続ける。LOO は OC の loo_OC_q2l_resume_20261210.jsonl も --done_from に足す。
 - 利用者判断: 12枚目と13枚目の数字差は「データ数増やしで解消する」。14枚目の Moving Direction 全遮断21%(偶然25%)は偶然からの下振れとして説明不要。
+
+## 2026-12-10 deck revision: review fix list applied (Claude)
+- 利用者承認の修正を適用: 図の文字を配置サイズで16pt以上に作り直し(window/layers/repro/headcount/restore/more_tasks/attn、commit aa64ac6, ac7336f。`build_dec10_layers_figure.py` を追加、他は既存スクリプトを更新)。値は不変(再計算で一致確認)。
+- スライド: 11枚目の冒頭に 全遮断/戻す/有効ヘッド の定義、✕を5枚目と同じ赤に。8枚目に有効経路の定義と「先行研究の正答率」凡例、ランダム表記。13枚目題「10個で元の答えが戻る」、14枚目題「別の課題でも戻る」(Moving Directionは69%で他より低いと明記、全3課題で戻るとは書かない)。12枚目題「戻すヘッドを増やす」。15枚目は観察のみ(解釈は削除)。17枚目: 1項目目を一文化、限界1行を追加。2枚目に動機/ねらい更新、例スライドを2枚目へ移動(2↔3のページ番号のみ変更)。4枚目にヘッド定義、9枚目に貢献1行。表(2,10,16枚目)を16pt。
+- 6/7枚目は統合せず(手法と結果で分ける)。96%(12枚目, dev156)と95%(13枚目, test134)の差はデータ増で解消予定(extra cohort 実行中: mtf-extra-dec10)。
+- 未対応: 付録の画像に旧ラベル(動作/場面/全部切る)が残る。
