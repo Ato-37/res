@@ -310,3 +310,10 @@
 - Slide "10個は一律の偏りではない" moved to appendix (now slide 51); main = 1-18, appendix = 19-51; slide-18 bullet replaced; numbering verified in PDF (0 errors).
 - Prior-work Table 3 (ar5iv v1): 42% = attention edges retained (10.8M/25.7M); 51.5/51.2/40.1 are the paper's TVBench values. "52.5" does not appear in the paper. NOT verified: whether the TVBench column is the full benchmark or the 5 tasks. Our repro (n=1322, 5 tasks): 53.3/51.4/43.0. "5タスク平均" removed from the paper side of slide 8.
 - Open: correct-only wording on slide 13; slide-51 legend; path-type mix decomposition (needs new pre-registration).
+
+## 2026-12-09 Table 3 (51.2) method check from released code (Claude)
+- Source: ~/external/map-the-flow/analysis/effective_pathway_analysis.py + scripts/analysis/*7b*.sh (read, not run).
+- Metric: first-token argmax at last position after "Best option:(" vs gold letter, over ALL questions of the selected task (no correct-only filter in this script). Per-task accuracy; --task_id -1 (default) = every task in the TVBench dataset class (10 tasks), 0/3/5/6/8 = our 5 tasks.
+- Effective: inter-frame L6-15, video->question L6-20, question->last L16-25 (0-idx 5-14/5-19/15-24); video->last, last->last all layers off; video->video blocked after L20, question->question after L25.
+- Random (--random_block_ratio 0.58): per layer, independent random edges drawn only from lower-triangular edges with row,col >= video start (system-prompt edges not blocked); count = 0.58 x ntoks(ntoks+1)/2.
+- Paper text for Table 3 does not state which tasks/N. Shipped script default suggests the full 10-task TVBench; our local tvbench_root has only the 5 tasks (1322 q), so our 53.3/51.4/43.0 is NOT the same set as 51.5/51.2/40.1. Unverified: exact paper eval set.
