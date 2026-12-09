@@ -54,9 +54,9 @@ vals_o = opt + [float(np.mean(oth))]; vals_s = stem + [float(np.mean([100 * shar
 y = np.r_[np.arange(10, 0, -1) + 1.0, 0.0]  # a blank row separates the 10 chosen heads from the same-layer average
 f, ax = plt.subplots(figsize=(9.6, 4.6))
 ax.barh(y, vals_o, color=NAVY, height=.6, label="選択肢の文")
-ax.barh(y, vals_s, left=vals_o, color="#9DB4C9", height=.6, label="問題文")
+ax.barh(y, vals_s, left=vals_o, color="#9DB4C9", height=.6, label="質問文")
 XO, XS = 112, 130  # value columns to the right of the bars (dark text on white, never on the bars)
-ax.text(XO, y[0] + 1.0, "選択肢の文", ha="center", va="bottom", fontsize=13, color=NAVY); ax.text(XS, y[0] + 1.0, "問題文", ha="center", va="bottom", fontsize=13, color="#5C7A96")
+ax.text(XO, y[0] + 1.0, "選択肢の文", ha="center", va="bottom", fontsize=13, color=NAVY); ax.text(XS, y[0] + 1.0, "質問文", ha="center", va="bottom", fontsize=13, color="#5C7A96")
 for yi, o, st in zip(y, vals_o, vals_s):
     ax.text(XO, yi, f"{o:.0f}%", va="center", ha="center", color=INK, fontsize=15); ax.text(XS, yi, f"{st:.0f}%", va="center", ha="center", color=INK, fontsize=15)
 ax.set_yticks(y); ax.set_yticklabels(lab, fontsize=15); ax.set_xlim(0, 138); ax.set_xticks([0, 50, 100]); ax.set_xticklabels(["0%", "50%", "100%"]); ax.spines["bottom"].set_bounds(0, 100)
