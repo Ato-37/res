@@ -394,3 +394,9 @@
 ## 2026-12-10 (Claude) slide 16 を5課題に拡張 / まとめ書き換え
 - slide 16 の表に全5課題×2経路(全遮断→有効ヘッド10個, 元の答えとの一致率, テスト)。新規算出(more_tasks_20261208/test_{AS,MD,OC}*.jsonl, cells.v2q.full / restore_top10, 3 shard連結・重複なし): AS 164 q2l 55→94, v2q 53→72; MD 108 q2l 21→69, v2q 51→46(ランダム10個は49, 戻らない); OC 87 q2l 41→83, v2q 31→62。AA/ST の v2q(70→81, 74→83)は従来の表の値。
 - まとめ(slide 17)は数字の羅列をやめ、3項目に: 元の答えを戻すヘッドを320個から10個に絞れた / 同じ10個が別の3課題でも戻す / 10個の多くは選択肢の文に注意を向ける。主張は「戻す」までで正答率・説明の忠実性ではない。
+
+## 2026-12-10 03:04 (Claude) 再起動後の実験再開
+- 03:02 の再起動で mtf-pooled-dec10 が停止(MD LOO は完了 9069+533 行、OC は 1655 行まで、AS 未着手)。
+- 利用者指示「データ数を増やすのはasap」→ 追加コホートを先に実行: systemd user `mtf-extra-dec10`(queue_extra_cohort_20261210.sh): スモーク→AS dev31+ (142)→MD (94)→OC (30)、完了後に LOO を再開(OC --done_from、AS)。出力 ~/external/mtf_v2/outputs/extra_cohort_20261210/、ログ ~/external/mtf_v2/logs/extra_cohort_20261210.log。プロトコル: experiments/2026-12-10_extra_cohort_protocol.md。中間値は見ない。
+- 再起動で止まった場合: dev31_*.jsonl を --done_from に足して新しい出力名で続ける。LOO は OC の loo_OC_q2l_resume_20261210.jsonl も --done_from に足す。
+- 利用者判断: 12枚目と13枚目の数字差は「データ数増やしで解消する」。14枚目の Moving Direction 全遮断21%(偶然25%)は偶然からの下振れとして説明不要。

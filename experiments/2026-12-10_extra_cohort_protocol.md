@@ -13,7 +13,13 @@
 - AA10 は動作の dev だけで選んだので、他4課題の dev は AA10 にとって未使用。P10 は各課題の先頭30だけで選ぶので、31本目以降は P10 にも未使用。
 - 追加分は「追加コホート」として test と合算せず別に報告する(事前固定)。動作は追加不可なので、動作の n は134のまま。
 - 主解析: 追加コホートで 全部切る/無作為10/AA10(/P10)の元と同じ答えの割合、課題ごとに Wilson 区間。比較は課題内の条件間(対応あり)に限る。
-## 実行条件
+## 実行(2026-12-10 03:04 開始)
+- 利用者指示「データ数を増やすのはasap」で、03:02 のマシン再起動後に開始。`scripts/mtf_v2/queues/queue_extra_cohort_20261210.sh`(systemd user `mtf-extra-dec10`、ログ ~/external/mtf_v2/logs/extra_cohort_20261210.log、出力 ~/external/mtf_v2/outputs/extra_cohort_20261210/)。
+- 実行器は test と同じ flow_format_compare_tasks.py の `--part dev`(先頭30本を除外、q2l・v2q、通常/全遮断/AA10/ランダム10組)。スモーク(OC 2本)→ AS 142 → MD 94 → OC 30。その後、再起動で止まった複数課題ヘッド選抜LOO(OC は --done_from、AS)を続ける。
+- 注記: Scene Transition の dev 31本目以降(69本)と Action Antonym の dev(156本)は既存の開発用解析で使用済みなので、今回は新規実行しない。
+- 中間の値は見ない。解析は事前に固定(下)してから。
+
+## 実行条件(当初案)
 - 実行は pooled-head LOO(MD→OC→AS、systemd mtf-pooled-dec10)の完了後。GPU は直列。
 - 使うスクリプト: flow_restore_p10.py の dev 版(--part dev --skip_n 30 の追加が必要。未実装)。スモーク後に全件。
 - 見込み: 追加 335本(69+142+94+30)。1本あたりの時間はスモークで測ってから見積もる。
