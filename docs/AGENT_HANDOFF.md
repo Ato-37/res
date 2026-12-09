@@ -325,3 +325,8 @@
 ## 2026-12-09 slide 6 wording, slides 13/14 figure alignment (Claude)
 - Slide 6: prior-work layer ranges (6-15 / 6-20 / 16-25) were chosen from Action Antonym knockout only (paper App. H: 5-layer intervals with mean prob drop < -5%), then the same ranges are used for every task/benchmark (code: fixed ranges in effective_pathway_analysis.py). Slide text now says so.
 - Slides 13/14 figures rebuilt with identical figure height (3.9 in), type size and placement scale (680k EMU/in), commit d4d29e1; images replaced in place (img13_restore_b, mt_img2_b).
+
+## 2026-12-09 20:10 pooled-head selection run started (Claude)
+- User request: find heads that also restore Moving Direction, generalize across tasks (later other datasets). Protocol committed first: experiments/2026-12-09_pooled_heads_protocol.md (selection = mean per-task z of LOO scores over AA(existing)+AS+MD+OC dev, top-10 = P10; test eval on AA/ST/AS/MD/OC test with restore_P10 only new; primary = MD P10 vs AA10 McNemar, delta 5 pp).
+- Running: systemd user unit mtf-pooled-dec09b -> scripts/mtf_v2/queues/queue_pooled_heads_20261209.sh (smoke passed; MD -> OC -> AS LOO, 30 dev videos x 320 heads each, ~3.8 h per task, ~11.5 h total). Outputs ~/external/mtf_v2/outputs/pooled_heads_20261209/, logs ~/external/mtf_v2/logs/pooled_*. Hourly cron report (session-only).
+- TODO after LOO: write select_pooled.py (z-normalize, pooled top-10, split-half/overlap diagnostics), flow runner for restore_P10 on test (derive from flow_format_compare_tasks.py, parity check normal/full), analysis. No test run before P10 is frozen.
