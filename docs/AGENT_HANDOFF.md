@@ -364,3 +364,7 @@
 - 「残る課題」4項目目: 「学習中に支配的な経路を抑え、容量を使い切れるか確かめる」。根拠は元論文 (arXiv 2510.13251v2) の Future applications (pathway regularization)。論文に学習実験はなく、こちらの計画 experiments/2026-12-08_pathway_regularization_training_plan.md も未実行。
 - 速度向上・効率は未測定。主張は「10ヘッドで元の答えが戻る」まで。
 - 全体再レンダリングは未実施(slide 16のみサムネイルで確認、はみ出しなし)。
+
+## 2026-12-10 (Claude) 実験再開 + 追加コホート案
+- 利用者指示「実験を再開」。`queue_pooled_heads_resume_20261210.sh` を systemd user `mtf-pooled-dec10` で起動(MD は --done_from で残りのみ → OC → AS、ログ ~/external/mtf_v2/logs/pooled_queue_20261210.log)。プロトコル不変。MD は2つの出力ファイルを連結して select_pooled.py に渡す。
+- 追加コホート案: experiments/2026-12-10_extra_cohort_protocol.md(未実行)。
