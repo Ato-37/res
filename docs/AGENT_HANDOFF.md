@@ -321,3 +321,7 @@
 ## 2026-12-09 slide 10 and figure style (Claude)
 - Slide 10 now shows "share choosing the hidden option, before -> after" instead of the 2nd-option share: AA opt1 42->23, opt2 58->37; ST opt1 25->14, opt2 75->59. Derived as 1 - (2nd-option share) from experiments/2026-11-18_new_research_plan_map_the_flow.md l.539 (AA 0.58/0.77/0.37, ST 0.75/0.86/0.59); assumes the A/B choice shares sum to 1 (2-way readout). "なし" and "質問欄すべて" rows dropped from the slide.
 - Figures for slides 8, 16, 47, 51 rebuilt with thinner bars and larger legends above the plot (commit 1ce42f6, results/figures/{repro_20261209d,slide_figures_20261209b,md_conf_20261209c}); images swapped in place at same size/position (new IDs *_b).
+
+## 2026-12-09 slide 6 wording, slides 13/14 figure alignment (Claude)
+- Slide 6: prior-work layer ranges (6-15 / 6-20 / 16-25) were chosen from Action Antonym knockout only (paper App. H: 5-layer intervals with mean prob drop < -5%), then the same ranges are used for every task/benchmark (code: fixed ranges in effective_pathway_analysis.py). Slide text now says so.
+- Slides 13/14 figures rebuilt with identical figure height (3.9 in), type size and placement scale (680k EMU/in), commit d4d29e1; images replaced in place (img13_restore_b, mt_img2_b).
