@@ -334,3 +334,7 @@
 ## 2026-12-09 slide 16 figure redesign (Claude)
 - Slide 16 chart rebuilt (commit e846bae, results/figures/slide_figures_20261209d/attn.png): rows labelled ヘッド1-10 (sorted by option share), blank row before the same-layer average, stem % printed only when >=10% (only head 10: 80%), legend above. Image id img16_attn3 (scale 134.47 on 52800x25300 base). Note: the API stores image size as 52800 wide; set width through scaleX, not size.
 - LOO queue speed check: MD ~24 lines/min at start (AA run was ~42/min); re-measure at hourly report.
+
+## 2026-12-09 deck reorder (Claude, user-approved)
+- Old slides 7 (paper_t2_slide, frame-to-frame cut) and 10 (r_read_slide, hide-option-text table) moved to the appendix right after the divider (now 18, 19). Old 15 (headcount curve "残すヘッドを増やす") moved forward to follow "ヘッドの選び方" (now 11).
+- Main = 1-16, divider 17, appendix 18-51 (old appendix pages 20-51 unchanged). Page numbers updated, appendix text "本編15枚目"→"本編11枚目". PDF check: 51 pages, 0 numbering errors.
