@@ -15,7 +15,7 @@ import numpy as np
 from matplotlib import font_manager
 font_manager.fontManager.addfont(str(a.font))
 plt.rcParams.update({"font.family": font_manager.FontProperties(fname=str(a.font)).get_name(), "axes.spines.top": False,
-                     "axes.spines.right": False, "font.size": 14})
+                     "axes.spines.right": False, "font.size": 16})
 NAVY, GRAY, LGRAY, INK, GRID = "#305E85", "#8C949C", "#B9C0C7", "#1F1F1F", "#E6E9EC"
 TASKS = [("動作の順序", ["test_AS.jsonl"]), ("移動方向", ["test_MD.jsonl", "test_MD_resume_20261209.jsonl"]),
          ("物体の数え上げ", ["test_OC.jsonl", "test_OC_resume_20261209.jsonl"])]
@@ -43,7 +43,7 @@ data = {t: load(fs) for t, fs in TASKS}
 YMAX = 3.0
 rng = np.random.default_rng(0)
 for path, pname in PATHS:
-    fig, axes = plt.subplots(1, 3, figsize=(14, 4.9), sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(13, 4.8), sharey=True)
     for j, (t, _) in enumerate(TASKS):
         ax = axes[j]; V = vals(data[t], path); n = len(V); clipped = 0
         for k in range(3):
@@ -52,12 +52,12 @@ for path, pname in PATHS:
             ax.scatter(x[~over], y[~over], s=11, color=COLS[k], alpha=.55, linewidths=0)
             ax.scatter(x[over], np.full(over.sum(), YMAX), s=16, marker="^", color=COLS[k], linewidths=0)
             med = float(np.median(y)); ax.plot([k - .3, k + .3], [med, med], color=INK, lw=2.4)
-            ax.text(k + .33, min(max(med, .09), YMAX), f"{med:.2f}", va="center", fontsize=13, color=INK)
+            ax.text(k, min(med, YMAX) + .1, f"{med:.2f}", va="bottom", ha="center", fontsize=15, color=INK, bbox=dict(fc="white", ec="none", pad=1.5, alpha=.85))
         rec = 1 - V[:, 2].sum() / V[:, 0].sum()
         stats[f"{path}/{t}"] = {"n": n, "median": np.median(V, 0).round(4).tolist(), "mean": V.mean(0).round(4).tolist(),
                                 "recovery_top10": round(float(rec), 4), "clipped_above_ymax": clipped}
-        ax.set_title(f"{t}（{n}本）", fontsize=15)
-        ax.set_xticks(range(3)); ax.set_xticklabels(CONDS, fontsize=12)
+        ax.set_title(f"{t}（{n}本）", fontsize=17)
+        ax.set_xticks(range(3)); ax.set_xticklabels(CONDS, fontsize=14)
         ax.set_ylim(0, YMAX * 1.04); ax.set_xlim(-.5, 2.75); ax.yaxis.grid(True, color=GRID); ax.set_axisbelow(True)
         ax.tick_params(axis="x", length=0)
     axes[0].set_ylabel("元の答えの確率の変化（nat）")

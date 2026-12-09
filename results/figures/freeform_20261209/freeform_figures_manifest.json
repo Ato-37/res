@@ -1,0 +1,22 @@
+{
+ "script": "build_dec09_freeform_figures.py",
+ "input_sha256": "b9f7348d3289c065166c39ebdaf29eec68a6bfa75beb5d13460328025c70cb9d",
+ "restore_stats": {
+  "動作": {
+   "n": 134,
+   "pct_same_answer": [
+    63.43,
+    63.43,
+    79.1
+   ]
+  },
+  "場面": {
+   "n": 86,
+   "pct_same_answer": [
+    59.3,
+    59.3,
+    60.47
+   ]
+  }
+ }
+}
