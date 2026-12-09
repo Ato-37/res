@@ -1,0 +1,68 @@
+{
+ "script": "build_dec09_md_confidence_figure.py",
+ "bins_nat": [
+  [
+   0,
+   0.3
+  ],
+  [
+   0.3,
+   1
+  ],
+  [
+   1,
+   null
+  ]
+ ],
+ "counts_and_pct": {
+  "\u52d5\u4f5c\u306e\u9806\u5e8f": [
+   [
+    15,
+    60.0
+   ],
+   [
+    35,
+    88.6
+   ],
+   [
+    114,
+    100.0
+   ]
+  ],
+  "\u79fb\u52d5\u65b9\u5411": [
+   [
+    37,
+    45.9
+   ],
+   [
+    52,
+    75.0
+   ],
+   [
+    19,
+    100.0
+   ]
+  ],
+  "\u7269\u4f53\u306e\u6570\u3048\u4e0a\u3052": [
+   [
+    34,
+    61.8
+   ],
+   [
+    38,
+    94.7
+   ],
+   [
+    15,
+    100.0
+   ]
+  ]
+ },
+ "input_sha256": {
+  "test_AS.jsonl": "6ecac6797b072525c88523ce8a816ccb1da5acf706b337d10eb1cc375d558b3e",
+  "test_MD.jsonl": "3132e4be260c65dd1fc5e284b630294f00e36ec76d6fee192971a5f45efb1ad8",
+  "test_MD_resume_20261209.jsonl": "0b55d7f3fa2fe79d7ae500fd605e3cffe7456e1dca3d09e6dac0273d9f88a279",
+  "test_OC.jsonl": "05c389bbf9d37f2b8234adaee6ea7e632ea2fae789d68f818ea9b53191e7f045",
+  "test_OC_resume_20261209.jsonl": "588ee8e138f4dc3100bbd21ed06b790db56571a295f8d9de12b1f572d328ca24"
+ }
+}
