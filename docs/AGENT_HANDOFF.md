@@ -266,3 +266,5 @@
 - 再起動で止まった場合: AS を --done_from test_AS.jsonl と新しい出力名で続け、解析の AS もカンマ連結にする。
 
 - 2026-12-09 16:22 Claude: 追加3課題の実行・解析完了(AS164/MD108/OC87、重複なし、独立再計算一致)。q2l は3課題すべて支持(対比 +0.66〜+0.86 nat、Holm p<1e-20)。v2q は AS・OC 支持、MD は不支持かつ ±0.133 と同等(TOST p=0.005)。結果 `experiments/2026-12-09_more_tasks_result.md`、要約 `results/mtf_more_tasks_20261209.json`。GPU 空き。次: 図化。
+
+- 2026-12-09 Claude: 追加3課題の動画ごとの変化の分布図 `results/figures/more_tasks_dist_20261209/more_tasks_dist.png`(生成 `scripts/mtf_v2/build_dec09_more_tasks_dist_figure.py`、入力 sha256 は manifest)。縦軸はモデル自身の通常時の答えの対数確率の変化の絶対値。

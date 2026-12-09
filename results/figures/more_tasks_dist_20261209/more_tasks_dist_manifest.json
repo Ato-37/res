@@ -1,0 +1,103 @@
+{
+ "script": "build_dec09_more_tasks_dist_figure.py",
+ "inputs_sha256": {
+  "test_AS.jsonl": "6ecac6797b072525c88523ce8a816ccb1da5acf706b337d10eb1cc375d558b3e",
+  "test_MD.jsonl": "3132e4be260c65dd1fc5e284b630294f00e36ec76d6fee192971a5f45efb1ad8",
+  "test_MD_resume_20261209.jsonl": "0b55d7f3fa2fe79d7ae500fd605e3cffe7456e1dca3d09e6dac0273d9f88a279",
+  "test_OC.jsonl": "05c389bbf9d37f2b8234adaee6ea7e632ea2fae789d68f818ea9b53191e7f045",
+  "test_OC_resume_20261209.jsonl": "588ee8e138f4dc3100bbd21ed06b790db56571a295f8d9de12b1f572d328ca24"
+ },
+ "ymax": 3.0,
+ "stats": {
+  "q2l/動作の順序": {
+   "n": 164,
+   "median": [
+    0.4077,
+    0.4068,
+    0.0407
+   ],
+   "mean": [
+    0.9496,
+    0.9451,
+    0.0815
+   ],
+   "recovery_top10": 0.9142,
+   "clipped_above_ymax": 6
+  },
+  "q2l/移動方向": {
+   "n": 108,
+   "median": [
+    0.8489,
+    0.8558,
+    0.1171
+   ],
+   "mean": [
+    0.8653,
+    0.8749,
+    0.2107
+   ],
+   "recovery_top10": 0.7566,
+   "clipped_above_ymax": 0
+  },
+  "q2l/物体の数え上げ": {
+   "n": 87,
+   "median": [
+    0.8503,
+    0.8582,
+    0.1037
+   ],
+   "mean": [
+    0.9883,
+    0.9876,
+    0.1536
+   ],
+   "recovery_top10": 0.8446,
+   "clipped_above_ymax": 0
+  },
+  "v2q/動作の順序": {
+   "n": 164,
+   "median": [
+    0.428,
+    0.4236,
+    0.215
+   ],
+   "mean": [
+    0.708,
+    0.6857,
+    0.4273
+   ],
+   "recovery_top10": 0.3965,
+   "clipped_above_ymax": 4
+  },
+  "v2q/移動方向": {
+   "n": 108,
+   "median": [
+    0.4243,
+    0.4302,
+    0.3909
+   ],
+   "mean": [
+    0.505,
+    0.487,
+    0.5348
+   ],
+   "recovery_top10": -0.059,
+   "clipped_above_ymax": 0
+  },
+  "v2q/物体の数え上げ": {
+   "n": 87,
+   "median": [
+    0.5957,
+    0.6332,
+    0.2189
+   ],
+   "mean": [
+    0.7648,
+    0.82,
+    0.3616
+   ],
+   "recovery_top10": 0.5273,
+   "clipped_above_ymax": 0
+  }
+ }
+}
