@@ -17,7 +17,7 @@
 - **動画トークン削除dev8本完了**: 各3反復、通常/削除の回答24/24一致、正答3/8。通常1.690946秒→削除1.096402秒、対応差−.594545[−.694562,−.444844]秒、約35.2%短縮（N8探索、5+3中断跨ぎ）。選択肢差誤差.01105nat、全語彙差.06607は旧.05基準を超過。事後改訂前の不合格は維持。当時は一般精度維持未確認、後続test220結果は上記。
 - **順序追試完了**: q2l AA134/ST86、重複・失敗0、独立実装監査一致。入替順Yは+1.941[1.723,2.162]/+1.123[.946,1.318]nat、Holm2両方p<.001。回答変更55→7/134、23→9/86。意味判断回復と位置バイアス打消しは識別できず、元test再利用・AA演技重複の限界維持。experiments/2026-12-05_order_swap_followup.md。
 - **固定testの主解析は完了**（4条件とも上位10の復元が同層無作為より通常のロジット差に近い。q2l AA 1.599 [1.410,1.791] nat、q2l ST 1.397、v2q AA 0.238（小）、v2q ST 0.686、全てHolm p<.05）。Claudeが独立再計算で一致を確認。詳細 experiments/2026-12-04_heldout_primary_analysis.md、集計 results/mtf_heldout_primary_20261204.json。再解析・条件変更はしない。
-- 中間発表の現行版は本編19＋補足区切り1＋補足30の計50ページ、Google Slides revision `wQHBaCxncBbHtA`（2026-12-09確認）。本編主結果は13枚目、選抜10だけの遮断は補足31枚目。2026-12-09の厳格レビューでは、回答一致と正答率の区別、結果初出の遅さ、追加3課題の導入、自由記述結論の画面根拠、14・17枚目の図の小ささを優先課題とした。レビューのみでスライドは変更していない。詳細 `experiments/2026-12-09_slide_strict_review.md`。発声・実機投影は未測定。
+- 中間発表の現行版は本編16＋補足区切り1＋補足34の計51ページ、Google Slides revision `IjLd_3e_8Mdodw`（2026-12-09確認）。本編主結果は12枚目。発表者ノートを使わない画面のみの再評価で、11枚目の図と160個の文の不一致、12枚目の下部長文、13枚目の結論欠落、14枚目の過密、16枚目の箇条書き過多を指摘。詳細 `experiments/2026-12-09_slide_screen_only_review.md`。レビューのみでスライドは変更していない。発声・実機投影は未測定。
 - 2026-12-06 CPU監査: 現行TVBench分割はAA開発186＋test134=全320、ST開発99＋test86=全185で未割当なし。AA test76/134が開発と同じ演技の別視点。固定testは既に複数回利用済みで、既存群を組み直しても新規独立確認にならない。ST演技識別は未確定。スライドと並行する新規GPU確認実験は開始しない。experiments/2026-12-06_parallel_experiment_feasibility.md。
 - 以下は既存開発結果の記録。独立testの証拠ではない。
 - 末尾への経路 q2l(層15–24)と質問←映像 v2q(層5–19)に有効ヘッド上位10を確認(既存開発評価集合で +0.804 / +0.511 nat、層一致無作為・必要性・ST 転用も支持)。
@@ -32,8 +32,8 @@
 - 制約: 選抜指標（通常回答側のロジット差の変化）は位置の偏りの影響を受ける。greedy探索は一意性を与えない。testの主解析は完了。
 
 ## 3. 次にやること（優先順）
-0. `experiments/2026-12-09_slide_strict_review.md` の優先課題をClaudeが修正する。主結果を正答率と誤読させないこと、必要性62/156を本編に戻すこと、追加3課題・自由記述の導入と根拠を整えることが最優先。修正後に全50ページを再描画して確認する。
-1. 本編19枚の通し練習と実機投影での可読性確認。既存の15分配分表 `docs/thesis_talk_track_20261207_15min.md` は現行50ページに未追随の可能性があり、発声は未測定。高注意量対照は事後比較として保持し、内容判断と位置偏りを分けたと主張しない。
+0. `experiments/2026-12-09_slide_screen_only_review.md` の画面上の欠陥を、ノートで補う前提を置かずに修正する。主結果の回答一致と正答率を画面で区別し、11枚目の図と文の不一致を解消する。修正後に全51ページを再描画して確認する。
+1. 本編16枚の通し練習と実機投影での可読性確認。既存の15分配分表 `docs/thesis_talk_track_20261207_15min.md` は現行51ページに未追随の可能性があり、発声は未測定。高注意量対照は事後比較として保持し、内容判断と位置偏りを分けたと主張しない。
 2. 次の確認実験は現在のTVBench分割には未使用動画がないため保留。新たな演技単位で独立な群と、内容判断と位置の偏りを区別する事前固定設計が得られてから着手する。STは演技ID対応資料を確認する。
 3. トークン削除8/8・全反復完了。旧.05全語彙基準は今回も超過、12/4事後改訂の回答/選択肢差基準のみPASSと区別。速度はN8探索、詳細experiments/2026-12-05_token_drop_result.md。今回結果後の基準変更は禁止。
 - 追加のヘッド・層探索を再開しない。GPUを使うときは1ジョブのみ。
@@ -45,7 +45,7 @@
 - **履歴: 05:02 JST Codex確認**: mtf-n8-dec05.service active、GPUはq2l速度dev156のみPID1287696。token220は完走・独立監査済み。後続注意量対照は検証修復を準備、結果未閲覧。以下の停止記録は履歴。
 - **履歴: 2026-12-05 01:45には実行中ジョブなし**。mtf-resume-dec05.serviceは全キュー正常終了、ExecMainStatus0、inactive/dead、GPU compute process0。
 - 順序追試AA134/ST86、token削除8/8、head-count156/156は完走・独立監査・集計公開済み。再推論しない。追加のヘッド・層探索を開始しない。
-- 現行Slides revision `wQHBaCxncBbHtA` は50ページ（本編19、区切り1、補足30）。2026-12-09の厳格レビューは評価のみでスライド未編集、GPUジョブ未開始。修正指示は `experiments/2026-12-09_slide_strict_review.md`。発表者の通し練習と実機投影確認が残る。
+- 現行Slides revision `IjLd_3e_8Mdodw` は51ページ（本編16、区切り1、補足34）。2026-12-09の画面のみレビューは評価のみでスライド未編集、GPUジョブには触れていない。修正指示は `experiments/2026-12-09_slide_screen_only_review.md`。発表者の通し練習と実機投影確認が残る。
 - 図の生成コードはscripts/mtf_v2/build_thesis_accessible_figures.py、安全な図とmanifestはresults/figures/mtf_thesis_dec07/、台本はdocs/thesis_talk_track_20261207_15min.md。API応答には署名付きURLと画像参照があるためGitへ収録しない。
 - 12/4の21:13/21:48/23:30の停止、23:19等の再開は過去の履歴。詳細はexperiments/2026-12-04_codex_experiment_handoff.md、2026-12-04_all_experiments_stopped_2330.md、2026-12-05_experiment_resume.mdを参照。
 - 30分のユーザー向け報告はこの作業中のチャットで実施。恒久的なチャット自動配信は未設定。不要な常駐監査タイマーや追加GPUジョブを起動しない。
@@ -342,3 +342,10 @@
 ## 2026-12-09 free-form removed from main; frame-to-frame row removed (Claude)
 - Main slide 16 (まとめ): bullet "自由記述では…" removed. Main slide 15: sentence "ここまでは多肢選択。自由記述では…(補足48〜50枚目)" removed; table row フレーム間 (dev-only 156/69, "確認できるヘッドなし") removed; title "集まるのは質問→末尾" -> "経路で戻り方が違う". Free-form slides stay in the appendix (48-50).
 - Caveat recorded: per-path heads were selected inside each path's own layers (q2l 15-24, v2q 7-12 for top-10, ff separately), so a "no effect" for ff is not simply a layer-overlap artifact; the table nevertheless compared paths with different layer ranges and pool sizes (480/320/320), so a "concentrates in q2l" claim is not supported by that table alone.
+
+- 2026-12-09 Codex: revision `DOEWZF-psWMOAg`（本編16・全51）の全ページを発表者ノート抜きで画像評価。終了時 `IjLd_3e_8Mdodw` で11枚目を再確認。大学テンプレートは自然だが、11の図外の160個主張、12の下罫線付近の長文、13の余白と結論欠落、14の過密、16の箇条書き過多、補足44–46の縮小を指摘。スライド・GPUジョブは変更していない。詳細 `experiments/2026-12-09_slide_screen_only_review.md`。
+
+## 2026-12-09 deck cleanup after review (Claude)
+- No appendix pointers in the main deck (slide 12 now explains the 2nd-option answer inline; slide 8 gives the reason for q2l inline). Slide 11 figure now shows agreement (60% -> 96%, commit 391bc30; the 160-head claim removed). Slide 14: lead says heads sorted by option-text attention. Slide 16 (まとめ) rewritten: findings incl. "9 of 10 heads attend option text more than stem"; open items = correctness question, per-path union experiment, MD heads + other datasets.
+- Appendix triage: 11 slides removed (token-drop x3, logit-based restoration metric x3, frame-to-frame detail, prior-work layer range duplicate, v2q breakdown, timing, direct path); list and reasons in docs/deck_appendix_removed_20261209.md (recoverable from Slides version history). Deck is now 40 slides: main 1-16, divider 17, appendix 18-40; numbers re-set; PDF check 40 pages, 0 numbering errors.
+- Slide 14 fact check: the stem-attending head (L16H3, option 4% / stem 80%) is LOO rank 8, not rank 10; adding it moves agreement 84.0 -> 85.3% (23 vs 25 changed of 156). Rank 9->10 (halving 13->6 changed) is L16H30, which attends options (62%).
