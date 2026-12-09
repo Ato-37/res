@@ -37,16 +37,16 @@ def bars(ax, labels, vals, colors):
     ax.set_yticks(y); ax.set_yticklabels(labels); ax.set_xlim(0, 112); ax.set_xticks([0, 50, 100]); ax.set_xticklabels(["0%", "50%", "100%"])
 
 # slide 13 (test)
-T = {"動作": rows("heldout_20261203/q2l_AA.jsonl", "heldout_20261203/q2l_AA_resume20261204.jsonl"),
-     "場面": rows("heldout_20261203/q2l_ST_resume20261204.jsonl")}
-assert len(T["動作"]) == 134 and len(T["場面"]) == 86
+T = {"Action Antonym": rows("heldout_20261203/q2l_AA.jsonl", "heldout_20261203/q2l_AA_resume20261204.jsonl"),
+     "Scene Transition": rows("heldout_20261203/q2l_ST_resume20261204.jsonl")}
+assert len(T["Action Antonym"]) == 134 and len(T["Scene Transition"]) == 86
 plt.rcParams["font.size"] = 18  # same type size and height as slide 14 (more_tasks_agree.png)
 f, axs = plt.subplots(1, 2, figsize=(9.5, 3.9), sharey=True); summ = {}
 for ax, (task, R) in zip(axs, T.items()):
     v = [agree(R, "full"), agree(R, "restore_top10"), float(np.mean([agree(R, f"restore_lm{i}") for i in range(10)]))]
     summ[task] = v; bars(ax, ["全遮断", "有効ヘッド10個", "ランダム10個"], v, [LGRAY, NAVY, GRAY])
     ax.plot([50, 50], [-0.5, 2.38], color=INK, lw=1.2, ls=(0, (4, 3)), zorder=1); ax.text(50, 2.5, "偶然 50%", ha="center", va="bottom", fontsize=13, color=INK)
-    ax.set_title(f"{task}（2択・{len(R)}本）", fontsize=18)
+    ax.set_title(f"{task}\n（2択・{len(R)}本）", fontsize=17)
 axs[1].tick_params(labelleft=False)
 for ax in axs: ax.set_xlabel("元の答えと一致する割合", fontsize=15); ax.set_ylim(-0.5, 2.95)
 f.tight_layout(); f.savefig(a.out / "restore.png", dpi=220); plt.close(f)
