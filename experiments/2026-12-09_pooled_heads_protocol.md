@@ -6,7 +6,7 @@
 現行の10ヘッド(AA10)は Action Antonym の開発動画だけで選んだ(select_loo.py)。固定のまま別課題で使うと、MD の復元は69%(AS 94%、OC 83%)で、特に通常時の答えの1位-2位差が小さい動画で低い(2026-12-09 の gap12 分析、記述的)。
 
 ## 選抜(開発動画のみ、test は使わない)
-- 経路は q2l(層16–25)のみ。AA10 と同じ leave-one-out(全遮断から1ヘッドだけ戻す、320ヘッド)、スコアも select_loo.py と同じ式。fp32 lm_head 読み出し。
+- 経路は q2l(層16–25)のみ。AA10 と同じ leave-one-out(全遮断から1ヘッドだけ戻す、320ヘッド)、スコアは AA10 を実際に選んだ select_loo_conf.py の式(mean over videos of (d_restore_one − d_full) × sign(base_margin))。fp32 lm_head 読み出し。
 - 動画: 分割 tvbench_split_v1 の dev、各課題で hash 順の先頭30本(AA は既存の loo_AA_q2l_20261129.jsonl の30本をそのまま使う。新規は MD・OC・AS)。
 - 課題ごとのスコア s_t(h) を、その課題の320ヘッドの標準偏差で割って z_t(h) とし(平均は引かない)、**4課題(AA, AS, MD, OC)の平均 z̄(h) の上位10個を P10 とする**。Scene Transition の q2l 選抜は行わない(ST は選抜に使わない課題として残す)。
 - 記述的な追加(検定しない): 課題間のヘッドスコア順位相関、前半15本と後半15本の split-half 順位相関、P10 と AA10 の重なり、課題別の上位10個。
@@ -30,3 +30,6 @@ MD の split-half 順位相関(上位50ヘッドのスコア)が前半と後半�
 
 ## 実行
 `scripts/mtf_v2/queues/queue_pooled_heads_20261209.sh`: スモーク → MD → OC → AS の順に LOO(各約3.8時間、計約11.5時間、30本×320ヘッド)。出力 `~/external/mtf_v2/outputs/pooled_heads_20261209/`(git 外)。選抜と test 評価はその後。
+
+## 訂正(2026-12-09 20:25、新規 LOO の結果を一行も読む前)
+初版は「select_loo.py と同じ式」と書いたが、凍結済みの AA10 を選んだのは select_loo_conf.py(信頼度エンドポイント)だった。select_pooled.py を後者に合わせ、AA の既存 LOO だけを入れると AA10 の10個と順序まで一致することを確認した(単一課題での再現テスト)。方針(4課題の z 平均の上位10個)は変えていない。
