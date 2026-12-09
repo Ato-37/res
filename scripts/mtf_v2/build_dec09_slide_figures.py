@@ -52,7 +52,7 @@ oth = [100 * share(k)[0] for k in others]
 lab = [f"ヘッド{i + 1}" for i in range(10)] + ["同じ層の他の\nヘッド（平均）"]
 vals_o = opt + [float(np.mean(oth))]; vals_s = stem + [float(np.mean([100 * share(k)[1] for k in others]))]
 y = np.r_[np.arange(10, 0, -1) + 1.0, 0.0]  # a blank row separates the 10 chosen heads from the same-layer average
-f, ax = plt.subplots(figsize=(8.4, 4.2))
+f, ax = plt.subplots(figsize=(8.4, 3.85))
 ax.barh(y, vals_o, color=NAVY, height=.6, label="選択肢の文")
 ax.barh(y, vals_s, left=vals_o, color="#9DB4C9", height=.6, label="質問文")
 XO, XS = 117, 139  # value columns to the right of the bars (dark text on white, never on the bars)
