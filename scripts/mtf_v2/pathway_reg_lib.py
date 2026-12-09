@@ -20,11 +20,15 @@ def load_config(path):
     return cfg
 
 
-def train_monitor_split(split, tasks, salt, digits):
-    """Dev videos -> (train, monitor) lists of (task, video). Membership by hash, order kept as in the frozen split."""
+def train_monitor_split(split, tasks, salt, digits, exclude_test_videos=False):
+    """Dev videos -> (train, monitor) lists of (task, video). Membership by hash, order kept as in the frozen split.
+    exclude_test_videos: drop dev items whose video file also appears in the test split of any task (the same file is shared across tasks)."""
+    test_vids = {v for t in split["tasks"] for v in split["tasks"][t]["test"]} if exclude_test_videos else set()
     train, monitor = [], []
     for t in tasks:
         for v in split["tasks"][t]["dev"]:
+            if v in test_vids:
+                continue
             d = hashlib.sha256(f"{salt}|{t}|{v}".encode()).hexdigest()[0]
             (monitor if d in digits else train).append((t, v))
     return train, monitor
@@ -78,3 +82,17 @@ def lr_at(step, total, base, warmup_ratio, min_ratio):
 
 def n_optimizer_steps(n_items, epochs, grad_accum):
     return epochs * math.ceil(n_items / grad_accum)
+
+
+def option_order(seed, epoch, item_index, n):
+    """Random option permutation for a training example (same for every condition). order[j] = index of the original option shown at position j."""
+    idx = list(range(n))
+    random.Random(f"opt|{seed}|{epoch}|{item_index}").shuffle(idx)
+    return idx
+
+
+def eval_orders(n):
+    """Evaluation orders: 2 options -> original and reversed; otherwise n cyclic shifts (every option occupies every position once). Order 0 is the original."""
+    if n == 2:
+        return [[0, 1], [1, 0]]
+    return [[(j + s) % n for j in range(n)] for s in range(n)]

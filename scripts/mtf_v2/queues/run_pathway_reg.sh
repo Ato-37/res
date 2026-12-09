@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Pathway-regularization fine-tuning runner for the lab server (perseverance). Plan: experiments/2026-12-08_pathway_regularization_training_plan.md
+# PATHREG_SCRIPT overrides the python script (default: the v2 script).
 # Usage: bash scripts/mtf_v2/queues/run_pathway_reg.sh NAME -- <train_pathway_reg.py args except --out>
 # Writes ~/mtf/outputs/pathway_reg/NAME (never overwritten), then copies log.jsonl + manifest.json (no adapters, no media)
 # to ~/mtf/publish/pathway_reg/NAME (outside the checkout, so git pull never collides): the server has no GitHub credentials, so publish from the workstation.
@@ -14,7 +15,7 @@ mkdir -p "$(dirname "$OUT")" "$HOME/mtf/logs"
 nvidia-smi --query-gpu=name,driver_version,memory.used,memory.total --format=csv,noheader
 echo "== $(date '+%F %T') start $NAME on $(hostname) commit $(git rev-parse --short HEAD)"
 set +e
-"$PY" scripts/mtf_v2/train_pathway_reg.py --out "$OUT" "$@"
+"$PY" "${PATHREG_SCRIPT:-scripts/mtf_v2/train_pathway_reg.py}" --out "$OUT" "$@"
 RC=$?
 set -e
 echo "== $(date '+%F %T') exit $RC"

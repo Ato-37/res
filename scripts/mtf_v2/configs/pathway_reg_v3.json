@@ -1,0 +1,23 @@
+{
+  "_doc": "Pathway-regularization LoRA fine-tuning v3 (5 TVBench tasks, option-order augmentation). Protocol: experiments/2026-12-09_pathway_reg_v3_protocol.md. Frozen before any v3 run.",
+  "version": "v3",
+  "split": "scripts/mtf_v2/tvbench_split_v1.json",
+  "split_sha256": "d8a689bf2f7702387e6aba08493b2b5469b2c13322e8aa85a58bb2955d521c6d",
+  "tasks": ["Action Antonym", "Action Sequence", "Scene Transition", "Moving Direction", "Object Count"],
+  "monitor_salt": "pathreg-v3",
+  "monitor_hex_digits": "012",
+  "exclude_dev_videos_in_any_test": true,
+  "path": "q2l",
+  "conditions": {
+    "C0": {"kind": "none"},
+    "C1": {"kind": "layers", "layers": [15, 16, 17, 18, 19, 20, 21, 22, 23, 24]},
+    "C2": {"kind": "layers", "layers": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}
+  },
+  "block_prob": 0.5,
+  "num_frames": 8,
+  "pooling_shape": [8, 12, 12],
+  "lora": {"r": 128, "alpha": 32, "dropout": 0.05, "target_modules": ["q_proj", "v_proj"]},
+  "optim": {"lr": 2e-5, "weight_decay": 0.02, "warmup_ratio": 0.2, "min_lr_ratio": 0.25, "grad_accum": 4, "epochs": 3, "max_grad_norm": -1},
+  "monitor_epochs": [2],
+  "seed": 0
+}

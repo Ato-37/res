@@ -47,3 +47,26 @@ if __name__ == "__main__":
     tr, mo = train_monitor_split(split, cfg["tasks"], cfg["monitor_salt"], cfg["monitor_hex_digits"])
     from collections import Counter
     print("train", Counter(t for t, _ in tr), "monitor", Counter(t for t, _ in mo))
+
+
+def test_orders():
+    from pathway_reg_lib import option_order, eval_orders
+    for n in (2, 3, 4):
+        o = eval_orders(n)
+        assert o[0] == list(range(n)) and all(sorted(x) == list(range(n)) for x in o)
+        for pos in range(n):
+            assert sorted(x[pos] for x in o) == (list(range(n)) if n > 2 else [0, 1]), (n, pos)
+        assert option_order(0, 1, 5, n) == option_order(0, 1, 5, n)
+        assert sorted(option_order(3, 0, 9, n)) == list(range(n))
+    assert len({tuple(option_order(0, 0, i, 4)) for i in range(200)}) > 10
+    assert eval_orders(2) == [[0, 1], [1, 0]]
+    cfg3 = load_config("scripts/mtf_v2/configs/pathway_reg_v3.json")
+    tr, mo = train_monitor_split(split, cfg3["tasks"], cfg3["monitor_salt"], cfg3["monitor_hex_digits"], cfg3["exclude_dev_videos_in_any_test"])
+    te = test_items(split, cfg3["tasks"])
+    assert len(tr) + len(mo) == 636 and len(te) == 579 and not set(tr) & set(mo)
+    assert not {v for _, v in tr + mo} & {v for _, v in te}  # no video file shared between train/monitor and test, across tasks
+    assert {t for t, _ in mo} == set(cfg3["tasks"])
+    print("v3 train/monitor/test", len(tr), len(mo), len(te))
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "v3":
+    test_orders(); print("ok test_orders")
