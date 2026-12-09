@@ -285,3 +285,8 @@
 - No new experiments; GPU idle.
 
 - 2026-12-09 Codex: 現行Google Slides revision `wQHBaCxncBbHtA`（全50・本編19）を画像・本文で厳格レビュー。内容・視覚の独立監査も実施。結果初出13枚目、正答率との区別、必要性62/156の本編欠落、追加3課題と自由記述の導入不足、14・17枚目の小さい図、ノートの旧記述を指摘。評価のみ、スライド編集・新規推論なし。詳細 `experiments/2026-12-09_slide_strict_review.md`。
+
+### 2026-12-09 (slides + run) 先行研究の流れ、42%、16枚目、保護付き混合の実験
+- Slides: 先行研究の順を「経路→遮断手法→経路ごとの層(6枚目)→フレーム間を切ると(7枚目)→有効経路(8枚目)」に入れ替え。8枚目に有効経路=各経路の有効な層だけを残した接続(全体の42%)と無作為=同割合、を明記。16枚目を「全部切ると2番目に偏る→一律補正で同じ結果になるか」に書き直し。11枚目は「2択(動作・場面)」。
+- MD の選択肢数: 利用者は2択と認識。生データ(test_MD.jsonl)の正解記号に C があり、正答26/108≈偶然水準25% → 4択(実験ログ 2026-12-08_more_tasks_protocol も4択)。要確認。
+- 実験(進行中): 有効経路30+無作為13の混合で、q2l上位10ヘッドの末尾→質問欄を必ず残す(段階1)。非劣性基準を満たせば無作為23(share 20/43)の段階2へ。プロトコル experiments/2026-12-09_pathway_mix_protected_protocol.md(実行前にコミット済み)、キュー scripts/mtf_v2/queues/queue_pathway_mix_protected_20261209.sh、systemd user unit mtf-mixp-dec09、ログ ~/external/mtf_v2/logs/mixp_20261209.log、出力 ~/external/mtf_v2/outputs/pathway_mix_protected_20261209/。スモーク 8/8 とパリティ 8/8 一致。結果は未確認。
