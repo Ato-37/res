@@ -275,3 +275,11 @@
 
 - 2026-12-09 Claude: スライド大改訂(利用者指示: 15枚目が分かりにくい→点検・研究の主張整理・照合を先に実施)。(1)新14「別の課題でも戻る」(AS/MD/OC test、質問→末尾、元と同じ答えの割合 94/69/83% 対 全遮断55/21/41
 - 2026-12-09 Claude: スライド大改訂(利用者指示: 15枚目が分かりにくい→点検・研究の主張整理・照合を先に実施)。(1)新14「別の課題でも戻る」(AS/MD/OC test、質問→末尾、元と同じ答えの割合 94/69/83% 対 全遮断55/21/41%・無作為55/21/41%、図 results/figures/more_tasks_agree_20261209)。(2)15「なぜ10個か」→「戻す数を増やすと」: 10は事前固定で曲線は事後記述(2026-12-05 log)なのに5%基準のように見えていたため、5%破線とオレンジを削除し図を再生成(results/figures/headcount_20261209、script build_dec09_headcount_figure.py)。(3)16「動画ごとに答えを戻している」→「10個は一律の偏りではない」、問いを「10個を戻す代わりに全動画で1番目の選択肢の点を同じだけ上げる」に。(4)12に「上位10個を使う」。(5)19まとめに他3課題を追加、残る課題から他課題を削除。(6)補足46・47に動画ごとの分布(質問→末尾/動画→質問、results/figures/more_tasks_dist_rows_20261209)。再採番: 本編19枚、補足21〜47(PDFで全ページの番号一致を確認)。未解決の指摘: 18の「自由記述では主経路が動画→末尾」は本編に根拠スライドなし(補足44は24本)、8の「有効経路(42%)」が未定義、11が「2択」だが移動方向は4択、17の注意図に結論文がない。スピーカーノートは後回し。
+
+### 2026-12-09 (slides) deck cleanup: jargon removal, free-form appendix, font sizing
+- Deck 1NO7BP04r2Mnm8BAo8PkUkTXfjk7CK9IWzJ9XR7usoMk is now 50 slides (main 1-19, appendix 20-50).
+- Removed jargon/chronology wording (開発用/事前/事後/固定テスト/選抜): PDF text scan finds 0 hits (speaker notes not scanned; notes postponed by user request).
+- Added appendix 48-50 (free-form method, path role by answer format, v2l 10-head restore), figures from results/mtf_format_compare_20261208.json via scripts/mtf_v2/build_dec09_freeform_figures.py.
+- Font sizes standardized (lead 18pt, foot 16pt); figures regenerated with larger fonts; slides 46/47 image shrunk to avoid overlap; slide 18 text2 shortened.
+- Open: slide 8 "有効経路(42%)" undefined; slide 11 says 2択 but Moving Direction is 4-choice; slide 17 has no conclusion sentence; speaker notes still contain old wording.
+- No new experiments; GPU idle.
