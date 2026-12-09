@@ -53,8 +53,8 @@ lab = [str(i + 1) for i in range(10)] + ["同じ層の他の\nヘッド（平均
 vals_o = opt + [float(np.mean(oth))]; vals_s = stem + [float(np.mean([100 * share(k)[1] for k in others]))]
 y = np.r_[np.arange(10, 0, -1) + 1.0, 0.0]  # a blank row separates the 10 chosen heads from the same-layer average
 f, ax = plt.subplots(figsize=(9.6, 4.6))
-ax.barh(y, vals_o, color=[NAVY] * 10 + [GRAY], height=.6, label="選択肢の文")
-ax.barh(y, vals_s, left=vals_o, color=["#9DB4C9"] * 10 + [LGRAY], height=.6, label="問題文")
+ax.barh(y, vals_o, color=NAVY, height=.6, label="選択肢の文")
+ax.barh(y, vals_s, left=vals_o, color="#9DB4C9", height=.6, label="問題文")
 XO, XS = 112, 130  # value columns to the right of the bars (dark text on white, never on the bars)
 ax.text(XO, y[0] + 1.0, "選択肢の文", ha="center", va="bottom", fontsize=13, color=NAVY); ax.text(XS, y[0] + 1.0, "問題文", ha="center", va="bottom", fontsize=13, color="#5C7A96")
 for yi, o, st in zip(y, vals_o, vals_s):
