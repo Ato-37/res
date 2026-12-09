@@ -330,3 +330,7 @@
 - User request: find heads that also restore Moving Direction, generalize across tasks (later other datasets). Protocol committed first: experiments/2026-12-09_pooled_heads_protocol.md (selection = mean per-task z of LOO scores over AA(existing)+AS+MD+OC dev, top-10 = P10; test eval on AA/ST/AS/MD/OC test with restore_P10 only new; primary = MD P10 vs AA10 McNemar, delta 5 pp).
 - Running: systemd user unit mtf-pooled-dec09b -> scripts/mtf_v2/queues/queue_pooled_heads_20261209.sh (smoke passed; MD -> OC -> AS LOO, 30 dev videos x 320 heads each, ~3.8 h per task, ~11.5 h total). Outputs ~/external/mtf_v2/outputs/pooled_heads_20261209/, logs ~/external/mtf_v2/logs/pooled_*. Hourly cron report (session-only).
 - TODO after LOO: write select_pooled.py (z-normalize, pooled top-10, split-half/overlap diagnostics), flow runner for restore_P10 on test (derive from flow_format_compare_tasks.py, parity check normal/full), analysis. No test run before P10 is frozen.
+
+## 2026-12-09 slide 16 figure redesign (Claude)
+- Slide 16 chart rebuilt (commit e846bae, results/figures/slide_figures_20261209d/attn.png): rows labelled ヘッド1-10 (sorted by option share), blank row before the same-layer average, stem % printed only when >=10% (only head 10: 80%), legend above. Image id img16_attn3 (scale 134.47 on 52800x25300 base). Note: the API stores image size as 52800 wide; set width through scaleX, not size.
+- LOO queue speed check: MD ~24 lines/min at start (AA run was ~42/min); re-measure at hourly report.
