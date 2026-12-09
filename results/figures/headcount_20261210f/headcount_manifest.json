@@ -1,0 +1,17 @@
+{
+ "script": "build_dec09_headcount_figure.py",
+ "input_sha256": "0175bc9bb012122c01927e36a2b55c8dde46cca2b8ceef1cd862efe084911785",
+ "values_pct": [
+  60.26,
+  60.26,
+  66.67,
+  65.38,
+  67.31,
+  76.92,
+  76.92,
+  83.97,
+  85.26,
+  91.67,
+  96.15
+ ]
+}
