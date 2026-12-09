@@ -157,7 +157,7 @@ def manifest(extra):
          "config": os.path.relpath(a.config, REPO), "config_sha256": sha256_file(a.config), "config_body": cfg, "seed": cfg["seed"], "git_commit": git_commit(), "mode": a.mode,
          "argv": [x.replace(os.path.expanduser("~"), "~") for x in sys.argv[1:]], "host": socket.gethostname(), "gpu": torch.cuda.get_device_name(0),
          "python": platform.python_version(), "torch": torch.__version__, "cuda": torch.version.cuda, "transformers": transformers.__version__, "peft": peft.__version__,
-         "model_config_sha256": sha256_file(os.path.join(a.model_path, "config.json")), "readout": "fp32_lm_head", "attn": "eager",
+         "model_config_sha256": sha256_file(os.path.join(a.model_path, "config.json")), "model_location": "local" if a.model_path.startswith("/var/tmp") else "nas", "tvbench_location": "local" if os.environ.get("MTF_TVBENCH_DIR", "").startswith("/var/tmp") else "nas", "readout": "fp32_lm_head", "attn": "eager",
          "n_train": len(train_items), "n_monitor": len(monitor_items), "n_test": len(TEST),
          "n_train_by_task": {t: sum(1 for x, _ in train_items if x == t) for t in cfg["tasks"]},
          "cond_heads": {k: {str(l): h for l, h in v.items()} for k, v in COND_HEADS.items()}, "started": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
