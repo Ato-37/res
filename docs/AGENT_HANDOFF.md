@@ -317,3 +317,7 @@
 - Effective: inter-frame L6-15, video->question L6-20, question->last L16-25 (0-idx 5-14/5-19/15-24); video->last, last->last all layers off; video->video blocked after L20, question->question after L25.
 - Random (--random_block_ratio 0.58): per layer, independent random edges drawn only from lower-triangular edges with row,col >= video start (system-prompt edges not blocked); count = 0.58 x ntoks(ntoks+1)/2.
 - Paper text for Table 3 does not state which tasks/N. Shipped script default suggests the full 10-task TVBench; our local tvbench_root has only the 5 tasks (1322 q), so our 53.3/51.4/43.0 is NOT the same set as 51.5/51.2/40.1. Unverified: exact paper eval set.
+
+## 2026-12-09 slide 10 and figure style (Claude)
+- Slide 10 now shows "share choosing the hidden option, before -> after" instead of the 2nd-option share: AA opt1 42->23, opt2 58->37; ST opt1 25->14, opt2 75->59. Derived as 1 - (2nd-option share) from experiments/2026-11-18_new_research_plan_map_the_flow.md l.539 (AA 0.58/0.77/0.37, ST 0.75/0.86/0.59); assumes the A/B choice shares sum to 1 (2-way readout). "なし" and "質問欄すべて" rows dropped from the slide.
+- Figures for slides 8, 16, 47, 51 rebuilt with thinner bars and larger legends above the plot (commit 1ce42f6, results/figures/{repro_20261209d,slide_figures_20261209b,md_conf_20261209c}); images swapped in place at same size/position (new IDs *_b).
