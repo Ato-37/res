@@ -1,0 +1,36 @@
+{
+ "script": "build_dec09_more_tasks_agree_figure.py",
+ "inputs_sha256": {
+  "test_AS.jsonl": "6ecac6797b072525c88523ce8a816ccb1da5acf706b337d10eb1cc375d558b3e",
+  "test_MD.jsonl": "3132e4be260c65dd1fc5e284b630294f00e36ec76d6fee192971a5f45efb1ad8",
+  "test_MD_resume_20261209.jsonl": "0b55d7f3fa2fe79d7ae500fd605e3cffe7456e1dca3d09e6dac0273d9f88a279",
+  "test_OC.jsonl": "05c389bbf9d37f2b8234adaee6ea7e632ea2fae789d68f818ea9b53191e7f045",
+  "test_OC_resume_20261209.jsonl": "588ee8e138f4dc3100bbd21ed06b790db56571a295f8d9de12b1f572d328ca24"
+ },
+ "stats": {
+  "動作の順序": {
+   "n": 164,
+   "pct_same_answer": [
+    55.49,
+    93.9,
+    55.49
+   ]
+  },
+  "移動方向": {
+   "n": 108,
+   "pct_same_answer": [
+    21.3,
+    69.44,
+    21.39
+   ]
+  },
+  "物体の数え上げ": {
+   "n": 87,
+   "pct_same_answer": [
+    41.38,
+    82.76,
+    41.38
+   ]
+  }
+ }
+}

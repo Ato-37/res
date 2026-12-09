@@ -18,7 +18,7 @@ rows = json.loads(hc.read_text())["rows"]; assert [r["k"] for r in rows] == list
 xs = [r["k"] for r in rows]; ys = [100 * (1 - r["changed"] / r["n"]) for r in rows]
 f, ax = plt.subplots(figsize=(9.6, 3.6))
 ax.plot(xs, ys, "-", color=NAVY, lw=2.5); ax.scatter(xs, ys, color=NAVY, s=45, zorder=3)
-for k, off, txt in ((0, (34, 12), "全部切る 60%"), (10, (4, 14), "10個 96%")):
+for k, off, txt in ((0, (34, 12), "全遮断 60%"), (10, (4, 14), "10個 96%")):
     ax.annotate(txt, (k, ys[k]), xytext=off, textcoords="offset points", ha="center", fontsize=16, color=NAVY)
 ax.set_xticks(range(11)); ax.set_xlim(-.6, 11); ax.set_ylim(0, 112); ax.set_yticks([0, 50, 100]); ax.set_yticklabels(["0%", "50%", "100%"])
 ax.set_xlabel("戻したヘッドの数（順位の高い順）"); ax.set_ylabel("元と同じ答えの割合"); ax.grid(axis="y", color=LGRAY, lw=.8); ax.set_axisbelow(True)

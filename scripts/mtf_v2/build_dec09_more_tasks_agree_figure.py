@@ -16,8 +16,8 @@ font_manager.fontManager.addfont(str(a.font))
 plt.rcParams.update({"font.family": font_manager.FontProperties(fname=str(a.font)).get_name(), "axes.spines.top": False,
                      "axes.spines.right": False, "font.size": 18})
 NAVY, GRAY, LGRAY, INK = "#305E85", "#8C949C", "#D3D8DD", "#1F1F1F"
-TASKS = [("動作の順序", ["test_AS.jsonl"]), ("移動方向", ["test_MD.jsonl", "test_MD_resume_20261209.jsonl"]),
-         ("物体の数え上げ", ["test_OC.jsonl", "test_OC_resume_20261209.jsonl"])]
+TASKS = [("動作の順序", ["test_AS.jsonl"], 2), ("移動方向", ["test_MD.jsonl", "test_MD_resume_20261209.jsonl"], 4),
+         ("物体の数え上げ", ["test_OC.jsonl", "test_OC_resume_20261209.jsonl"], 4)]
 inputs, stats = {}, {}
 
 def load(names):
@@ -31,17 +31,18 @@ def load(names):
 
 def agree(R):
     same = lambda k: [r["fmt"]["mc"]["cells"]["q2l"][k]["top1"] == r["fmt"]["mc"]["normal"]["top1"] for r in R]
-    return [100 * np.mean(same("full")), 100 * np.mean([np.mean(same(f"restore_lm{i}")) for i in range(10)]), 100 * np.mean(same("restore_top10"))]
+    return [100 * np.mean(same("full")), 100 * np.mean(same("restore_top10")), 100 * np.mean([np.mean(same(f"restore_lm{i}")) for i in range(10)])]
 
-labels = ["全部切る", "無作為な10個を戻す", "選んだ10個を戻す"]; cols = [LGRAY, GRAY, NAVY]
+labels = ["全遮断", "有効ヘッド10個", "ランダム10個"]; cols = [LGRAY, NAVY, GRAY]
 fig, axes = plt.subplots(1, 3, figsize=(13, 3.9), sharex=True)
-for ax, (t, fs) in zip(axes, TASKS):
+for ax, (t, fs, nc) in zip(axes, TASKS):
     R = load(fs); v = agree(R); stats[t] = {"n": len(R), "pct_same_answer": [round(x, 2) for x in v]}
     y = np.arange(3)[::-1]; ax.barh(y, v, color=cols, height=.62)
-    for yi, x in zip(y, v): ax.text(x + 1.5, yi, f"{x:.0f}%", va="center", fontsize=17, color=INK)
+    for yi, x in zip(y, v): ax.text(x + 1.5, yi, f"{x:.0f}%", va="center", fontsize=17, color=INK, bbox=dict(fc="white", ec="none", pad=1, alpha=.85))
     ax.set_yticks(y); ax.set_yticklabels(labels if ax is axes[0] else [""] * 3); ax.set_xlim(0, 118)
-    ax.set_xticks([0, 50, 100]); ax.set_xticklabels(["0%", "50%", "100%"]); ax.set_title(f"{t}（{len(R)}本）", fontsize=18)
-    ax.set_xlabel("元と同じ答えの割合", fontsize=15)
+    ax.set_xticks([0, 50, 100]); ax.set_xticklabels(["0%", "50%", "100%"]); ax.set_title(f"{t}（{nc}択・{len(R)}本）", fontsize=16)
+    ax.set_xlabel("元の答えと一致する割合", fontsize=15); ch = 100 / nc; ax.set_ylim(-0.5, 2.95)
+    ax.axvline(ch, color=INK, lw=1.2, ls=(0, (4, 3)), zorder=0); ax.text(ch, 2.42, f"偶然 {ch:.0f}%", ha="center", va="bottom", fontsize=13, color=INK)
 fig.tight_layout(); fig.savefig(a.out / "more_tasks_agree.png", dpi=200)
 json.dump({"script": "build_dec09_more_tasks_agree_figure.py", "inputs_sha256": inputs, "stats": stats}, open(a.out / "more_tasks_agree_manifest.json", "x"), indent=1, ensure_ascii=False)
 print(json.dumps(stats, ensure_ascii=False))
