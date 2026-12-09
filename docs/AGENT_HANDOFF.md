@@ -338,3 +338,7 @@
 ## 2026-12-09 deck reorder (Claude, user-approved)
 - Old slides 7 (paper_t2_slide, frame-to-frame cut) and 10 (r_read_slide, hide-option-text table) moved to the appendix right after the divider (now 18, 19). Old 15 (headcount curve "残すヘッドを増やす") moved forward to follow "ヘッドの選び方" (now 11).
 - Main = 1-16, divider 17, appendix 18-51 (old appendix pages 20-51 unchanged). Page numbers updated, appendix text "本編15枚目"→"本編11枚目". PDF check: 51 pages, 0 numbering errors.
+
+## 2026-12-09 free-form removed from main; frame-to-frame row removed (Claude)
+- Main slide 16 (まとめ): bullet "自由記述では…" removed. Main slide 15: sentence "ここまでは多肢選択。自由記述では…(補足48〜50枚目)" removed; table row フレーム間 (dev-only 156/69, "確認できるヘッドなし") removed; title "集まるのは質問→末尾" -> "経路で戻り方が違う". Free-form slides stay in the appendix (48-50).
+- Caveat recorded: per-path heads were selected inside each path's own layers (q2l 15-24, v2q 7-12 for top-10, ff separately), so a "no effect" for ff is not simply a layer-overlap artifact; the table nevertheless compared paths with different layer ranges and pool sizes (480/320/320), so a "concentrates in q2l" claim is not supported by that table alone.
