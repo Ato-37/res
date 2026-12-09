@@ -1,0 +1,21 @@
+{
+ "script": "build_dec09_repro_figure.py",
+ "n": 1322,
+ "ours_pct": [
+  53.33,
+  51.36,
+  43.04
+ ],
+ "paper_pct_literature": [
+  51.5,
+  51.2,
+  40.1
+ ],
+ "input_sha256": {
+  "00_Action Antonym.json": "3d264b931888df4519797202c995f819aba3b37df5b5c18606a1e70dd7c7ba22",
+  "00_Action Sequence.json": "d7320419d74e9f409b74a634ff19265a51b9fc57eceb5bf0371cef48693579a4",
+  "01_Moving Direction.json": "99e1fe1f8a2fac1310bac17988e9656eacbc23012a25e9fadd939cf89021f172",
+  "02_Object Count.json": "ecbb2977b0bfd3529faecfe12876f7e8c4dde8817e8afe8e3d02a04f5458bf61",
+  "03_Scene Transition.json": "e1e932cef91e66c44eb6408ea487d152c798a39186779b09ec911163d95b41ad"
+ }
+}

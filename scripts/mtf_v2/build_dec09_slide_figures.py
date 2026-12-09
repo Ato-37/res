@@ -53,25 +53,25 @@ lab = [""] * 10 + ["同じ層の他の\nヘッド（平均）"]
 vals_o = opt + [float(np.mean(oth))]; vals_s = stem + [float(np.mean([100 * share(k)[1] for k in others]))]
 y = np.arange(len(lab))[::-1]
 f, ax = plt.subplots(figsize=(9.6, 4.3))
-ax.barh(y, vals_o, color=[NAVY] * 10 + [GRAY], height=.68, label="選択肢の文")
-ax.barh(y, vals_s, left=vals_o, color=["#9DB4C9"] * 10 + [LGRAY], height=.68, label="問題文")
+ax.barh(y, vals_o, color=[NAVY] * 10 + [GRAY], height=.62, label="選択肢の文")
+ax.barh(y, vals_s, left=vals_o, color=["#9DB4C9"] * 10 + [LGRAY], height=.62, label="問題文")
 ax.text(-2, float(np.mean(y[:10])), "選んだ\n10個", ha="right", va="center", fontsize=15); ax.plot([-1, -1], [y[9] - .35, y[0] + .35], color=INK, lw=1, clip_on=False)
 ax.text(vals_o[9] + vals_s[9] + 1, y[9], f"問題文 {vals_s[9]:.0f}%", va="center", ha="left", color=INK, fontsize=13)
-for yi, v in zip(y, vals_o): ax.text(v - 1.2 if v > 12 else v + 1, yi, f"{v:.0f}%", va="center", ha="right" if v > 12 else "left", color="white" if v > 12 else INK, fontsize=13)
+for yi, v in zip(y, vals_o): ax.text(v - 1.2 if v > 12 else v + 1, yi, f"{v:.0f}%", va="center", ha="right" if v > 12 else "left", color="white" if v > 12 else INK, fontsize=12)
 ax.set_yticks(y); ax.set_yticklabels(lab, fontsize=13); ax.set_xlim(0, 100); ax.set_xticks([0, 50, 100]); ax.set_xticklabels(["0%", "50%", "100%"])
-ax.set_xlabel("末尾からの注意の割合"); ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, frameon=False, fontsize=13)
+ax.set_xlabel("末尾からの注意の割合"); ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, frameon=False, fontsize=16, handlelength=1.8, handleheight=1.2, columnspacing=2.0)
 f.tight_layout(); f.savefig(a.out / "attn.png", dpi=220); plt.close(f)
 
 # slide 17
 oc = root / "results/mtf_offset_control_20261208.json"; inputs["offset"] = sha(oc); d = json.loads(oc.read_text())
-tasks = [("AA_original", "動作"), ("ST_original", "場面")]; conds = [("agree_full_block", "全部切る", LGRAY), ("agree_best_constant_shift", "全動画に同じ点を足す\n（最も良い値）", GRAY), ("agree_top10", "10個を戻す", NAVY)]
+tasks = [("AA_original", "動作"), ("ST_original", "場面")]; conds = [("agree_full_block", "全部切る", LGRAY), ("agree_best_constant_shift", "全動画に同じ点を足す", GRAY), ("agree_top10", "10個を戻す", NAVY)]
 f, ax = plt.subplots(figsize=(9.6, 3.9)); w = .26
 for i, (key, name, c) in enumerate(conds):
     v = [100 * d[t][key] / d[t]["n"] for t, _ in tasks]; xs = np.arange(2) + (i - 1) * w
-    ax.bar(xs, v, w * .92, color=c, label=name)
+    ax.bar(xs, v, w * .66, color=c, label=name)
     for x, vv in zip(xs, v): ax.text(x, vv + 1.5, f"{vv:.0f}%", ha="center", fontsize=15, color=INK)
 ax.set_xticks(range(2)); ax.set_xticklabels([f"{n}（{d[t]['n']}本）" for t, n in tasks]); ax.set_ylim(0, 108); ax.set_yticks([0, 50, 100]); ax.set_yticklabels(["0%", "50%", "100%"])
-ax.set_ylabel("元と同じ答えの割合"); ax.legend(loc="upper left", bbox_to_anchor=(1.0, 1.0), frameon=False, fontsize=13, labelspacing=1.0)
+ax.set_ylabel("元と同じ答えの割合"); ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=3, frameon=False, fontsize=15, handlelength=1.8, handleheight=1.2, columnspacing=1.6)
 f.tight_layout(); f.savefig(a.out / "offset.png", dpi=220); plt.close(f)
 
 (a.out / "manifest.json").write_text(json.dumps({"inputs_sha256": inputs, "script_sha256": sha(__file__), "matplotlib": matplotlib.__version__,
