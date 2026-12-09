@@ -359,3 +359,8 @@
 ## 2026-12-10 slide 10 wording; balanced-N plan (Claude)
 - Slide 10 (ヘッドの選び方): "測るもの" removed; top line is one line ("選び方：別の動画で1個ずつ戻し、元の答えに近づく順に上位10個を選ぶ"); bottom line "比べる：選ぶのに使っていない動画で、各状態の元と同じ答えの割合".
 - Data-count imbalance across tasks (134/86, 164/108/87, 156, 30 per task for selection) recorded with a plan: experiments/2026-12-10_balanced_n_plan.md (CPU re-analysis with equal-N subsampling first; GPU additions only after a protocol). Not run.
+
+## 2026-12-10 まとめ(slide 16)に今後の展望を追加
+- 「残る課題」4項目目: 「学習中に支配的な経路を抑え、容量を使い切れるか確かめる」。根拠は元論文 (arXiv 2510.13251v2) の Future applications (pathway regularization)。論文に学習実験はなく、こちらの計画 experiments/2026-12-08_pathway_regularization_training_plan.md も未実行。
+- 速度向上・効率は未測定。主張は「10ヘッドで元の答えが戻る」まで。
+- 全体再レンダリングは未実施(slide 16のみサムネイルで確認、はみ出しなし)。
