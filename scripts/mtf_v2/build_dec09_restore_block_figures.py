@@ -33,7 +33,7 @@ def agree(R, key):  # percent of videos whose answer equals the normal answer
 def bars(ax, labels, vals, colors):
     y = np.arange(len(labels))[::-1]
     ax.barh(y, vals, color=colors, height=.62)
-    for yi, v in zip(y, vals): ax.text(v + 1, yi, f"{v:.1f}%" if 99 < v < 100 else f"{v:.0f}%", va="center", fontsize=17, color=INK, bbox=dict(fc="white", ec="none", pad=1, alpha=.85))
+    for yi, v in zip(y, vals): ax.text(v + 2.2, yi, f"{v:.1f}%" if 99 < v < 100 else f"{v:.0f}%", va="center", fontsize=17, color=INK, zorder=5, bbox=dict(fc="white", ec="none", pad=2.5, alpha=1))
     ax.set_yticks(y); ax.set_yticklabels(labels); ax.set_xlim(0, 112); ax.set_xticks([0, 50, 100]); ax.set_xticklabels(["0%", "50%", "100%"])
 
 # slide 13 (test)
@@ -45,7 +45,7 @@ f, axs = plt.subplots(1, 2, figsize=(9.5, 3.9), sharey=True); summ = {}
 for ax, (task, R) in zip(axs, T.items()):
     v = [agree(R, "full"), agree(R, "restore_top10"), float(np.mean([agree(R, f"restore_lm{i}") for i in range(10)]))]
     summ[task] = v; bars(ax, ["全遮断", "有効ヘッド10個", "ランダム10個"], v, [LGRAY, NAVY, GRAY])
-    ax.axvline(50, color=INK, lw=1.2, ls=(0, (4, 3)), zorder=0); ax.text(50, 2.42, "偶然 50%", ha="center", va="bottom", fontsize=13, color=INK)
+    ax.plot([50, 50], [-0.5, 2.38], color=INK, lw=1.2, ls=(0, (4, 3)), zorder=1); ax.text(50, 2.5, "偶然 50%", ha="center", va="bottom", fontsize=13, color=INK)
     ax.set_title(f"{task}（2択・{len(R)}本）", fontsize=18)
 axs[1].tick_params(labelleft=False)
 for ax in axs: ax.set_xlabel("元の答えと一致する割合", fontsize=15); ax.set_ylim(-0.5, 2.95)

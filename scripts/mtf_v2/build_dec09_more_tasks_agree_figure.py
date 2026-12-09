@@ -38,11 +38,11 @@ fig, axes = plt.subplots(1, 3, figsize=(13, 3.9), sharex=True)
 for ax, (t, fs, nc) in zip(axes, TASKS):
     R = load(fs); v = agree(R); stats[t] = {"n": len(R), "pct_same_answer": [round(x, 2) for x in v]}
     y = np.arange(3)[::-1]; ax.barh(y, v, color=cols, height=.62)
-    for yi, x in zip(y, v): ax.text(x + 1.5, yi, f"{x:.0f}%", va="center", fontsize=17, color=INK, bbox=dict(fc="white", ec="none", pad=1, alpha=.85))
+    for yi, x in zip(y, v): ax.text(x + 2.5, yi, f"{x:.0f}%", va="center", fontsize=17, color=INK, zorder=5, bbox=dict(fc="white", ec="none", pad=2.5, alpha=1))
     ax.set_yticks(y); ax.set_yticklabels(labels if ax is axes[0] else [""] * 3); ax.set_xlim(0, 118)
     ax.set_xticks([0, 50, 100]); ax.set_xticklabels(["0%", "50%", "100%"]); ax.set_title(f"{t}（{nc}択・{len(R)}本）", fontsize=16)
     ax.set_xlabel("元の答えと一致する割合", fontsize=15); ch = 100 / nc; ax.set_ylim(-0.5, 2.95)
-    ax.axvline(ch, color=INK, lw=1.2, ls=(0, (4, 3)), zorder=0); ax.text(ch, 2.42, f"偶然 {ch:.0f}%", ha="center", va="bottom", fontsize=13, color=INK)
+    ax.plot([ch, ch], [-0.5, 2.38], color=INK, lw=1.2, ls=(0, (4, 3)), zorder=1); ax.text(ch, 2.5, f"偶然 {ch:.0f}%", ha="center", va="bottom", fontsize=13, color=INK)
 fig.tight_layout(); fig.savefig(a.out / "more_tasks_agree.png", dpi=200)
 json.dump({"script": "build_dec09_more_tasks_agree_figure.py", "inputs_sha256": inputs, "stats": stats}, open(a.out / "more_tasks_agree_manifest.json", "x"), indent=1, ensure_ascii=False)
 print(json.dumps(stats, ensure_ascii=False))
