@@ -34,7 +34,7 @@ def agree(R):
     return [100 * np.mean(same("full")), 100 * np.mean([np.mean(same(f"restore_lm{i}")) for i in range(10)]), 100 * np.mean(same("restore_top10"))]
 
 labels = ["全部切る", "無作為な10個を戻す", "選んだ10個を戻す"]; cols = [LGRAY, GRAY, NAVY]
-fig, axes = plt.subplots(1, 3, figsize=(13, 4.8), sharex=True)
+fig, axes = plt.subplots(1, 3, figsize=(13, 3.9), sharex=True)
 for ax, (t, fs) in zip(axes, TASKS):
     R = load(fs); v = agree(R); stats[t] = {"n": len(R), "pct_same_answer": [round(x, 2) for x in v]}
     y = np.arange(3)[::-1]; ax.barh(y, v, color=cols, height=.62)

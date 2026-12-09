@@ -33,22 +33,24 @@ def agree(R, key):  # percent of videos whose answer equals the normal answer
 def bars(ax, labels, vals, colors):
     y = np.arange(len(labels))[::-1]
     ax.barh(y, vals, color=colors, height=.62)
-    for yi, v in zip(y, vals): ax.text(v + 1, yi, f"{v:.1f}%" if 99 < v < 100 else f"{v:.0f}%", va="center", fontsize=15, color=INK)
+    for yi, v in zip(y, vals): ax.text(v + 1, yi, f"{v:.1f}%" if 99 < v < 100 else f"{v:.0f}%", va="center", fontsize=17, color=INK)
     ax.set_yticks(y); ax.set_yticklabels(labels); ax.set_xlim(0, 112); ax.set_xticks([0, 50, 100]); ax.set_xticklabels(["0%", "50%", "100%"])
 
 # slide 13 (test)
 T = {"動作": rows("heldout_20261203/q2l_AA.jsonl", "heldout_20261203/q2l_AA_resume20261204.jsonl"),
      "場面": rows("heldout_20261203/q2l_ST_resume20261204.jsonl")}
 assert len(T["動作"]) == 134 and len(T["場面"]) == 86
-f, axs = plt.subplots(1, 2, figsize=(9.6, 3.3), sharey=True); summ = {}
+plt.rcParams["font.size"] = 18  # same type size and height as slide 14 (more_tasks_agree.png)
+f, axs = plt.subplots(1, 2, figsize=(9.5, 3.9), sharey=True); summ = {}
 for ax, (task, R) in zip(axs, T.items()):
     v = [agree(R, "full"), float(np.mean([agree(R, f"restore_lm{i}") for i in range(10)])), agree(R, "restore_top10")]
     summ[task] = v; bars(ax, ["全部切る", "無作為な10個を戻す", "選んだ10個を戻す"], v, [LGRAY, GRAY, NAVY])
-    ax.set_title(f"{task}（{len(R)}本）", fontsize=15)
+    ax.set_title(f"{task}（{len(R)}本）", fontsize=18)
 axs[1].tick_params(labelleft=False)
-for ax in axs: ax.set_xlabel("元と同じ答えの割合", fontsize=13)
+for ax in axs: ax.set_xlabel("元と同じ答えの割合", fontsize=15)
 f.tight_layout(); f.savefig(a.out / "restore.png", dpi=220); plt.close(f)
 
+plt.rcParams["font.size"] = 15
 # slide 14 (dev AA 156)
 K = rows("hc_knock_AA_q2l_20261130.jsonl"); assert len(K) == 156
 v14 = [agree(K, "full"), agree(K, "block_top10"), float(np.mean([agree(K, f"block_lm{i}") for i in range(10)]))]
