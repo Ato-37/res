@@ -305,3 +305,8 @@
 - 注意: 新48枚目のスピーカーノートは複製元(動画→質問)のまま。ノートは後回し指示。
 - 2026-12-09 19:26 保護付き混合(段階1)完了: 主解析 −0.436 nat [−0.522, −0.351]、非劣性基準を満たさず段階2は不実行(事前規則)。保護の効果は +0.077 nat のみ。詳細 experiments/2026-12-09_pathway_mix_protected_result.md。
 - 2026-12-09 正解のみ/全動画の確認(CPU、q2l 動作 test 134本、~/external/mtf_v2/outputs/heldout_20261203/q2l_AA*.jsonl、m=正解−最良の誤答のロジット差): 通常で正解82本のみ=元と同じ答え 全部切る66%/無作為10 66%/10個94%、通常で誤答52本=60%/60%/96%、全動画=63%/64%/95%。正解率は通常61%→10個を戻して59%(上がらない)。先行研究の公式コードは既定で正解サンプルのみ(--sample_mode correct)。本研究の主結果は全動画(ラベル不要設計)。13枚目の対象が全動画であることをスライドに明記するか未決。
+
+## 2026-12-09 slide 16 move and Table 3 provenance (Claude)
+- Slide "10個は一律の偏りではない" moved to appendix (now slide 51); main = 1-18, appendix = 19-51; slide-18 bullet replaced; numbering verified in PDF (0 errors).
+- Prior-work Table 3 (ar5iv v1): 42% = attention edges retained (10.8M/25.7M); 51.5/51.2/40.1 are the paper's TVBench values. "52.5" does not appear in the paper. NOT verified: whether the TVBench column is the full benchmark or the 5 tasks. Our repro (n=1322, 5 tasks): 53.3/51.4/43.0. "5タスク平均" removed from the paper side of slide 8.
+- Open: correct-only wording on slide 13; slide-51 legend; path-type mix decomposition (needs new pre-registration).
