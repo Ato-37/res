@@ -19,8 +19,8 @@ NAVY, GRAY, LGRAY, INK = "#305E85", "#8C949C", "#D3D8DD", "#1F1F1F"
 O = a.outputs; H = O / "heldout_20261203"; M = O / "more_tasks_20261208"; X = O / "extra_cohort_20261210"
 # (task, n options, fmt, {path: [files]})
 SRC = {
- "Action Antonym": (2, "knock", {"q2l": [H / "q2l_AA.jsonl", H / "q2l_AA_resume20261204.jsonl", O / "hc_knock_AA_q2l_20261130.jsonl"], "v2q": [H / "v2q_AA_resume20261204.jsonl", O / "hc_knock_AA_v2q_20261130.jsonl"]}),
- "Scene Transition": (2, "knock", {"q2l": [H / "q2l_ST_resume20261204.jsonl", X / "dev_ST_all99_q2l.jsonl"], "v2q": [H / "v2q_ST_resume20261204.jsonl", X / "dev_ST_all99_v2q.jsonl"]}),
+ "Action Antonym": (2, "knock", {"q2l": [H / "q2l_AA.jsonl", H / "q2l_AA_resume20261204.jsonl", O / "hc_knock_AA_q2l_20261130.jsonl"], "v2q": [H / "v2q_AA_resume20261204.jsonl", O / "hc_knock_AA_v2q_20261130_merged.jsonl"]}),
+ "Scene Transition": (2, "knock", {"q2l": [H / "q2l_ST_resume20261204.jsonl", X / "dev_ST_all99_q2l.jsonl"], "v2q": [H / "v2q_ST_resume20261204.jsonl", X / "dev_ST_all99_v2q.jsonl", X / "dev_ST_all99_v2q_part2.jsonl"]}),
  "Action Sequence": (2, "mc", {p: [M / "test_AS.jsonl", X / "dev31_AS.jsonl"] for p in ("q2l", "v2q")}),
  "Moving Direction": (4, "mc", {p: [M / "test_MD.jsonl", M / "test_MD_resume_20261209.jsonl", X / "dev31_MD.jsonl"] for p in ("q2l", "v2q")}),
  "Object Count": (4, "mc", {p: [M / "test_OC.jsonl", M / "test_OC_resume_20261209.jsonl", X / "dev31_OC.jsonl", X / "dev1_30_OC.jsonl"] for p in ("q2l", "v2q")})}
@@ -53,14 +53,17 @@ for t, (nc, fmt, files) in SRC.items():
                           "top10_only_gain": int(((t10 == 1) & (f == 0)).sum()), "top10_only_loss": int(((t10 == 0) & (f == 1)).sum())}
 labels = ["全遮断", "有効ヘッド10個", "ランダム10個"]; cols = [LGRAY, NAVY, GRAY]
 def fig(tasks, path, name, w):
-    fg, axes = plt.subplots(1, len(tasks), figsize=(w, 3.7 if len(tasks) == 3 else 3.6), sharex=True, sharey=len(tasks) == 2); axes = np.atleast_1d(axes)
+    fg, axes = plt.subplots(1, len(tasks), figsize=(w, 3.7 if len(tasks) == 3 else 3.6), sharex=True); axes = np.atleast_1d(axes)
     for k, (ax, t) in enumerate(zip(axes, tasks)):
         s = stats[t][path]; v = [s["full"], s["top10"], s["rand"]]; y = np.arange(3)[::-1]; ax.barh(y, v, color=cols, height=.62)
-        for yi, x in zip(y, v): ax.text(x + 3, yi, f"{x:.0f}%", va="center", fontsize=16, color=INK, zorder=5, bbox=dict(fc="white", ec="none", pad=2.5))
-        ax.set_yticks(y); ax.set_yticklabels(labels if k == 0 else [""] * 3); ax.set_xlim(0, 125); ax.set_xticks([0, 50, 100]); ax.set_xticklabels(["0%", "50%", "100%"])
+        cis = [s["ci_full"], s["ci_top10"], None]  # Wilson 95% CI (video = unit) for the full-block and restored bars; the random bar is a mean of 10 sets
+        for yi, x, ci in zip(y, v, cis):
+            if ci: ax.plot(ci, [yi, yi], color=INK, lw=1.6, zorder=4, solid_capstyle="butt"); ax.plot([ci[0]] * 2, [yi - .12, yi + .12], color=INK, lw=1.6, zorder=4); ax.plot([ci[1]] * 2, [yi - .12, yi + .12], color=INK, lw=1.6, zorder=4)
+            ax.text((ci[1] if ci else x) + 3, yi, f"{x:.0f}%", va="center", fontsize=16, color=INK, zorder=5, bbox=dict(fc="white", ec="none", pad=2.5))
+        ax.set_yticks(y); ax.set_yticklabels(labels if k == 0 else [""] * 3); ax.set_xlim(0, 130); ax.set_xticks([0, 50, 100]); ax.set_xticklabels(["0%", "50%", "100%"])
         nc = stats[t]["n_options"]; ax.set_title(f"{t}\n（{nc}択・{s['n']}本）", fontsize=16, pad=26); ch = 100 / nc; ax.set_ylim(-0.5, 2.95)
         ax.plot([ch, ch], [-0.5, 2.38], color=INK, lw=1.2, ls=(0, (4, 3)), zorder=1); ax.text(ch, 2.5, f"偶然 {ch:.0f}%", ha="center", va="bottom", fontsize=16, color=INK)
-    fg.supxlabel("元の答えと一致する割合", fontsize=16); fg.tight_layout(); fg.savefig(a.out / name, dpi=200); plt.close(fg)
+    fg.supxlabel("元の答えと一致する割合（線は95%区間）", fontsize=16); fg.tight_layout(); fg.savefig(a.out / name, dpi=200); plt.close(fg)
 fig([t for t in ("Action Antonym", "Scene Transition") if t in stats], "q2l", "balanced_q2l_AA_ST.png", 8.9)
 fig(["Action Sequence", "Moving Direction", "Object Count"], "q2l", "balanced_q2l_AS_MD_OC.png", 9.3)
 json.dump({"script": "build_dec10_balanced_figure.py", "n": a.n, "seed": a.seed, "inputs_sha256": inputs, "stats": stats}, open(a.out / "balanced_manifest.json", "x"), indent=1, ensure_ascii=False)
