@@ -439,3 +439,7 @@
 - Pending: N=147 balanced figures; notes for slides 13-15 and 10 must be re-checked when the equal-N figures replace the current numbers (63/95, 69/88, pooled 58/95, 20/75, 40/86; 10-slide counts).
 
 - Speaker notes shortened (user request): spoken text ~1,800 chars, time targets sum to ~7:50 (was ~9:30). Q&A lines and the NTU attribution unchanged.
+
+## 2026-12-10 slide 12 head-count figure extended to 160 (Claude)
+- Slide 12 figure now two panels (scripts/mtf_v2/build_dec10_headcount2_figure.py, results/figures/headcount2_20261210b, commit 139db1e): left k=0..10 on AA dev 156 videos (mtf_head_count_20261205.json) plus a single random-10 point (mean of 10 layer-matched sets from hc_knock_AA_q2l: 60.3%, same as full block; random at k=1..9 NOT measured); right k=10,20,40,80,160 on 78 videos x 2 option orders = 156 evaluations (curve_q2l_20261202.jsonl): top 96.8/98.7/99.4/97.4/97.4, random mean 61.5/62.8/63.1/66.4/72.1.
+- The 99.4 -> 97.4 dip is 3 of 156 evaluations (Wilson 95%: 155/156 [96.5,99.9] vs 152/156 [93.6,99.0], overlapping; the 156 are 78 videos x 2 orders, not independent). Mechanism not tested; slide/notes say so. Random at k=1..9 could be run later on GPU (not queued).
