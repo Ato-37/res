@@ -25,3 +25,15 @@ Status: script written and QUEUED (2026-12-10 ~16:00, user request: after the ST
   Evaluation cohort: AA test 134 + ST test 86 (descriptive; test was opened in earlier analyses). Comparison planned: frozen AA10 vs the other 310 heads (paired bootstrap over videos); top-20 decoded tokens of AA10 kept for description.
 - Queue: `queues/queue_logit_lens_20261210.sh`, systemd `mtf-ll-dec10`; `queue_aa_stage2_20261210.sh` busy() now also waits for it (stage2 unit restarted, was still in its wait loop). Order: mtf-st-dec10b (ST dev99 v2q, OC dev1-30) -> mtf-ll-dec10 -> mtf-aa-stage2b -> mtf-aa-greedyb.
 - Caveats: not the paper's video-token readout; word list is order words, not the paper's action verbs; untested on GPU (smoke in queue); the interpretation limits above apply.
+
+## Result (2026-12-10 16:54, exploratory; queue smoke passed)
+Cohort: AA test 134/134, ST test 86/86, no failures. Outputs ~/external/mtf_v2/outputs/logit_lens_20261210/test_*.jsonl (sha256 dcbb16f3..., b6514b95...); summary `results/logit_lens_20261210/summary.json` (`analyze_logit_lens_heads.py`).
+| task | bag | AA10 mean | other 310 mean | diff [95% video bootstrap] | share of layer-matched random 10-sets >= AA10 |
+|---|---|---:|---:|---|---:|
+| AA | order words | 0.029 | 0.084 | -0.055 [-0.066,-0.044] | 0.66 |
+| AA | option words | 0.168 | 0.191 | -0.023 [-0.046,0.000] | 0.50 |
+| ST | order words | -0.003 | 0.086 | -0.089 [-0.100,-0.078] | 0.71 |
+| ST | option words | 0.043 | 0.186 | -0.142 [-0.203,-0.079] | 0.81 |
+- Order word in a head's top-1/5/20 (AA10 only, head-video pairs): AA 0/0/6 of 1340; ST 1/3/10 of 860 (mostly head 15,5 "second"/"before"/"first"). No other-head baseline for this count.
+- Top tokens: several AA10 heads write answer letters (prompt ends "Best option:("). Head 16,3 writes topic words: AA "activity/actions/motion", ST "transition/sequence/progress/change"; these likely echo the question wording (not checked), post-hoc single-head observation.
+- Interpretation: no sign in this readout that AA10 write order words more than comparable heads. Not evidence that temporal information is absent; the readout is not the paper's (video-token) lens; list chosen by us. The CI is over videos only; the layer-matched random-set share is the relevant "is AA10 unusual" figure. Layer/head indices 0-based.

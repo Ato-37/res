@@ -456,3 +456,8 @@
 
 ## 2026-12-10 Logit Lens queued (Claude)
 - On user request inserted after the ST/OC queue: `mtf-ll-dec10` (`queues/queue_logit_lens_20261210.sh`, script `flow_logit_lens_heads.py`, CPU test passed, GPU untested; smoke inside the queue, failure does not block later queues). `mtf-aa-stage2b` restarted with busy() waiting for it. Output ~/external/mtf_v2/outputs/logit_lens_20261210/. Details/caveats in `experiments/2026-12-10_logit_lens_top10_heads_plan.md`. Next: analysis script (AA10 vs other 310 heads, paired bootstrap) after the run.
+
+## 2026-12-10 head logit lens result + cache timer (Claude)
+- Run complete (AA test 134, ST test 86): AA10 do not write order words more than layer-matched random heads (see result table in `experiments/2026-12-10_logit_lens_top10_heads_plan.md`). Do not claim the AA10 use temporal representations. Not yet on slides.
+- The ST dev99 v2q run was stopped at 88/99 to run the lens first; `mtf-st-dec10c` resumes it into `dev_ST_all99_v2q_part2.jsonl` (merge both parts in analysis), then OC dev1-30, then AA stage2, greedy.
+- Page cache: user asked for periodic clearing; transient timer `mtf-dropcache.timer` (10 min; recreate after reboot).
