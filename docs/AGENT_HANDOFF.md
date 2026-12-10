@@ -428,3 +428,7 @@
 - Slide 11: removed the "戻す" definition line; 全遮断 line now "…すべて遮断。戻す＝遮断を解除". Slide 16: image replaced (results/figures/slide_figures_20261210l/attn.png, commit 20b83b6) with x-label stating the method: attention at the answer-start position summed per segment (option text / question text), no-knockout run, mean of Action Antonym dev 156.
 - New appendix slide 24 "先行研究の折れ線": composite of the paper's own Fig. 2 (cross-frame blocking, AA) and Fig. 3 (video->question, question->last etc., AA), LLaVA-NeXT-7B-Video-FT; script scripts/mtf_v2/build_dec10_paper_lines_figure.py, image results/figures/paper_lines_20261210a/paper_lines.png (commit 003c160); Japanese legends are mine, curves are the paper's PNGs from arxiv.org/html/2510.13251v2. Appendix pages renumbered (ex 25, exa 26, hm 27, refs 28; 28 slides total).
 - Still pending: N=147 balanced figures after ST dev99 / OC dev1-30 runs; AA-wide re-selection stages 2-3.
+
+## 2026-12-10 path labels on slides 13-15; frame-to-frame placement (Claude)
+- Slides 13/14 body now name the path ("質問→末尾：…"); slide 15 lead = "ここまでは質問→末尾。動画→質問も同じ手順で10個を選び、比べた。"; bottom line = "質問→末尾は全課題で戻る。動画→質問はMoving Directionだけ戻らない。"
+- Frame-to-frame note was removed from slide 9 (user had already deleted that line; not restored). Slide 17 outlook bullet now "動画→質問、フレーム間など他の経路でも有効ヘッドを探す". The preliminary frame-to-frame result (AA dev: +0.065 [-0.060,+0.190], not supported; exploratory) stays only in this log.
