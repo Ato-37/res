@@ -477,3 +477,4 @@
 - 2026-12-10: user keeps the 26-slide structure of 12SOfG; speaker notes re-fixed and verified.
 - 2026-12-10: deck 12SOfG slide 2: removed the ねらい row (and the matching sentence in its note), enlarged the remaining 3 rows.
 - 2026-12-10: user hand-edited speaker notes of 12SOfG; agent smoothed the Japanese of main-talk notes (slides 3-15) and corrected two meaning slips (paper measures answer probability not accuracy; random heads do NOT restore). Re-read notes before any further edit.
+- 2026-12-10 20:33 JST: AA stage2 finished (log aa_stage2_20261210.log, STAGE2 DONE). Analysis and AA10' evaluation per experiments/2026-12-10_aa_full_selection_protocol.md not yet done; greedy queue follows.
