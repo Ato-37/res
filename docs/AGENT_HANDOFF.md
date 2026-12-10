@@ -468,3 +468,4 @@
 - Same three fixes applied (2026-12-10) to the user's second copy of the deck, ID 1ZXToXNK3NBkQpS-SrerFg84NZE-IMkNkT8U-EHqeWWg (29 slides); rendered, only slides 8/17/18 changed. Ask which copy is current before further edits.
 - Logit-lens second pass done: AA10 show no excess of order or paper-action words; general-action excess is head 16,3 only and post-hoc. ST dev99 v2q (88 + part2 11) and OC dev1-30 done at 17:25; AA stage2 next.
 - 2026-12-10 evening: in deck copy 1ZXTo... the evaluation-data table now reads 134/86/306/202/117 (header 評価動画, '別の動画で選び'), matching slides 14-15. User has since cut the 'extra data only' appendix slides (26 pages), so the pooled breakdown (306=164+142, 202=108+94, 117=87+30) is no longer on any slide.
+- 2026-12-10: page numbers in deck copy 1ZXTo... renumbered to current order (26 slides; divider = 18, unnumbered). Speaker notes that cite slide numbers are now stale.
