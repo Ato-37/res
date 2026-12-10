@@ -486,3 +486,4 @@
 - 2026-12-10 ~23:15: deck: slide 16 reworded (column '経路への依存'); user swapped slides 14/15 (attention _0_133 now 14, path table _0_125 now 15); page numbers and note times aligned. Slide 17 / slide 15(path) footer wording proposals not applied yet.
 - 2026-12-10 ~23:20: attention slide (page 14) figure now in selection rank order (results/figures/attn_rank_20261210b, commit bfe7877); subtitle and note updated.
 - 2026-12-10 ~23:30: slide 16 metric changed to answer-change rate under q2l block (49/55/30/54%); training method added to notes.
+- 2026-12-10 ~23:45: user finds layer-level blocking in training not meaningful; head-level v2 readout summarized (experiments/2026-12-10_head_level_training_readout.md). Proposed showing it on slide 16; awaiting user decision.
