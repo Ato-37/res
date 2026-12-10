@@ -1,11 +1,12 @@
-"""Balanced-N figures/table: every task is evaluated on the same number of videos N (default 117 = Object Count, the smallest pool).
+"""Balanced-N figures/table: every task is evaluated on the same number of videos N (default 147 = Object Count, the smallest pool).
 Pools: held-out test videos + extra dev videos 31+ (disjoint; the frozen Action-Antonym top-10 heads were selected on Action Antonym dev only, so neither set was used for selection;
-Action Antonym has test only, no unused videos remain). For pools larger than N, N videos are drawn without replacement with a fixed seed (decided before looking at the subsample results).
+Action Antonym: test 134 + dev 156 (dev videos 31+, i.e. not the 30 used to rank heads); Scene Transition: test 86 + all 99 dev; Object Count: test 87 + all 60 dev;
+the first 30 dev videos of AS/MD/OC were used only for the pooled-head P10 selection, never for the frozen AA10). For pools larger than N, N videos are drawn without replacement with a fixed seed (decided before looking at the subsample results).
 Agreement = same answer as the original (no-intervention) answer. Wilson 95% CIs. Usage: build_dec10_balanced_figure.py --outputs ~/external/mtf_v2/outputs --out NEW_DIR [--n 117 --seed 20261210]"""
 import argparse, hashlib, json, math, os
 from pathlib import Path
 ap = argparse.ArgumentParser(); ap.add_argument("--outputs", type=Path, required=True); ap.add_argument("--out", type=Path, required=True)
-ap.add_argument("--n", type=int, default=117); ap.add_argument("--seed", type=int, default=20261210); ap.add_argument("--skip_st", action="store_true", help="smoke only: omit Scene Transition")
+ap.add_argument("--n", type=int, default=147); ap.add_argument("--seed", type=int, default=20261210); ap.add_argument("--skip_st", action="store_true", help="smoke only: omit Scene Transition")
 ap.add_argument("--font", type=Path, default=Path("/mnt/c/Windows/Fonts/meiryo.ttc")); a = ap.parse_args()
 a.out.mkdir(parents=True, exist_ok=False); os.environ["MPLCONFIGDIR"] = str(a.out / "mpl-cache")
 import matplotlib; matplotlib.use("Agg")
@@ -18,11 +19,11 @@ NAVY, GRAY, LGRAY, INK = "#305E85", "#8C949C", "#D3D8DD", "#1F1F1F"
 O = a.outputs; H = O / "heldout_20261203"; M = O / "more_tasks_20261208"; X = O / "extra_cohort_20261210"
 # (task, n options, fmt, {path: [files]})
 SRC = {
- "Action Antonym": (2, "knock", {"q2l": [H / "q2l_AA.jsonl", H / "q2l_AA_resume20261204.jsonl"], "v2q": [H / "v2q_AA_resume20261204.jsonl"]}),
- "Scene Transition": (2, "knock", {"q2l": [H / "q2l_ST_resume20261204.jsonl", X / "dev31_ST_q2l.jsonl"], "v2q": [H / "v2q_ST_resume20261204.jsonl", X / "dev31_ST_v2q.jsonl"]}),
+ "Action Antonym": (2, "knock", {"q2l": [H / "q2l_AA.jsonl", H / "q2l_AA_resume20261204.jsonl", O / "hc_knock_AA_q2l_20261130.jsonl"], "v2q": [H / "v2q_AA_resume20261204.jsonl", O / "hc_knock_AA_v2q_20261130.jsonl"]}),
+ "Scene Transition": (2, "knock", {"q2l": [H / "q2l_ST_resume20261204.jsonl", X / "dev_ST_all99_q2l.jsonl"], "v2q": [H / "v2q_ST_resume20261204.jsonl", X / "dev_ST_all99_v2q.jsonl"]}),
  "Action Sequence": (2, "mc", {p: [M / "test_AS.jsonl", X / "dev31_AS.jsonl"] for p in ("q2l", "v2q")}),
  "Moving Direction": (4, "mc", {p: [M / "test_MD.jsonl", M / "test_MD_resume_20261209.jsonl", X / "dev31_MD.jsonl"] for p in ("q2l", "v2q")}),
- "Object Count": (4, "mc", {p: [M / "test_OC.jsonl", M / "test_OC_resume_20261209.jsonl", X / "dev31_OC.jsonl"] for p in ("q2l", "v2q")})}
+ "Object Count": (4, "mc", {p: [M / "test_OC.jsonl", M / "test_OC_resume_20261209.jsonl", X / "dev31_OC.jsonl", X / "dev1_30_OC.jsonl"] for p in ("q2l", "v2q")})}
 if a.skip_st: SRC.pop("Scene Transition")
 inputs = {}
 def wilson(k, n, z=1.96):
@@ -45,7 +46,7 @@ for t, (nc, fmt, files) in SRC.items():
     for path, fl in files.items():
         pool = load(fl); vids = sorted(pool)
         sel = vids if len(vids) <= a.n else sorted(np.random.RandomState(a.seed).permutation(vids)[:a.n].tolist())
-        assert len(sel) == a.n or t == "Action Antonym", (t, path, len(sel))
+        assert len(sel) == a.n, (t, path, len(sel))
         R = [pool[v] for v in sel]; f, t10 = vec(R, fmt, path, "full"), vec(R, fmt, path, "restore_top10")
         rnd = float(np.mean([vec(R, fmt, path, f"restore_lm{i}").mean() for i in range(10)]))
         stats[t][path] = {"pool": len(vids), "n": len(R), "full": 100 * f.mean(), "top10": 100 * t10.mean(), "rand": 100 * rnd, "ci_full": wilson(int(f.sum()), len(R)), "ci_top10": wilson(int(t10.sum()), len(R)),
