@@ -1,0 +1,67 @@
+{
+ "source_commit": "fdaf97a",
+ "definition": "share of the 579 test videos (original option order) whose predicted letter changes when q2l layers 16-25 (C1) or layers 1-10 (C2) are blocked at test time; trained conditions averaged over seeds 0,1. Post hoc descriptive value for slide 16.",
+ "models": {
+  "base": {
+   "changed_q2l_block": 49.05008635578584,
+   "changed_early_block": 5.872193436960276,
+   "per_seed": {
+    "base": [
+     49.05008635578584,
+     5.872193436960276
+    ]
+   }
+  },
+  "C0": {
+   "changed_q2l_block": 54.92227979274611,
+   "changed_early_block": 7.512953367875648,
+   "per_seed": {
+    "C0_s0": [
+     54.40414507772021,
+     8.290155440414507
+    ],
+    "C0_s1": [
+     55.44041450777202,
+     6.7357512953367875
+    ]
+   }
+  },
+  "C1": {
+   "changed_q2l_block": 30.13816925734024,
+   "changed_early_block": 10.449050086355786,
+   "per_seed": {
+    "C1_s0": [
+     29.533678756476682,
+     12.607944732297064
+    ],
+    "C1_s1": [
+     30.7426597582038,
+     8.290155440414507
+    ]
+   }
+  },
+  "C2": {
+   "changed_q2l_block": 53.713298791019,
+   "changed_early_block": 5.958549222797927,
+   "per_seed": {
+    "C2_s0": [
+     52.67702936096718,
+     6.563039723661485
+    ],
+    "C2_s1": [
+     54.74956822107081,
+     5.354058721934369
+    ]
+   }
+  }
+ },
+ "inputs_sha256": {
+  "base": "ddd4fbaff84906dccd02a96c71f1742fb5f07a993d7f880e7073729bb3716319",
+  "C0_s0": "df940d0d50c0dd21aac53fe346c72e618ad2623eb6354dde59d75d657f8c4272",
+  "C0_s1": "7eabd73716ed5a72844453853619bd567a075ba4d617a00da83a7d0ab2685707",
+  "C1_s0": "c9ea6b12263866ec299706ce64bd37ea845323eea9015331970580be3e21a73e",
+  "C1_s1": "c8f767589ae03e7ce68b109c347facff727e4b1e684a311e5ab862fef15c50b9",
+  "C2_s0": "0c79aa5a5e85b7ec5804fdd6ddaba54a7147d4613e489b5a1b6728ebf5d41340",
+  "C2_s1": "a58603cc1bc54b8672b79a084b1db510b028447212d9e64b8ed302b22a5ecdec"
+ }
+}
