@@ -13,7 +13,7 @@ font_manager.fontManager.addfont(str(a.font))
 plt.rcParams.update({"font.family": font_manager.FontProperties(fname=str(a.font)).get_name(), "font.size": 16})
 NAVY, LG, INK = "#305E85", "#E3E7EB", "#1F1F1F"
 rows = [(1, "層1〜9を遮断"), (2, "層2〜10を遮断"), (None, ""), (24, "層24〜32を遮断")]
-f, ax = plt.subplots(figsize=(8.8, 3.0)); ax.axis("off"); ax.set_xlim(-15.5, 51); ax.set_ylim(-1.6, 4.4)
+f, ax = plt.subplots(figsize=(8.8, 2.75)); ax.axis("off"); ax.set_xlim(-15.5, 51); ax.set_ylim(-1.55, 4.2)
 for i, (s, lab) in enumerate(rows):
     y = 3.2 - i * 1.05
     ax.text(-0.6, y + 0.35, lab, ha="right", va="center", fontsize=16, color=INK)

@@ -49,14 +49,14 @@ heads = sorted(top, key=lambda t: -share(f"{t[0]},{t[1]}")[0])
 opt = [100 * share(f"{l},{h}")[0] for l, h in heads]; stem = [100 * share(f"{l},{h}")[1] for l, h in heads]
 layers = sorted({l for l, _ in top}); others = [k for k in recs[0]["heads"] if int(k.split(",")[0]) in layers and tuple(map(int, k.split(","))) not in top]
 oth = [100 * share(k)[0] for k in others]
-lab = [f"ヘッド{i + 1}" for i in range(10)] + ["同じ層の他の\nヘッド（平均）"]
+lab = [str(i + 1) for i in range(10)] + ["他の平均"]
 vals_o = opt + [float(np.mean(oth))]; vals_s = stem + [float(np.mean([100 * share(k)[1] for k in others]))]
-y = np.r_[np.arange(10, 0, -1) + 1.0, 0.0]  # a blank row separates the 10 chosen heads from the same-layer average
-f, ax = plt.subplots(figsize=(8.4, 3.85))
+y = np.r_[np.arange(10, 0, -1) + 0.6, 0.0]  # a blank row separates the 10 chosen heads from the same-layer average
+f, ax = plt.subplots(figsize=(8.4, 4.0))
 ax.barh(y, vals_o, color=NAVY, height=.6, label="選択肢の文")
 ax.barh(y, vals_s, left=vals_o, color="#9DB4C9", height=.6, label="質問文")
 XO, XS = 117, 139  # value columns to the right of the bars (dark text on white, never on the bars)
-ax.text(XO, y[0] + 1.0, "選択肢", ha="center", va="bottom", fontsize=16, color=NAVY); ax.text(XS, y[0] + 1.0, "質問", ha="center", va="bottom", fontsize=16, color="#5C7A96")
+ax.text(-0.02, y[0] + 1.0, "ヘッド", transform=ax.get_yaxis_transform(), ha="right", va="bottom", fontsize=16, color=INK); ax.text(XO, y[0] + 1.0, "選択肢", ha="center", va="bottom", fontsize=16, color=NAVY); ax.text(XS, y[0] + 1.0, "質問", ha="center", va="bottom", fontsize=16, color="#5C7A96")
 for yi, o, st in zip(y, vals_o, vals_s):
     ax.text(XO, yi, f"{o:.0f}%", va="center", ha="center", color=INK, fontsize=16); ax.text(XS, yi, f"{st:.0f}%", va="center", ha="center", color=INK, fontsize=16)
 ax.set_yticks(y); ax.set_yticklabels(lab, fontsize=16); ax.set_xlim(0, 150); ax.set_xticks([0, 50, 100]); ax.set_xticklabels(["0%", "50%", "100%"]); ax.spines["bottom"].set_bounds(0, 100)
