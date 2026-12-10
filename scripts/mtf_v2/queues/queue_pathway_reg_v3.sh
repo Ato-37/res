@@ -14,6 +14,8 @@ case "$1" in
            for s in 0 1; do for c in C0 C1 C2; do run v3_test_${c}_s${s}_20261209 --mode eval --part test --allow_test $C $(ad $c $s); done; done ;;
   train2)  for c in C0 C1 C2; do run v3_train_${c}_s2_20261209 --mode train --cond $c --seed 2 $C; done ;;
   eval2)   for c in C0 C1 C2; do run v3_test_${c}_s2_20261209 --mode eval --part test --allow_test $C $(ad $c 2); done ;;
+  blank)   run v3_blank_base_20261209 --mode eval --part test --allow_test --blank_video $C
+           for c in C0 C1 C2; do run v3_blank_${c}_s0_20261209 --mode eval --part test --allow_test --blank_video $C $(ad $c 0); done ;;
   *) echo "unknown phase"; exit 1 ;;
 esac
 echo "PHASE $1 DONE"

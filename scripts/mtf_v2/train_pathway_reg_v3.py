@@ -28,6 +28,7 @@ ap.add_argument("--epochs", type=int, default=0, help="override epochs (pilot on
 ap.add_argument("--adapter", default="")
 ap.add_argument("--part", choices=["monitor", "test"], default="monitor")
 ap.add_argument("--allow_test", action="store_true")
+ap.add_argument("--blank_video", action="store_true", help="adaptation check B: replace every frame with a black image of the same size (question/options unchanged)")
 ap.add_argument("--model_path", default=os.path.expanduser(os.environ.get("MTF_MODEL_PATH", "~/external/models/LLaVA-NeXT-7B-Video-FT")))
 a = ap.parse_args()
 
@@ -101,6 +102,9 @@ def prepare(task, vid, order=None):
         ex = dataset[i]
     finally:
         data["candidates"] = orig
+    if a.blank_video:
+        from PIL import Image
+        ex["video_pils"] = [Image.new("RGB", im.size, (0, 0, 0)) for im in ex["video_pils"]]
     letters = list("ABCD"[:1 + len(ex["false_options"])]); gt = ex["answer"][1]
     assert gt in letters, (task, vid, ex["answer"])
     conv = conv_templates["eval_mvbench"].copy()
