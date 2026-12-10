@@ -1,0 +1,30 @@
+== モデル別 順序平均の正答率 (n = 579 動画)
+  base  all=54.0  Action Antonym=62.7(134)  Action Sequenc=60.7(164)  Moving Directi=25.0(108)  Object Count=50.6(87)  Scene Transiti=67.4(86)
+  C0    all=61.2  Action Antonym=74.3(134)  Action Sequenc=74.8(164)  Moving Directi=24.2(108)  Object Count=51.6(87)  Scene Transiti=70.9(86)
+  C1    all=60.0  Action Antonym=71.3(134)  Action Sequenc=73.5(164)  Moving Directi=24.2(108)  Object Count=51.1(87)  Scene Transiti=70.3(86)
+  C2    all=61.1  Action Antonym=73.9(134)  Action Sequenc=75.3(164)  Moving Directi=24.2(108)  Object Count=52.0(87)  Scene Transiti=69.5(86)
+
+== 主解析: C1 - C2 (順序均衡の正答率、seed 平均)
+C1-C2: n=579 diff=-1.12pt 95%CI[-2.37,+0.13] perm p=0.0817 | 90%CI[-2.16,-0.06] 同等(±3点)
+    AA 演技クラスタ bootstrap 95%CI[-5.63,+0.20] (n_video=134, n_cluster=101)
+  seed別:
+  seed0 C1-C2: n=579 diff=-1.30pt 95%CI[-2.76,+0.17] perm p=0.0981 | 90%CI[-2.55,-0.04] 同等(±3点)
+    AA 演技クラスタ bootstrap 95%CI[-7.52,-1.09] (n_video=134, n_cluster=101)
+  seed1 C1-C2: n=579 diff=-0.95pt 95%CI[-2.37,+0.47] perm p=0.2069 | 90%CI[-2.12,+0.26] 同等(±3点)
+    AA 演技クラスタ bootstrap 95%CI[-4.55,+2.36] (n_video=134, n_cluster=101)
+
+== 副解析 (Holm 3本)
+(i)   C1-C0: n=579 diff=-1.23pt 95%CI[-2.42,-0.02] perm p=0.0495 | 90%CI[-2.22,-0.22] 同等(±3点)
+    AA 演技クラスタ bootstrap 95%CI[-6.15,+0.00] (n_video=134, n_cluster=101)
+(ii)  C0-base: n=579 diff=+7.21pt 95%CI[+4.47,+9.93] perm p=0.0000 | 90%CI[+4.90,+9.48] 同等とは言えない
+    AA 演技クラスタ bootstrap 95%CI[+4.41,+19.03] (n_video=134, n_cluster=101)
+(iii) C1-C0 under C1 block (original order): n=579 diff=+10.19pt 95%CI[+5.35,+15.03] perm p=0.0000 | 90%CI[+6.22,+14.25] 同等とは言えない
+    AA 演技クラスタ bootstrap 95%CI[+0.00,+20.96] (n_video=134, n_cluster=101)
+  Holm 補正 p: {'ii': 0.0, 'iii': 0.0001, 'i': 0.0495}
+
+== 記述: タスク別 C1-C2 (順序平均、pt)
+  Action Antonym     n=134 -2.6 [-5.2,+0.0]
+  Action Sequence    n=164 -1.8 [-4.1,+0.5]
+  Moving Direction   n=108 +0.0 [-2.5,+2.5]
+  Object Count       n= 87 -0.9 [-3.9,+2.0]
+  Scene Transition   n= 86 +0.9 [-2.6,+4.4]
