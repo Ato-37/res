@@ -1,0 +1,67 @@
+{
+ "source_commit": "fdaf97a7a12fc394f82e209bc49c3d5a3b22bcbd",
+ "definition": "shift = mean |margin with q2l layers 16-25 blocked - normal margin| over the 579 test videos, original option order; accuracy = order-balanced mean (from v3_test_analysis_20261210.txt method); trained conditions averaged over seeds 0,1. Shift on test is a post hoc descriptive value for the slide.",
+ "models": {
+  "base": {
+   "accuracy": 53.972366148531954,
+   "shift_q2l_16_25": 1.9283917443868739,
+   "per_seed": {
+    "base": [
+     53.972366148531954,
+     1.9283917443868739
+    ]
+   }
+  },
+  "C0": {
+   "accuracy": 61.18307426597582,
+   "shift_q2l_16_25": 1.3228462694300518,
+   "per_seed": {
+    "C0_s0": [
+     61.398963730569946,
+     1.3204087392055268
+    ],
+    "C0_s1": [
+     60.96718480138169,
+     1.325283799654577
+    ]
+   }
+  },
+  "C1": {
+   "accuracy": 59.95250431778929,
+   "shift_q2l_16_25": 0.4564805958549223,
+   "per_seed": {
+    "C1_s0": [
+     60.01727115716753,
+     0.4275710189982729
+    ],
+    "C1_s1": [
+     59.887737478411054,
+     0.48539017271157164
+    ]
+   }
+  },
+  "C2": {
+   "accuracy": 61.07512953367876,
+   "shift_q2l_16_25": 1.3154213212435233,
+   "per_seed": {
+    "C2_s0": [
+     61.3126079447323,
+     1.3002549050086356
+    ],
+    "C2_s1": [
+     60.83765112262522,
+     1.330587737478411
+    ]
+   }
+  }
+ },
+ "inputs_sha256": {
+  "base": "ddd4fbaff84906dccd02a96c71f1742fb5f07a993d7f880e7073729bb3716319",
+  "C0_s0": "df940d0d50c0dd21aac53fe346c72e618ad2623eb6354dde59d75d657f8c4272",
+  "C0_s1": "7eabd73716ed5a72844453853619bd567a075ba4d617a00da83a7d0ab2685707",
+  "C1_s0": "c9ea6b12263866ec299706ce64bd37ea845323eea9015331970580be3e21a73e",
+  "C1_s1": "c8f767589ae03e7ce68b109c347facff727e4b1e684a311e5ab862fef15c50b9",
+  "C2_s0": "0c79aa5a5e85b7ec5804fdd6ddaba54a7147d4613e489b5a1b6728ebf5d41340",
+  "C2_s1": "a58603cc1bc54b8672b79a084b1db510b028447212d9e64b8ed302b22a5ecdec"
+ }
+}
