@@ -466,3 +466,4 @@
 ## 2026-12-10 deck check fixes (Claude)
 - User removed the limits/improvement slide and swapped 背景/例. Fixed on request: slide 17 layer numbers to 1-based (16〜25, 1〜10; note too), summary "改善は検出されなかった", slide 8 "注意の接続の42%". Rendered. Still open (reported to user, not changed): slide 10 counts vs pooled counts on 14-15; page numbers (3,2 swapped; 18 missing); summary note refers to the deleted slide's note (the "why video" Q&A was lost with it); stale appendix page references in notes.
 - Same three fixes applied (2026-12-10) to the user's second copy of the deck, ID 1ZXToXNK3NBkQpS-SrerFg84NZE-IMkNkT8U-EHqeWWg (29 slides); rendered, only slides 8/17/18 changed. Ask which copy is current before further edits.
+- Logit-lens second pass done: AA10 show no excess of order or paper-action words; general-action excess is head 16,3 only and post-hoc. ST dev99 v2q (88 + part2 11) and OC dev1-30 done at 17:25; AA stage2 next.

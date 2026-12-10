@@ -41,3 +41,9 @@ Cohort: AA test 134/134, ST test 86/86, no failures. Outputs ~/external/mtf_v2/o
 ## Follow-up (2026-12-10 17:0x): action-word bags (user request)
 - From the first run's saved top-20 (AA10 only, no other-head baseline), pairs with a word in top-1/5/20: AA order 0/0/6, paper action words 0/0/1, general action words 119/127/135 (of 1340; 128 of the 135 are head 16,3); ST order 1/3/10, paper action 0/0/3, general action 7/23/64 (of 860).
 - Queued second pass `mtf-ll2-dec10` (after mtf-st-dec10c, before AA stage2): same readout plus paper-action and general-action bags and best ranks for all 320 heads. The general-action list is post-hoc (chosen after seeing head 16,3).
+
+## Second pass result (2026-12-10 17:52; AA test 134, ST test 86, no failures)
+Share of (video, head) pairs with a bag word in the head's top-5 (%), AA10 vs other 310 heads: AA order 0.0 / 0.26, paper-action 0.0 / 0.78, option 0.0 / 1.39, general-action 9.4 / 1.94; ST order 0.23 / 0.93, paper-action 0.0 / 0.14, option 0.23 / 1.64, general-action 2.67 / 0.26.
+Mean score (AA10 vs layer-matched random sets, share of sets >= AA10): order 0.66 (AA) / 0.71 (ST), paper-action 0.62 / 0.79, general-action 0.07 / 0.04.
+- General-action excess is essentially head 16,3 alone (excluding it, top-5 share is 0.0% AA, 0.26% ST). The general-action list was chosen after seeing that head's tokens (post-hoc), so this is not confirmatory.
+- Order words and the paper's action words: no excess in AA10. Summary `results/logit_lens_20261210/summary_pass2.json`.
