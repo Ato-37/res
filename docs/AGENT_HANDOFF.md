@@ -476,3 +476,4 @@
 - 2026-12-10 ~19:10: deck 12SOfG was found at 26 slides with new object IDs and the pre-fix speaker notes of 1ZXTo (changed outside the agent). Slides look current; notes still have stale slide references. Notes not re-applied; asked the user.
 - 2026-12-10: user keeps the 26-slide structure of 12SOfG; speaker notes re-fixed and verified.
 - 2026-12-10: deck 12SOfG slide 2: removed the ねらい row (and the matching sentence in its note), enlarged the remaining 3 rows.
+- 2026-12-10: user hand-edited speaker notes of 12SOfG; agent smoothed the Japanese of main-talk notes (slides 3-15) and corrected two meaning slips (paper measures answer probability not accuracy; random heads do NOT restore). Re-read notes before any further edit.
