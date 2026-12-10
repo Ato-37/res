@@ -484,3 +484,4 @@
 - 2026-12-10 ~22:35: deck slide 16 now shows pathway-reg v3 (579 test videos; branch pathway-reg-tvbench). Blank-video check B has no result yet. See experiments/2026-12-10_slide16_training_v3.md.
 - 2026-12-10 22:50: stage-2 re-ranking analyzed: AA10' shares 9/10 with AA10 (16-3 -> 17-11). experiments/2026-12-10_aa_stage2_result.md. AA10' not yet evaluated; greedy running (step 3/10).
 - 2026-12-10 ~23:15: deck: slide 16 reworded (column '経路への依存'); user swapped slides 14/15 (attention _0_133 now 14, path table _0_125 now 15); page numbers and note times aligned. Slide 17 / slide 15(path) footer wording proposals not applied yet.
+- 2026-12-10 ~23:20: attention slide (page 14) figure now in selection rank order (results/figures/attn_rank_20261210b, commit bfe7877); subtitle and note updated.
