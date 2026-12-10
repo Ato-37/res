@@ -13,7 +13,7 @@ def flat(im):
 pl, pr = flat(L("if_AA.png")), flat(L("00_Action_Antonym.png"))
 from PIL import ImageDraw, ImageFont
 FONT = ImageFont.truetype("/mnt/c/Windows/Fonts/meiryo.ttc", 52)
-W = 800; gap, LEG = 40, 190
+W = 800; gap, LEG = 40, 290
 canvas = Image.new("RGB", (2 * W + gap, pl.height + LEG), "white")
 canvas.paste(pl, (0, 0)); canvas.paste(pr, (W + gap, 0))
 d = ImageDraw.Draw(canvas)
