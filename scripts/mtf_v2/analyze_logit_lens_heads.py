@@ -10,7 +10,7 @@ for f in a.files:
     lines = [json.loads(l) for l in open(f)]; meta, rows = lines[0]["meta"], lines[1:]
     top = [f"{l},{h}" for l, h in meta["top"]]; keys = list(rows[0]["temporal"]); other = [k for k in keys if k not in top]
     out = {"n_videos": len(rows), "bags": {}}
-    for bag in ("temporal", "option"):
+    for bag in [b for b in ("temporal", "action_paper", "action_generic", "option") if b in rows[0]]:
         M = np.array([[r[bag][k] for k in keys] for r in rows]); ix = {k: i for i, k in enumerate(keys)}
         d = M[:, [ix[k] for k in top]].mean(1) - M[:, [ix[k] for k in other]].mean(1)
         rng = np.random.default_rng(0); boot = d[rng.integers(0, len(d), (20000, len(d)))].mean(1)
@@ -24,6 +24,9 @@ for f in a.files:
             "diff_ci95": [float(np.quantile(boot, .025)), float(np.quantile(boot, .975))], "layer_matched_null_mean": float(null.mean()),
             "share_of_random_sets_at_or_above_top10": float((null >= t).mean()), "top10_head_ranks_of_320": {k: rank[k] for k in top},
             "top5_heads_overall": [[keys[i], float(hm[i])] for i in order[:5]]}
+    if "best_rank" in rows[0]:  # share of (video, head) pairs with a bag token in the top-k, AA10 vs other heads
+        out["topk"] = {b: {k: {g: float(np.mean([[r["best_rank"][b][h] <= k for h in hs] for r in rows])) for g, hs in (("top10", top), ("other", other))} for k in (1, 5, 20)} for b in rows[0]["best_rank"]}
+        for b, v in out["topk"].items(): print(" ", meta["task"], b, {k: (round(100 * x["top10"], 2), round(100 * x["other"], 2)) for k, x in v.items()})
     out["top_tokens"] = {k: [w for w, _ in Counter(t for r in rows for t in r["top20"][k]).most_common(15)] for k in top}
     res[meta["task"]] = out
 json.dump(res, open(a.out, "w"), indent=1, ensure_ascii=False)

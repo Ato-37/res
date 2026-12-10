@@ -37,3 +37,7 @@ Cohort: AA test 134/134, ST test 86/86, no failures. Outputs ~/external/mtf_v2/o
 - Order word in a head's top-1/5/20 (AA10 only, head-video pairs): AA 0/0/6 of 1340; ST 1/3/10 of 860 (mostly head 15,5 "second"/"before"/"first"). No other-head baseline for this count.
 - Top tokens: several AA10 heads write answer letters (prompt ends "Best option:("). Head 16,3 writes topic words: AA "activity/actions/motion", ST "transition/sequence/progress/change"; these likely echo the question wording (not checked), post-hoc single-head observation.
 - Interpretation: no sign in this readout that AA10 write order words more than comparable heads. Not evidence that temporal information is absent; the readout is not the paper's (video-token) lens; list chosen by us. The CI is over videos only; the layer-matched random-set share is the relevant "is AA10 unusual" figure. Layer/head indices 0-based.
+
+## Follow-up (2026-12-10 17:0x): action-word bags (user request)
+- From the first run's saved top-20 (AA10 only, no other-head baseline), pairs with a word in top-1/5/20: AA order 0/0/6, paper action words 0/0/1, general action words 119/127/135 (of 1340; 128 of the 135 are head 16,3); ST order 1/3/10, paper action 0/0/3, general action 7/23/64 (of 860).
+- Queued second pass `mtf-ll2-dec10` (after mtf-st-dec10c, before AA stage2): same readout plus paper-action and general-action bags and best ranks for all 320 heads. The general-action list is post-hoc (chosen after seeing head 16,3).

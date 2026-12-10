@@ -3,7 +3,7 @@
 # Waits for the other GPU queues (serial GPU).
 set -uo pipefail
 cd "$HOME/res_mtf_local"
-busy() { systemctl --user is-active --quiet mtf-extra-dec10 || systemctl --user is-active --quiet mtf-st-dec10b || systemctl --user is-active --quiet mtf-ll-dec10 || systemctl --user is-active --quiet mtf-st-dec10c; }
+busy() { systemctl --user is-active --quiet mtf-extra-dec10 || systemctl --user is-active --quiet mtf-st-dec10b || systemctl --user is-active --quiet mtf-ll-dec10 || systemctl --user is-active --quiet mtf-st-dec10c || systemctl --user is-active --quiet mtf-ll2-dec10; }
 # re-check after a delay: the ST queue starts within 60 s of the extra queue ending (avoid two GPU jobs at once)
 while true; do while busy; do sleep 60; done; sleep 150; busy || break; done
 PY="$HOME/external/mtf-venv/bin/python"; O="$HOME/external/mtf_v2/outputs/aa_reselect_20261210"; mkdir -p "$O"
