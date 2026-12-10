@@ -470,3 +470,4 @@
 - 2026-12-10 evening: in deck copy 1ZXTo... the evaluation-data table now reads 134/86/306/202/117 (header 評価動画, '別の動画で選び'), matching slides 14-15. User has since cut the 'extra data only' appendix slides (26 pages), so the pooled breakdown (306=164+142, 202=108+94, 117=87+30) is no longer on any slide.
 - 2026-12-10: page numbers in deck copy 1ZXTo... renumbered to current order (26 slides; divider = 18, unnumbered). Speaker notes that cite slide numbers are now stale.
 - 2026-12-10 ~18:5x: equal-N (147) figures built (experiments/2026-12-10_balanced_n147.md). Not applied to the deck (slides 9/12-14 still show unequal pooled N); apply only if the user asks.
+- 2026-12-10 ~19:5x: equal-N(147) figures/numbers applied to deck copy 1ZXTo... (slides 9, 12, 13, 14 + their speaker notes), on user request. The original deck 1NO7... still shows the pooled unequal-N numbers.
