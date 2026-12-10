@@ -432,3 +432,8 @@
 ## 2026-12-10 path labels on slides 13-15; frame-to-frame placement (Claude)
 - Slides 13/14 body now name the path ("質問→末尾：…"); slide 15 lead = "ここまでは質問→末尾。動画→質問も同じ手順で10個を選び、比べた。"; bottom line = "質問→末尾は全課題で戻る。動画→質問はMoving Directionだけ戻らない。"
 - Frame-to-frame note was removed from slide 9 (user had already deleted that line; not restored). Slide 17 outlook bullet now "動画→質問、フレーム間など他の経路でも有効ヘッドを探す". The preliminary frame-to-frame result (AA dev: +0.065 [-0.060,+0.190], not supported; exploratory) stays only in this log.
+
+## 2026-12-10 speaker notes + slide 20 decision (Claude)
+- Slide "経路の確認" (was 20) KEPT but moved to the first appendix slot (now 19), retitled "経路ごとの遮断の影響", caption "動画→質問と質問→末尾の影響が大きい。フレーム間は小さく、対象外とした。" Reason: it is our own AA dev-156 data (answer changed by single-path full block: q2l 39.7%, v2q 38.5%, frame-to-frame 19.2%) and is the direct answer to "why frame-to-frame / why q2l+v2q". Appendix now 19 経路ごとの遮断の影響, 20 選択肢の文は末尾へ, 21 回答の例, 22 10個より増やした場合, 23 先行研究の測定, 24 先行研究の折れ線, 25-26 追加データのみ, 27 選んだ10個のヘッド, 28 参考文献 (28 slides).
+- Speaker notes rewritten for main slides 1-17 (spoken script + 想定質問; per-slide time targets sum to ~9:30, cumulative marked in each note) and appendix 19, 20, 22, 24-27 (old copied notes were stale). NTU RGB+D attribution kept on slide 2. Notes cite 通常の正答率 82/134 -> 79/134 from the earlier log (handoff line ~296), not re-verified this session. Slide 17's note and others reference appendix numbers above.
+- Pending: N=147 balanced figures; notes for slides 13-15 and 10 must be re-checked when the equal-N figures replace the current numbers (63/95, 69/88, pooled 58/95, 20/75, 40/86; 10-slide counts).
