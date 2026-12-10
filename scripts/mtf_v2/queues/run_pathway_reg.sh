@@ -13,7 +13,7 @@ LOCAL=/var/tmp/okamoto_mtf
 [ -f "$LOCAL/models/LLaVA-NeXT-7B-Video-FT/config.json" ] && [ -f "$LOCAL/model_sha256.txt" ] && export MTF_MODEL_PATH="$LOCAL/models/LLaVA-NeXT-7B-Video-FT"
 [ -d "$LOCAL/TVBench/video" ] && export MTF_TVBENCH_DIR="$LOCAL/TVBench"
 echo "model: ${MTF_MODEL_PATH}  tvbench: ${MTF_TVBENCH_DIR:-nas default}"
-PY="$HOME/mtf/venv310/bin/python"; OUT="$HOME/mtf/outputs/pathway_reg/$NAME"; PUB="$HOME/mtf/publish/pathway_reg/$NAME"
+PY="${PATHREG_PY:-$HOME/mtf/venv310/bin/python}"; OUT="$HOME/mtf/outputs/pathway_reg/$NAME"; PUB="$HOME/mtf/publish/pathway_reg/$NAME"
 [ -e "$OUT" ] && { echo "exists $OUT"; exit 1; }
 [ -e "$PUB" ] && { echo "exists $PUB"; exit 1; }
 mkdir -p "$(dirname "$OUT")" "$HOME/mtf/logs"
