@@ -422,3 +422,9 @@
 - キュー: `queues/queue_aa_stage2_20261210.sh`(systemd mtf-aa-stage2b、mtf-extra-dec10 と mtf-st-dec10b の終了後に自動開始、見込み約3時間、出力 ~/external/mtf_v2/outputs/aa_reselect_20261210/stage2_AA_q2l.jsonl)。flow_loo.py に --heads_file を追加(既定は無効)。
 - GPU 順序: mtf-extra-dec10(AS LOO 終了待ち)→ mtf-st-dec10b(ST dev99, OC dev1-30)→ mtf-aa-stage2b。その後: 段階2の解析・AA10' 凍結 → 評価ラン(未実装)。
 - 追加(利用者指示「相互作用も踏まえて」): 段階3 貪欲法(`flow_greedy.py`、プロトコル追記済み): 段階2上位20候補・AA dev 31〜90本(60本)で、全遮断から1個ずつ集合に足す(S∪{c} を戻した効果が最大の c)。約4時間、再開可能。キュー `queues/queue_aa_greedy_20261210.sh`(systemd mtf-aa-greedyb、mtf-aa-stage2b の終了後、先にスモーク。GPU 未検証のコードなのでスモーク失敗なら実ランは中止)。GPU 順序: mtf-extra-dec10(終了、AS LOO 完了)→ mtf-st-dec10b → mtf-aa-stage2b → mtf-aa-greedyb。
+
+## 2026-12-10 slide review fixes: frame-to-frame reason, slide 11 density, source line chart, attention method (Claude)
+- Slide 9 (本研究の問い): added "フレーム間は、予備探索で有効ヘッドを確認できず対象外。" (basis: handoff line 27, ff x AA dev, +0.065 [-0.060,+0.190], exploratory; ST small). Slide 7 line now prefixed "元論文：".
+- Slide 11: removed the "戻す" definition line; 全遮断 line now "…すべて遮断。戻す＝遮断を解除". Slide 16: image replaced (results/figures/slide_figures_20261210l/attn.png, commit 20b83b6) with x-label stating the method: attention at the answer-start position summed per segment (option text / question text), no-knockout run, mean of Action Antonym dev 156.
+- New appendix slide 24 "先行研究の折れ線": composite of the paper's own Fig. 2 (cross-frame blocking, AA) and Fig. 3 (video->question, question->last etc., AA), LLaVA-NeXT-7B-Video-FT; script scripts/mtf_v2/build_dec10_paper_lines_figure.py, image results/figures/paper_lines_20261210a/paper_lines.png (commit 003c160); Japanese legends are mine, curves are the paper's PNGs from arxiv.org/html/2510.13251v2. Appendix pages renumbered (ex 25, exa 26, hm 27, refs 28; 28 slides total).
+- Still pending: N=147 balanced figures after ST dev99 / OC dev1-30 runs; AA-wide re-selection stages 2-3.
