@@ -1,6 +1,6 @@
 # AGENT_HANDOFF — Codex / Claude 共有の現在地(必ず最初に読む)
 
-最終更新: 2026-12-09(更新した agent と日時を末尾の「更新履歴」にも追記すること)
+最終更新: 2026-12-10(更新した agent と日時を末尾の「更新履歴」にも追記すること)
 状態確認: `bash scripts/mtf_v2/handoff_check.sh`(git・実行中ジョブ・GPU・この文書の鮮度を表示)
 
 ## 1. 目的と枠組み
@@ -17,6 +17,7 @@
 - **動画トークン削除dev8本完了**: 各3反復、通常/削除の回答24/24一致、正答3/8。通常1.690946秒→削除1.096402秒、対応差−.594545[−.694562,−.444844]秒、約35.2%短縮（N8探索、5+3中断跨ぎ）。選択肢差誤差.01105nat、全語彙差.06607は旧.05基準を超過。事後改訂前の不合格は維持。当時は一般精度維持未確認、後続test220結果は上記。
 - **順序追試完了**: q2l AA134/ST86、重複・失敗0、独立実装監査一致。入替順Yは+1.941[1.723,2.162]/+1.123[.946,1.318]nat、Holm2両方p<.001。回答変更55→7/134、23→9/86。意味判断回復と位置バイアス打消しは識別できず、元test再利用・AA演技重複の限界維持。experiments/2026-12-05_order_swap_followup.md。
 - **固定testの主解析は完了**（4条件とも上位10の復元が同層無作為より通常のロジット差に近い。q2l AA 1.599 [1.410,1.791] nat、q2l ST 1.397、v2q AA 0.238（小）、v2q ST 0.686、全てHolm p<.05）。Claudeが独立再計算で一致を確認。詳細 experiments/2026-12-04_heldout_primary_analysis.md、集計 results/mtf_heldout_primary_20261204.json。再解析・条件変更はしない。
+- **2026-12-10 方針再評価**: 指導教員から「なぜ動画を使う研究か」が不明との指摘。現行の q2l 10ヘッドは遮断なしの回答を復元するが、選択肢文への注意・位置偏りでも説明でき、時間情報の利用は未立証。進行中のデータ増・再選抜は頑健性を測る別目的として維持。新たな中心仮説案は、同じ質問・選択肢でフレーム順だけを反転したときの出力差に、固定ヘッドが寄与するか。設計・限界は `experiments/2026-12-10_video_necessity_reframe.md`。新規実験は未実行。
 - 中間発表デッキは並行編集により全40ページ（本編16、区切り1、補足23）、Google Slides revision `EHjyNWPcf1NwhA`（2026-12-09確認）。本編の画面のみの再評価は直前の51枚版（同じ本編見出しと順序）を画像確認し、11枚目の図外の160個主張、12枚目の下部長文、13枚目の結論欠落、14枚目の過密、16枚目の箇条書き過多を指摘。詳細 `experiments/2026-12-09_slide_screen_only_review.md`。40枚版の全画像再監査、発声・実機投影は未実施。
 - 2026-12-06 CPU監査: 現行TVBench分割はAA開発186＋test134=全320、ST開発99＋test86=全185で未割当なし。AA test76/134が開発と同じ演技の別視点。固定testは既に複数回利用済みで、既存群を組み直しても新規独立確認にならない。ST演技識別は未確定。スライドと並行する新規GPU確認実験は開始しない。experiments/2026-12-06_parallel_experiment_feasibility.md。
 - 以下は既存開発結果の記録。独立testの証拠ではない。
@@ -32,13 +33,15 @@
 - 制約: 選抜指標（通常回答側のロジット差の変化）は位置の偏りの影響を受ける。greedy探索は一意性を与えない。testの主解析は完了。
 
 ## 3. 次にやること（優先順）
-0. `experiments/2026-12-09_slide_screen_only_review.md` の画面上の欠陥を、ノートで補う前提を置かずに修正する。主結果の回答一致と正答率を画面で区別し、11枚目の図と文の不一致を解消する。修正後に現行全40ページを描画して確認する。
-1. 本編16枚の通し練習と実機投影での可読性確認。既存の15分配分表 `docs/thesis_talk_track_20261207_15min.md` は現行40ページに未追随の可能性があり、発声は未測定。高注意量対照は事後比較として保持し、内容判断と位置偏りを分けたと主張しない。
-2. 次の確認実験は現在のTVBench分割には未使用動画がないため保留。新たな演技単位で独立な群と、内容判断と位置の偏りを区別する事前固定設計が得られてから着手する。STは演技ID対応資料を確認する。
-3. トークン削除8/8・全反復完了。旧.05全語彙基準は今回も超過、12/4事後改訂の回答/選択肢差基準のみPASSと区別。速度はN8探索、詳細experiments/2026-12-05_token_drop_result.md。今回結果後の基準変更は禁止。
+0. `experiments/2026-12-10_video_necessity_reframe.md` に沿い、GPU追加前に時間順反転が妥当な動画と独立演技数をCPUで棚卸しする。現行ヘッドを動画固有と呼ばず、陽性対照と新規独立動画の可否を先に確認する。進行中の別目的の再選抜ジョブはこの分析で変更しない。
+1. `experiments/2026-12-09_slide_screen_only_review.md` の画面上の欠陥を、ノートで補う前提を置かずに修正する。主結果の回答一致と正答率を画面で区別する。修正後に現行デッキ全ページを描画して確認する。
+2. 本編16枚の通し練習と実機投影での可読性確認。既存の15分配分表 `docs/thesis_talk_track_20261207_15min.md` は現行40ページに未追随の可能性があり、発声は未測定。高注意量対照は事後比較として保持し、内容判断と位置偏りを分けたと主張しない。
+3. 次の確認実験は現在のTVBench分割には未使用動画がないため保留。新たな演技単位で独立な群と、内容判断と位置の偏りを区別する事前固定設計が得られてから着手する。STは演技ID対応資料を確認する。
+4. トークン削除8/8・全反復完了。旧.05全語彙基準は今回も超過、12/4事後改訂の回答/選択肢差基準のみPASSと区別。速度はN8探索、詳細experiments/2026-12-05_token_drop_result.md。今回結果後の基準変更は禁止。
 - 追加のヘッド・層探索を再開しない。GPUを使うときは1ジョブのみ。
 
 ## 4. 実行中ジョブ / 再開方法
+- **2026-12-10 Codex 読取のみ**: `handoff_check.sh` で複数のキュー待機スクリプトとGPU使用中のジョブを確認。現行のデータ増・AA再選抜系ジョブはこの方針再評価で停止・変更していない。詳細な再開手順はこの文書末尾の2026-12-10 Claude記録を優先。
 - **履歴: 2026-12-05 Claude開始: systemd user `mtf-n8-dec05.service`**（scripts/mtf_v2/queues/queue_n8_reinforce_20261205.sh）。順に ①トークン削除test220本 ②q2l速度dev156本 ③注意量対照test4セル。見込み約2時間。出力 ~/external/mtf_v2/outputs/{token_drop_acc_20261205,attention_control_20261205}/。計画: experiments/2026-12-05_token_drop_accuracy_plan.md、2026-12-05_attention_control_plan.md。途中の効果は読まない。再開は同じキューを再実行（削除と対照は完了分を飛ばす。q2l速度は最初から）。
 - **17:48 JST Codex完了**: mtf-attention-dec05.serviceは終了コード0で停止、q2l-AA134/ST86・v2q-AA134/ST86全件。新raw4件/旧参照の検証・parity最大0後に解析。独立監査一致。結果・限界はexperiments/2026-12-05_attention_control_result.md。GPUの後続ジョブは起動していない。
 - **履歴: 05:14 JST**: 05:07のWSL再起動で旧mtf-n8-dec05.serviceは消失。q2l計時は95/156件保存＋末尾切断を確認、元ファイル保全。GPUプロセスなし。残61件を新規shardへ再開。05:16 mtf-q2l-resume-dec05.service、MainPID4853。`flow_q2l_timing.py --n 156 --skip 30 --reps 1 --resume-from ~/external/mtf_v2/outputs/token_drop_acc_20261205/q2l_timing_20261205_045439.jsonl --out ~/external/mtf_v2/outputs/token_drop_acc_20261205/q2l_timing_20261205_resume_shard01.jsonl`。注意量対照はその後、検証修復中。
@@ -443,3 +446,6 @@
 ## 2026-12-10 slide 12 head-count figure extended to 160 (Claude)
 - Slide 12 figure now two panels (scripts/mtf_v2/build_dec10_headcount2_figure.py, results/figures/headcount2_20261210b, commit 139db1e): left k=0..10 on AA dev 156 videos (mtf_head_count_20261205.json) plus a single random-10 point (mean of 10 layer-matched sets from hc_knock_AA_q2l: 60.3%, same as full block; random at k=1..9 NOT measured); right k=10,20,40,80,160 on 78 videos x 2 option orders = 156 evaluations (curve_q2l_20261202.jsonl): top 96.8/98.7/99.4/97.4/97.4, random mean 61.5/62.8/63.1/66.4/72.1.
 - The 99.4 -> 97.4 dip is 3 of 156 evaluations (Wilson 95%: 155/156 [96.5,99.9] vs 152/156 [93.6,99.0], overlapping; the 156 are 78 videos x 2 orders, not independent). Mechanism not tested; slide/notes say so. Random at k=1..9 could be run later on GPU (not queued).
+
+## 2026-12-10 方針再評価（Codex）
+- 指導教員の「動画を使った意図が見えない」との指摘を受け、既存結果・新規計画を照合。現行の q2l 10ヘッド復元と5課題転用は、時間情報の利用を直接検証していない。動画の時間順を変えたときの出力差への固定ヘッド寄与を、新しい中心仮説案として `experiments/2026-12-10_video_necessity_reframe.md` に記録。新規GPU実験・指標変更は行わず、既存ジョブも変更していない。
