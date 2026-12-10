@@ -16,7 +16,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True); ap.add_argument("--split", required=True); ap.add_argument("--part", choices=["dev"], default="dev")
 ap.add_argument("--n_per_task", type=int, default=0); ap.add_argument("--skip_n", type=int, default=30)
 ap.add_argument("--mode", choices=["knock", "attn"], required=True); ap.add_argument("--select", required=True); ap.add_argument("--task", required=True)
-ap.add_argument("--n_random", type=int, default=10); ap.add_argument("--ks", default="", help="comma list: run only full + restore_top{k} (head-count sweep)"); ap.add_argument("--rand_seed", type=int, default=777); ap.add_argument("--done_from", default="")
+ap.add_argument("--videos_file", default="", help="JSON list of videos; overrides --part/--skip_n"); ap.add_argument("--n_random", type=int, default=10); ap.add_argument("--ks", default="", help="comma list: run only full + restore_top{k} (head-count sweep)"); ap.add_argument("--rand_seed", type=int, default=777); ap.add_argument("--done_from", default="")
 ap.add_argument("--model_path", default=os.path.expanduser(os.environ.get("MTF_MODEL_PATH", "~/external/models/LLaVA-NeXT-7B-Video-FT"))); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--fp32_readout", action="store_true")
 a = ap.parse_args()
 if os.path.exists(a.out): raise SystemExit(f"exists {a.out}")
@@ -155,7 +155,8 @@ def attn_summary(c):
     return {"n_tokens": {n: len(v) for n, v in idx.items()}, "heads": {f"{l},{h}": {n: round(float(store[l][h, v].sum()), 5) for n, v in idx.items()} for l in layers for h in range(H)}}
 
 t0 = time.time()
-vids = split["tasks"][task][a.part][a.skip_n:]
+vids = json.load(open(a.videos_file)) if a.videos_file else split["tasks"][task][a.part][a.skip_n:]
+if a.videos_file: fo.write(json.dumps({"videos_file": os.path.basename(a.videos_file), "videos_sha256": hashlib.sha256(open(a.videos_file, "rb").read()).hexdigest(), "n": len(vids)}) + "\n")
 if a.n_per_task: vids = vids[:a.n_per_task]
 for i, vid in enumerate(vids):
     if vid in done: continue

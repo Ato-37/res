@@ -479,3 +479,4 @@
 - 2026-12-10: user hand-edited speaker notes of 12SOfG; agent smoothed the Japanese of main-talk notes (slides 3-15) and corrected two meaning slips (paper measures answer probability not accuracy; random heads do NOT restore). Re-read notes before any further edit.
 - 2026-12-10 20:33 JST: AA stage2 finished (log aa_stage2_20261210.log, STAGE2 DONE). Analysis and AA10' evaluation per experiments/2026-12-10_aa_full_selection_protocol.md not yet done; greedy queue follows.
 - 2026-12-10: deck slides 12/13 regrouped by option count (figures results/figures/balanced_20261210c; stats identical to 20261210b).
+- 2026-12-10 ~21:15: greedy queue stopped (resumable) to run attention targets on 5 tasks x 147 videos (unit mtf-attn5, outputs/attn5_20261210); the queue restarts greedy when done. Plan: experiments/2026-12-10_attention_targets_5tasks_plan.md. Note: resumed greedy output repeats earlier 'chosen' lines (take the last per step).
