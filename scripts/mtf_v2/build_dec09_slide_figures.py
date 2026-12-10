@@ -52,7 +52,7 @@ oth = [100 * share(k)[0] for k in others]
 lab = [str(i + 1) for i in range(10)] + ["他の平均"]
 vals_o = opt + [float(np.mean(oth))]; vals_s = stem + [float(np.mean([100 * share(k)[1] for k in others]))]
 y = np.r_[np.arange(10, 0, -1) + 0.6, 0.0]  # a blank row separates the 10 chosen heads from the same-layer average
-f, ax = plt.subplots(figsize=(8.4, 4.0))
+f, ax = plt.subplots(figsize=(8.4, 3.95))
 ax.barh(y, vals_o, color=NAVY, height=.6, label="選択肢の文")
 ax.barh(y, vals_s, left=vals_o, color="#9DB4C9", height=.6, label="質問文")
 XO, XS = 117, 139  # value columns to the right of the bars (dark text on white, never on the bars)
@@ -60,7 +60,7 @@ ax.text(-0.02, y[0] + 1.0, "ヘッド", transform=ax.get_yaxis_transform(), ha="
 for yi, o, st in zip(y, vals_o, vals_s):
     ax.text(XO, yi, f"{o:.0f}%", va="center", ha="center", color=INK, fontsize=16); ax.text(XS, yi, f"{st:.0f}%", va="center", ha="center", color=INK, fontsize=16)
 ax.set_yticks(y); ax.set_yticklabels(lab, fontsize=16); ax.set_xlim(0, 150); ax.set_xticks([0, 50, 100]); ax.set_xticklabels(["0%", "50%", "100%"]); ax.spines["bottom"].set_bounds(0, 100)
-ax.set_xlabel("末尾からの注意の割合", loc="left"); ax.legend(loc="center", bbox_to_anchor=(0.5, 0.42), ncol=1, frameon=False, fontsize=16, handlelength=1.8, handleheight=1.0)
+ax.set_xlabel("回答の直前の位置が各文に向ける注意の割合\n（遮断なしの通常の実行、Action Antonym 156本の平均）", loc="left", linespacing=1.15); ax.legend(loc="center", bbox_to_anchor=(0.5, 0.42), ncol=1, frameon=False, fontsize=16, handlelength=1.8, handleheight=1.0)
 f.tight_layout(); f.savefig(a.out / "attn.png", dpi=220); plt.close(f)
 
 # slide 17
