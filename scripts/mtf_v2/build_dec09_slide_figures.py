@@ -45,7 +45,7 @@ top = [tuple(x) for x in meta["top"]]
 def share(h):
     m = lambda k: float(np.mean([r["heads"][h][k] for r in recs]))
     return m("option0") + m("option1"), m("stem")
-heads = sorted(top, key=lambda t: -share(f"{t[0]},{t[1]}")[0])
+heads = top  # selection rank order (meta["top"]), 2026-12-10: the user asked for rank order instead of sorting by option share
 opt = [100 * share(f"{l},{h}")[0] for l, h in heads]; stem = [100 * share(f"{l},{h}")[1] for l, h in heads]
 layers = sorted({l for l, _ in top}); others = [k for k in recs[0]["heads"] if int(k.split(",")[0]) in layers and tuple(map(int, k.split(","))) not in top]
 oth = [100 * share(k)[0] for k in others]
@@ -56,11 +56,11 @@ f, ax = plt.subplots(figsize=(8.4, 3.95))
 ax.barh(y, vals_o, color=NAVY, height=.6, label="選択肢の文")
 ax.barh(y, vals_s, left=vals_o, color="#9DB4C9", height=.6, label="質問文")
 XO, XS = 117, 139  # value columns to the right of the bars (dark text on white, never on the bars)
-ax.text(-0.02, y[0] + 1.0, "ヘッド", transform=ax.get_yaxis_transform(), ha="right", va="bottom", fontsize=16, color=INK); ax.text(XO, y[0] + 1.0, "選択肢", ha="center", va="bottom", fontsize=16, color=NAVY); ax.text(XS, y[0] + 1.0, "質問", ha="center", va="bottom", fontsize=16, color="#5C7A96")
+ax.text(-0.02, y[0] + 1.0, "順位", transform=ax.get_yaxis_transform(), ha="right", va="bottom", fontsize=16, color=INK); ax.text(XO, y[0] + 1.0, "選択肢", ha="center", va="bottom", fontsize=16, color=NAVY); ax.text(XS, y[0] + 1.0, "質問", ha="center", va="bottom", fontsize=16, color="#5C7A96")
 for yi, o, st in zip(y, vals_o, vals_s):
     ax.text(XO, yi, f"{o:.0f}%", va="center", ha="center", color=INK, fontsize=16); ax.text(XS, yi, f"{st:.0f}%", va="center", ha="center", color=INK, fontsize=16)
 ax.set_yticks(y); ax.set_yticklabels(lab, fontsize=16); ax.set_xlim(0, 150); ax.set_xticks([0, 50, 100]); ax.set_xticklabels(["0%", "50%", "100%"]); ax.spines["bottom"].set_bounds(0, 100)
-ax.set_xlabel("回答の直前の位置が各文に向ける注意の割合\n（遮断なしの通常の実行、Action Antonym 156本の平均）", loc="left", linespacing=1.15); ax.legend(loc="center", bbox_to_anchor=(0.5, 0.42), ncol=1, frameon=False, fontsize=16, handlelength=1.8, handleheight=1.0)
+ax.set_xlabel("回答の直前の位置が各文に向ける注意の割合\n（遮断なしの通常の実行、Action Antonym 156本の平均）", loc="left", linespacing=1.15); ax.legend(loc="lower center", bbox_to_anchor=(0.36, 0.99), ncol=2, frameon=False, fontsize=16, handlelength=1.4, handleheight=1.0)
 f.tight_layout(); f.savefig(a.out / "attn.png", dpi=220); plt.close(f)
 
 # slide 17
