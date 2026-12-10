@@ -1,0 +1,35 @@
+{
+ "script": "build_dec10_headcount2_figure.py",
+ "inputs_sha256": {
+  "head_count": "0175bc9bb012122c01927e36a2b55c8dde46cca2b8ceef1cd862efe084911785",
+  "curve": "8682b492a84f6be519ca022484ffc1205094244b2f408fa162f0982966ed2109"
+ },
+ "left_pct": [
+  60.26,
+  60.26,
+  66.67,
+  65.38,
+  67.31,
+  76.92,
+  76.92,
+  83.97,
+  85.26,
+  91.67,
+  96.15
+ ],
+ "left_random10_pct": 60.26,
+ "right_top_pct": [
+  96.79,
+  98.72,
+  99.36,
+  97.44,
+  97.44
+ ],
+ "right_random_mean_pct": [
+  61.54,
+  62.82,
+  63.14,
+  66.35,
+  72.12
+ ]
+}
