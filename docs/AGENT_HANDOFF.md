@@ -449,3 +449,7 @@
 
 ## 2026-12-10 方針再評価（Codex）
 - 指導教員の「動画を使った意図が見えない」との指摘を受け、既存結果・新規計画を照合。現行の q2l 10ヘッド復元と5課題転用は、時間情報の利用を直接検証していない。動画の時間順を変えたときの出力差への固定ヘッド寄与を、新しい中心仮説案として `experiments/2026-12-10_video_necessity_reframe.md` に記録。新規GPU実験・指標変更は行わず、既存ジョブも変更していない。
+
+## 2026-12-10 Logit Lens on top-10 heads: list check (Claude)
+- User asked to check the paper's temporal keyword list and queue the experiment. Verdict in `experiments/2026-12-10_logit_lens_top10_heads_plan.md`: the paper's list is Action-Sequence-only (14 action verbs incl. on/do/up/down/close), not adequate for AA/ST without per-task lists + base-rate control. The head-level lens script does not exist; no job queued (an untested GPU job would break the serial queue). Next: write script, CPU checks, then queue after mtf-aa-greedyb.
+- Slides 17-18 (training/limits) wording fixed ("動く量" = change in margin between correct and other options when q2l is blocked); user judged training content out of scope for the main talk (decision on moving it to appendix pending).
