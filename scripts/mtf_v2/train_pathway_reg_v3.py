@@ -79,7 +79,11 @@ for i, e in enumerate(dataset.data_list):
 for p in model.parameters():
     p.requires_grad_(False)
 
-COND_HEADS = {c: blocked_heads(spec, H, {}, cfg["path"]) for c, spec in cfg["conditions"].items()}
+CONTROL_SETS = {}
+if cfg.get("control_sets"):  # v3h: head-level conditions need the frozen head sets
+    assert sha256_file(cfg["control_sets"]) == cfg["control_sets_sha256"], "head-set file SHA-256 mismatch"
+    CONTROL_SETS = json.load(open(cfg["control_sets"]))
+COND_HEADS = {c: blocked_heads(spec, H, CONTROL_SETS, cfg["path"]) for c, spec in cfg["conditions"].items()}
 BLOCK_CONDS = [c for c, h in COND_HEADS.items() if h]
 
 
