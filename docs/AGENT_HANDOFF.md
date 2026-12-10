@@ -453,3 +453,6 @@
 ## 2026-12-10 Logit Lens on top-10 heads: list check (Claude)
 - User asked to check the paper's temporal keyword list and queue the experiment. Verdict in `experiments/2026-12-10_logit_lens_top10_heads_plan.md`: the paper's list is Action-Sequence-only (14 action verbs incl. on/do/up/down/close), not adequate for AA/ST without per-task lists + base-rate control. The head-level lens script does not exist; no job queued (an untested GPU job would break the serial queue). Next: write script, CPU checks, then queue after mtf-aa-greedyb.
 - Slides 17-18 (training/limits) wording fixed ("動く量" = change in margin between correct and other options when q2l is blocked); user judged training content out of scope for the main talk (decision on moving it to appendix pending).
+
+## 2026-12-10 Logit Lens queued (Claude)
+- On user request inserted after the ST/OC queue: `mtf-ll-dec10` (`queues/queue_logit_lens_20261210.sh`, script `flow_logit_lens_heads.py`, CPU test passed, GPU untested; smoke inside the queue, failure does not block later queues). `mtf-aa-stage2b` restarted with busy() waiting for it. Output ~/external/mtf_v2/outputs/logit_lens_20261210/. Details/caveats in `experiments/2026-12-10_logit_lens_top10_heads_plan.md`. Next: analysis script (AA10 vs other 310 heads, paired bootstrap) after the run.

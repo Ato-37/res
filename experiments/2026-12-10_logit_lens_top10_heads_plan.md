@@ -1,5 +1,5 @@
 # Logit Lens on the frozen top-10 q2l heads: keyword-list check and plan (2026-12-10, Claude)
-Status: PLAN ONLY. No script written, nothing queued as a runnable job, no GPU run. Reason: see "Verdict".
+Status: script written and QUEUED (2026-12-10 ~16:00, user request: after the ST dev99 / OC dev1-30 queue, before AA stage 2). Not run on GPU yet; GPU smoke happens inside the queue (2 videos, abort on failure without blocking later queues).
 
 ## Paper's method (official code ~/external/map-the-flow/analysis/logit_lens_analysis.py)
 - Logit Lens on VIDEO-TOKEN hidden states per layer (not per head); share of top-1 tokens that fall in a keyword bag, per layer range.
@@ -18,3 +18,10 @@ Status: PLAN ONLY. No script written, nothing queued as a runnable job, no GPU r
 - Step B (new, exploratory, ours): per head (frozen AA10 vs 10 layer-matched random sets), take its top-attended positions (attention already extracted), apply lens to the residual at that layer, and to the head output through W_O (direct readout); report keyword share for (i) paper AS list on AS, (ii) per-task lists built from the task's own option/answer vocabulary FIXED BEFORE RUNNING; always with the base rate of the same tokens' own words and a random-heads comparison.
 - Not claimed: a negative result = "not detected by this readout", not "no temporal information". Not explanation faithfulness.
 - Needs: new script (does not exist), GPU smoke, then full. GPU queue is serial (extra: ST dev99 v2q -> OC dev1-30 -> aa stage2 -> aa greedy); this goes after greedy.
+
+## Implemented (2026-12-10)
+- `scripts/mtf_v2/flow_logit_lens_heads.py` (+ CPU test `test_flow_logit_lens_heads.py`: per-head contributions sum to o_proj output; passed). Direct readout of all 320 q2l heads (layers 15-24) at the answer-start position, one normal forward per video, no intervention.
+  Score = (mean bag logit - mean vocab logit)/std vocab logit, two bags: fixed order-word list (before, after, first, then, next, finally, begin, beginning, start, end, previous, later, earlier, second, third, last, initially, afterwards, following, until; frozen in the script) and the video's own option content words (base-rate control).
+  Evaluation cohort: AA test 134 + ST test 86 (descriptive; test was opened in earlier analyses). Comparison planned: frozen AA10 vs the other 310 heads (paired bootstrap over videos); top-20 decoded tokens of AA10 kept for description.
+- Queue: `queues/queue_logit_lens_20261210.sh`, systemd `mtf-ll-dec10`; `queue_aa_stage2_20261210.sh` busy() now also waits for it (stage2 unit restarted, was still in its wait loop). Order: mtf-st-dec10b (ST dev99 v2q, OC dev1-30) -> mtf-ll-dec10 -> mtf-aa-stage2b -> mtf-aa-greedyb.
+- Caveats: not the paper's video-token readout; word list is order words, not the paper's action verbs; untested on GPU (smoke in queue); the interpretation limits above apply.
