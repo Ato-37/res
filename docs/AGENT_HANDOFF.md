@@ -487,3 +487,4 @@
 - 2026-12-10 ~23:20: attention slide (page 14) figure now in selection rank order (results/figures/attn_rank_20261210b, commit bfe7877); subtitle and note updated.
 - 2026-12-10 ~23:30: slide 16 metric changed to answer-change rate under q2l block (49/55/30/54%); training method added to notes.
 - 2026-12-10 ~23:45: user finds layer-level blocking in training not meaningful; head-level v2 readout summarized (experiments/2026-12-10_head_level_training_readout.md). Proposed showing it on slide 16; awaiting user decision.
+- 2026-12-10 ~23:55: slide 16 now shows the head-level (v2) table. v3-scale head-level condition (C3/C4) not run; offered to write its protocol for the lab server.
