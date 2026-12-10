@@ -16,7 +16,7 @@ from head_mask import install
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True); ap.add_argument("--split", required=True); ap.add_argument("--part", choices=["dev"], default="dev")
 ap.add_argument("--tasks", default="Action Antonym,Scene Transition"); ap.add_argument("--n_per_task", type=int, default=10); ap.add_argument("--skip_n", type=int, default=0)
-ap.add_argument("--mode", choices=["gate", "loo"], required=True); ap.add_argument("--pairs", default="", help="path:task items separated by ;"); ap.add_argument("--done_from", default=""); ap.add_argument("--max_heads", type=int, default=0, help="smoke only")
+ap.add_argument("--mode", choices=["gate", "loo"], required=True); ap.add_argument("--pairs", default="", help="path:task items separated by ;"); ap.add_argument("--done_from", default=""); ap.add_argument("--heads_file", default="", help="JSON list of [layer, head]: score only these candidate heads (stage-2 re-scoring)"); ap.add_argument("--max_heads", type=int, default=0, help="smoke only")
 ap.add_argument("--model_path", default=os.path.expanduser(os.environ.get("MTF_MODEL_PATH", "~/external/models/LLaVA-NeXT-7B-Video-FT"))); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--fp32_readout", action="store_true")
 a = ap.parse_args()
 if os.path.exists(a.out): raise SystemExit(f"exists {a.out}")
@@ -76,12 +76,13 @@ def prepare(task, vid):
     c["mb"] = margin_with(c, None)
     return c
 
+CAND = {tuple(x) for x in json.load(open(a.heads_file))} if a.heads_file else set()
 pairs = [tuple(x.split(":")) for x in a.pairs.split(";") if x] or [(p, t) for p in RANGES for t in a.tasks.split(",")]
 t0 = time.time()
 for path, task in pairs:
     nv = 0
     for vid in split["tasks"][task][a.part][a.skip_n:a.skip_n + a.n_per_task]:
-        todo = [(l, h) for l in RANGES[path] for h in range(H) if (path, task, vid, l, h) not in done] if a.mode == "loo" else []
+        todo = [(l, h) for l in RANGES[path] for h in range(H) if (path, task, vid, l, h) not in done and (not CAND or (l, h) in CAND)] if a.mode == "loo" else []
         if a.max_heads: todo = todo[:a.max_heads]
         if a.mode == "loo" and not todo: continue
         c = prepare(task, vid)
