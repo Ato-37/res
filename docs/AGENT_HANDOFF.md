@@ -421,3 +421,4 @@
 - 利用者提案: 現行10個は30本の順位づけで弱い → AA を全部選抜に使い、評価を他課題で。プロトコル `experiments/2026-12-10_aa_full_selection_protocol.md`(コミット済み): 段階1の上位40候補を AA dev 31〜186本(156本)で再採点し、段階2のスコアだけで上位10(AA10')。評価は AA test + 他課題(AA10 と同プール)で AA10 と対応あり比較。AA dev 156 は AA10' の選抜に入るので AA10' の評価には使わない。
 - キュー: `queues/queue_aa_stage2_20261210.sh`(systemd mtf-aa-stage2b、mtf-extra-dec10 と mtf-st-dec10b の終了後に自動開始、見込み約3時間、出力 ~/external/mtf_v2/outputs/aa_reselect_20261210/stage2_AA_q2l.jsonl)。flow_loo.py に --heads_file を追加(既定は無効)。
 - GPU 順序: mtf-extra-dec10(AS LOO 終了待ち)→ mtf-st-dec10b(ST dev99, OC dev1-30)→ mtf-aa-stage2b。その後: 段階2の解析・AA10' 凍結 → 評価ラン(未実装)。
+- 追加(利用者指示「相互作用も踏まえて」): 段階3 貪欲法(`flow_greedy.py`、プロトコル追記済み): 段階2上位20候補・AA dev 31〜90本(60本)で、全遮断から1個ずつ集合に足す(S∪{c} を戻した効果が最大の c)。約4時間、再開可能。キュー `queues/queue_aa_greedy_20261210.sh`(systemd mtf-aa-greedyb、mtf-aa-stage2b の終了後、先にスモーク。GPU 未検証のコードなのでスモーク失敗なら実ランは中止)。GPU 順序: mtf-extra-dec10(終了、AS LOO 完了)→ mtf-st-dec10b → mtf-aa-stage2b → mtf-aa-greedyb。
