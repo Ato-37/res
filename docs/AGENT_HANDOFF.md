@@ -462,3 +462,6 @@
 - The ST dev99 v2q run was stopped at 88/99 to run the lens first; `mtf-st-dec10c` resumes it into `dev_ST_all99_v2q_part2.jsonl` (merge both parts in analysis), then OC dev1-30, then AA stage2, greedy.
 - Page cache: user asked for periodic clearing; transient timer `mtf-dropcache.timer` (10 min; recreate after reboot).
 - Logit-lens second pass queued (mtf-ll2-dec10; action-word bags, all-head ranks); output logit_lens2_20261210/.
+
+## 2026-12-10 deck check fixes (Claude)
+- User removed the limits/improvement slide and swapped 背景/例. Fixed on request: slide 17 layer numbers to 1-based (16〜25, 1〜10; note too), summary "改善は検出されなかった", slide 8 "注意の接続の42%". Rendered. Still open (reported to user, not changed): slide 10 counts vs pooled counts on 14-15; page numbers (3,2 swapped; 18 missing); summary note refers to the deleted slide's note (the "why video" Q&A was lost with it); stale appendix page references in notes.
