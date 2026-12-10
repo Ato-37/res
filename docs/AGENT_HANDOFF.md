@@ -471,3 +471,4 @@
 - 2026-12-10: page numbers in deck copy 1ZXTo... renumbered to current order (26 slides; divider = 18, unnumbered). Speaker notes that cite slide numbers are now stale.
 - 2026-12-10 ~18:5x: equal-N (147) figures built (experiments/2026-12-10_balanced_n147.md). Not applied to the deck (slides 9/12-14 still show unequal pooled N); apply only if the user asks.
 - 2026-12-10 ~19:5x: equal-N(147) figures/numbers applied to deck copy 1ZXTo... (slides 9, 12, 13, 14 + their speaker notes), on user request. The original deck 1NO7... still shows the pooled unequal-N numbers.
+- 2026-12-10 19:06 JST: all content of deck 1ZXTo... reflected into deck 12SOfG... (title now 中間発表_岡元拓天; 43 slides: main 1-17, appendix 18-42 incl. 17 older slides kept, refs 43; speaker notes updated; visual check of all pages passed). 12SOfG... is now the working deck. User asked to delete 1ZXTo...; the Drive connector cannot trash it, so the user must delete it by hand. 1NO7... was not updated.
