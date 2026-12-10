@@ -18,7 +18,7 @@ from pathway_reg_lib import (load_config, train_monitor_split, test_items, block
                              n_optimizer_steps, sha256_file, option_order, eval_orders)
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--mode", choices=["smoke", "layer_check", "train", "eval"], required=True)
+ap.add_argument("--mode", choices=["smoke", "layer_check", "train", "eval", "pathid"], required=True)
 ap.add_argument("--config", default=os.path.join(HERE, "configs/pathway_reg_v3.json"))
 ap.add_argument("--out", required=True)
 ap.add_argument("--cond", default="")
@@ -28,6 +28,8 @@ ap.add_argument("--epochs", type=int, default=0, help="override epochs (pilot on
 ap.add_argument("--adapter", default="")
 ap.add_argument("--part", choices=["monitor", "test"], default="monitor")
 ap.add_argument("--allow_test", action="store_true")
+ap.add_argument("--pathid_n", type=int, default=30, help="pathid: items per task from train+monitor (never test)")
+ap.add_argument("--pathid_win", type=int, default=4, help="pathid: layer-window size")
 ap.add_argument("--blank_video", action="store_true", help="adaptation check B: replace every frame with a black image of the same size (question/options unchanged)")
 ap.add_argument("--model_path", default=os.path.expanduser(os.environ.get("MTF_MODEL_PATH", "~/external/models/LLaVA-NeXT-7B-Video-FT")))
 a = ap.parse_args()
@@ -114,7 +116,7 @@ def prepare(task, vid, order=None):
     ntoks = ids.shape[0] + nvis - 1; last = ntoks - 1
     s, e = find_token_range(processor.tokenizer, ids, ex["question"]); question = [x + nvis - 1 for x in range(s, e)]
     assert question[0] >= ph + nvis and question[-1] < last
-    return {"task": task, "video": vid, "inputs": inputs, "letters": letters, "gt": gt, "letter_ids": [vocab[l] for l in letters],
+    return {"ph": ph, "nvis": nvis, "last": last, "question": question, "task": task, "video": vid, "inputs": inputs, "letters": letters, "gt": gt, "letter_ids": [vocab[l] for l in letters],
             "answer_text": ex["answer"][4:], "question_text": ex["question"],
             "block": precompute_attention_masks(ntoks, 1, [[last]], [question], model.dtype, model.device),
             "causal": precompute_attention_masks(ntoks, 1, [], [], model.dtype, model.device)}
@@ -283,5 +285,38 @@ elif a.mode == "eval":
     for t, v in items:
         for row in evaluate(t, v):
             emit(row)
+
+elif a.mode == "pathid":
+    # Re-identification of effective pathways (protocol: 2026-12-09_pathway_reg_v3_protocol.md, "有効経路の再特定"). Base model, no adapter,
+    # items from train+monitor only (test is never touched). For every item and (reduced) order, block ALL heads of a layer window on one of
+    # three pathways and log the answer margin: qL = last<-question, vL = last<-video, vQ = question<-video.
+    import hashlib
+    model.eval()
+    pool = train_items + monitor_items
+    items = []
+    for t in cfg["tasks"]:
+        vs = sorted([x for x in pool if x[0] == t], key=lambda x: hashlib.sha256(f"pathid-v1|{x[0]}|{x[1]}".encode()).hexdigest())
+        items += vs[: a.pathid_n]
+    if a.limit: items = items[: a.limit]
+    W = a.pathid_win; wins = [list(range(s, min(s + W, len(layers)))) for s in range(0, len(layers), W)]
+    json.dump(manifest({"n_items": len(items), "windows": wins, "paths": ["qL", "vL", "vQ"], "adapter": "none"}), open(os.path.join(a.out, "manifest.json"), "x"), indent=1)
+    allh = list(range(H))
+    for t, v in items:
+        n = n_options(t, v); ords = eval_orders(n); ords = ords if n == 2 else [ords[0], ords[2]]
+        for k, order in enumerate(ords):
+            with torch.no_grad():
+                c = prepare(t, v, order)
+                vid = list(range(c["ph"], c["ph"] + c["nvis"]))
+                pm = {"qL": precompute_attention_masks(c["causal"].shape[-1], 1, [[c["last"]]], [c["question"]], model.dtype, model.device),
+                      "vL": precompute_attention_masks(c["causal"].shape[-1], 1, [[c["last"]]], [vid], model.dtype, model.device),
+                      "vQ": precompute_attention_masks(c["causal"].shape[-1], 1, [c["question"]], [vid], model.dtype, model.device)}
+                lg, undo = last_logits(c, {}); undo(); row = {"task": t, "video": v, "order_idx": k, "order": order, "gt": c["gt"], "n_options": n, "normal": readout(lg, c), "blocked": {}}
+                for pname, m in pm.items():
+                    cc = dict(c, block=m); res = []
+                    for w in wins:
+                        lg, undo = last_logits(cc, {l: allh for l in w}); undo(); res.append(readout(lg, c))
+                    row["blocked"][pname] = res
+            emit(row)
+
 
 log.close()
