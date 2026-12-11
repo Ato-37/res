@@ -1,0 +1,22 @@
+reproduction v3h_test_base_20261210: 100.00% same OK
+reproduction v3h_test_C0_s0_20261210: 100.00% same OK
+reproduction v3h_test_C0_s1_20261210: 100.00% same OK
+base  accuracy=54.0  changed: top10 block=41.3 random10 block=1.4 layer block=49.1
+C0    accuracy=61.2  changed: top10 block=43.2 random10 block=2.2 layer block=54.9
+C3    accuracy=60.1  changed: top10 block=23.3 random10 block=1.5 layer block=43.9
+C4    accuracy=61.7  changed: top10 block=43.3 random10 block=1.6 layer block=54.6
+positive control (base: top10 block changes >=5x more answers than random10): PASS
+== primary
+accuracy C3-C4: -1.62pt 95%CI[-2.83,-0.39] p=0.01029 90%CI[-2.66,-0.58] equivalent (+-3pt)
+== secondary (Holm, 3)
+dependence top10 block C3-C4: -19.95pt 95%CI[-23.92,-15.80] p=0.00001 90%CI[-23.32,-16.49] not shown equivalent
+accuracy C3-C0: -1.12pt 95%CI[-2.31,+0.06] p=0.07095 90%CI[-2.12,-0.11] equivalent (+-3pt)
+dependence layer block C3-C4: -10.71pt 95%CI[-14.42,-6.91] p=0.00001 90%CI[-13.82,-7.60] not shown equivalent
+  Holm p dependence top10 block C3-C4: 0.00003
+  Holm p dependence layer block C3-C4: 0.00003
+  Holm p accuracy C3-C0: 0.07095
+  Action Antonym     n=134 accuracy C3-C4 -2.2 | top10-block change C3 18.3 C4 38.4
+  Action Sequence    n=164 accuracy C3-C4 -1.1 | top10-block change C3 3.4 C4 23.2
+  Moving Direction   n=108 accuracy C3-C4 -1.2 | top10-block change C3 42.6 C4 58.3
+  Object Count       n=87 accuracy C3-C4 -1.9 | top10-block change C3 51.7 C4 56.3
+  Scene Transition   n=86 accuracy C3-C4 -2.0 | top10-block change C3 16.3 C4 57.0
