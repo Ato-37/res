@@ -1,6 +1,6 @@
 # AGENT_HANDOFF — Codex / Claude 共有の現在地(必ず最初に読む)
 
-最終更新: 2026-12-10(更新した agent と日時を末尾の「更新履歴」にも追記すること)
+最終更新: 2026-12-11(更新した agent と日時を末尾の「更新履歴」にも追記すること)
 状態確認: `bash scripts/mtf_v2/handoff_check.sh`(git・実行中ジョブ・GPU・この文書の鮮度を表示)
 
 ## 1. 目的と枠組み
@@ -33,6 +33,7 @@
 - 制約: 選抜指標（通常回答側のロジット差の変化）は位置の偏りの影響を受ける。greedy探索は一意性を与えない。testの主解析は完了。
 
 ## 3. 次にやること（優先順）
+- **2026-12-11 以降の中心(利用者指示)**: ヘッドと経路・元論文を土台に、時間が必要な問題の正答率を学習なしで上げられるかを調べる。流れは `experiments/2026-12-11_research_flow_accuracy.md`、段階1の事前固定は `experiments/2026-12-11_stage1_tai_protocol.md`。やってみた結果を先生に相談する(相談1は段階1の後)。TOMATO と未使用の課題は最終評価まで使わない。以下の古い項目より優先する。
 0. `experiments/2026-12-10_video_necessity_reframe.md` に沿い、GPU追加前に時間順反転が妥当な動画と独立演技数をCPUで棚卸しする。現行ヘッドを動画固有と呼ばず、陽性対照と新規独立動画の可否を先に確認する。進行中の別目的の再選抜ジョブはこの分析で変更しない。
 1. `experiments/2026-12-09_slide_screen_only_review.md` の画面上の欠陥を、ノートで補う前提を置かずに修正する。主結果の回答一致と正答率を画面で区別する。修正後に現行デッキ全ページを描画して確認する。
 2. 本編16枚の通し練習と実機投影での可読性確認。既存の15分配分表 `docs/thesis_talk_track_20261207_15min.md` は現行40ページに未追随の可能性があり、発声は未測定。高注意量対照は事後比較として保持し、内容判断と位置偏りを分けたと主張しない。
@@ -41,6 +42,7 @@
 - 追加のヘッド・層探索を再開しない。GPUを使うときは1ジョブのみ。
 
 ## 4. 実行中ジョブ / 再開方法
+- **2026-12-11 11:50 開始**: 段階1 `mtf-stage1-tai`(dev 641本→β自動選択→test 579本、終了見込みは同日夜)。出力・ログ `~/external/mtf_v2/outputs/stage1_tai_20261211/`(queue.log)。止まったら `systemd-run --user --unit=mtf-stage1-tai -p StandardOutput=append:<queue.log> -p StandardError=append:<queue.log> bash ~/res_mtf_local/scripts/mtf_v2/run_stage1_tai.sh` で続きから(--resume 対応)。完了後に結果ログと本書を更新する。
 - **2026-12-10 Codex 読取のみ**: `handoff_check.sh` で複数のキュー待機スクリプトとGPU使用中のジョブを確認。現行のデータ増・AA再選抜系ジョブはこの方針再評価で停止・変更していない。詳細な再開手順はこの文書末尾の2026-12-10 Claude記録を優先。
 - **履歴: 2026-12-05 Claude開始: systemd user `mtf-n8-dec05.service`**（scripts/mtf_v2/queues/queue_n8_reinforce_20261205.sh）。順に ①トークン削除test220本 ②q2l速度dev156本 ③注意量対照test4セル。見込み約2時間。出力 ~/external/mtf_v2/outputs/{token_drop_acc_20261205,attention_control_20261205}/。計画: experiments/2026-12-05_token_drop_accuracy_plan.md、2026-12-05_attention_control_plan.md。途中の効果は読まない。再開は同じキューを再実行（削除と対照は完了分を飛ばす。q2l速度は最初から）。
 - **17:48 JST Codex完了**: mtf-attention-dec05.serviceは終了コード0で停止、q2l-AA134/ST86・v2q-AA134/ST86全件。新raw4件/旧参照の検証・parity最大0後に解析。独立監査一致。結果・限界はexperiments/2026-12-05_attention_control_result.md。GPUの後続ジョブは起動していない。
@@ -504,3 +506,6 @@
 - 2026-12-11 11:15: head-set evaluation done (re-selection changes little; no reason to replace AA10). Stage 0 prepared but NOT RUN. User: stop being driven by current work; first re-establish the research question. Start no GPU job until the user agrees on the question.
 - 2026-12-11: user: keep base paper + heads/pathways (deadline: thesis early Feb, results by early Jan). Flag professor-consultation points (question/claim change, success bar, scope, stop/go).
 - 2026-12-11: research flow (not approved, not run): experiments/2026-12-11_research_flow_accuracy.md — head-restricted temporal (forward-minus-reversed) steering to raise TVBench accuracy; consult the advisor with results after stages 1, 2, 3. Local TVBench has only 5 tasks (1322 q); the other 5 jsons are empty and would be the unused final test set if obtainable.
+
+## 2026-12-11 11:50 (Claude) 段階1(時間の差の注入)開始
+profile(dev 50本、ラベル不使用)で τ̂ は層16が最大 → L_src=16 を正答率を見る前に固定。スモーク5本通過(β=0で出力不変)。本実行はキューで起動(commit 3706097)。
