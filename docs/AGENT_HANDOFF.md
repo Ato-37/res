@@ -1,6 +1,6 @@
 # AGENT_HANDOFF — Codex / Claude 共有の現在地(必ず最初に読む)
 
-最終更新: 2026-12-11(更新した agent と日時を末尾の「更新履歴」にも追記すること)
+最終更新: 2026-12-12(更新した agent と日時を末尾の「更新履歴」にも追記すること)
 状態確認: `bash scripts/mtf_v2/handoff_check.sh`(git・実行中ジョブ・GPU・この文書の鮮度を表示)
 
 ## 1. 目的と枠組み
@@ -42,7 +42,7 @@
 - 追加のヘッド・層探索を再開しない。GPUを使うときは1ジョブのみ。
 
 ## 4. 実行中ジョブ / 再開方法
-- **2026-12-11 11:50 開始**: 段階1 `mtf-stage1-tai`(dev 641本→β自動選択→test 579本、終了見込みは同日夜)。出力・ログ `~/external/mtf_v2/outputs/stage1_tai_20261211/`(queue.log)。止まったら `systemd-run --user --unit=mtf-stage1-tai -p StandardOutput=append:<queue.log> -p StandardError=append:<queue.log> bash ~/res_mtf_local/scripts/mtf_v2/run_stage1_tai.sh` で続きから(--resume 対応)。完了後に結果ログと本書を更新する。
+- 段階1 `mtf-stage1-tai` は 2026-12-12 01:45 に完了。実行中ジョブなし。段階2は未着手(事前固定が先)。
 - **2026-12-10 Codex 読取のみ**: `handoff_check.sh` で複数のキュー待機スクリプトとGPU使用中のジョブを確認。現行のデータ増・AA再選抜系ジョブはこの方針再評価で停止・変更していない。詳細な再開手順はこの文書末尾の2026-12-10 Claude記録を優先。
 - **履歴: 2026-12-05 Claude開始: systemd user `mtf-n8-dec05.service`**（scripts/mtf_v2/queues/queue_n8_reinforce_20261205.sh）。順に ①トークン削除test220本 ②q2l速度dev156本 ③注意量対照test4セル。見込み約2時間。出力 ~/external/mtf_v2/outputs/{token_drop_acc_20261205,attention_control_20261205}/。計画: experiments/2026-12-05_token_drop_accuracy_plan.md、2026-12-05_attention_control_plan.md。途中の効果は読まない。再開は同じキューを再実行（削除と対照は完了分を飛ばす。q2l速度は最初から）。
 - **17:48 JST Codex完了**: mtf-attention-dec05.serviceは終了コード0で停止、q2l-AA134/ST86・v2q-AA134/ST86全件。新raw4件/旧参照の検証・parity最大0後に解析。独立監査一致。結果・限界はexperiments/2026-12-05_attention_control_result.md。GPUの後続ジョブは起動していない。
@@ -515,3 +515,6 @@ dev 641本: 51.2→56.4%(β1.0、+5.2 [3.0,7.5])。β=1.0 を事前規則で選�
 
 ## 2026-12-11 22:45頃 (Claude) 利用者指示で停止
 段階1 test は 533/579 本まで保存して停止(定期報告ジョブも削除)。test の集計は見ていない。再開は利用者の指示があってから、第4節の systemd-run で(--resume、残り46本・約20分)。flow_tai.py を変えると resume の meta 照合で止まるので変えない。
+
+## 2026-12-12 01:50 (Claude) 段階1 test 完了
+test 579本: 53.8→57.4%(+3.6 [1.25,6.0])、ランダム向きは52.3、注入−ランダム +5.1 [2.8,7.5]。主に AS と AA。段階2の条件を満たした。先生への相談1の時点。experiments/2026-12-11_stage1_tai_result.md。
