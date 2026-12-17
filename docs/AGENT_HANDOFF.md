@@ -1,6 +1,6 @@
 # AGENT_HANDOFF — Codex / Claude 共有の現在地(必ず最初に読む)
 
-最終更新: 2026-12-12(更新した agent と日時を末尾の「更新履歴」にも追記すること)
+最終更新: 2026-12-17(更新した agent と日時を末尾の「更新履歴」にも追記すること)
 状態確認: `bash scripts/mtf_v2/handoff_check.sh`(git・実行中ジョブ・GPU・この文書の鮮度を表示)
 
 ## 1. 目的と枠組み
@@ -518,3 +518,6 @@ dev 641本: 51.2→56.4%(β1.0、+5.2 [3.0,7.5])。β=1.0 を事前規則で選�
 
 ## 2026-12-12 01:50 (Claude) 段階1 test 完了
 test 579本: 53.8→57.4%(+3.6 [1.25,6.0])、ランダム向きは52.3、注入−ランダム +5.1 [2.8,7.5]。主に AS と AA。段階2の条件を満たした。先生への相談1の時点。experiments/2026-12-11_stage1_tai_result.md。
+
+## 2026-12-17 14:52 (Claude) 段階2開始
+利用者許可(データが足りるなら入ってよい)。dev+test 1220本で C/D10/D100 vs 同数ランダム(Holm3)。ヘッド集合は正答率を見る前に固定(results/stage2_head_sets_20261217.json)。実行 `mtf-stage2-heads`(約17時間、出力 ~/external/mtf_v2/outputs/stage2_heads_20261217/、再開は scripts/mtf_v2/run_stage2_heads.sh を systemd-run、--resume)。両方終わるまで解析しない。experiments/2026-12-17_stage2_heads_protocol.md。
