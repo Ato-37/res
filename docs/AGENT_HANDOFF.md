@@ -524,3 +524,6 @@ test 579本: 53.8→57.4%(+3.6 [1.25,6.0])、ランダム向きは52.3、注入�
 
 ## 2026-12-18 09:55 (Claude) 段階2 完了
 1220本(dev641+test579): C−E_C +4.41 [3.18,5.68]、D10−E_D10 +2.58、D100−E_D100 +4.45(Holm p<0.001)。ランダムなヘッドはほぼ変化なし。test のみでも C +2.72 [0.95,4.58]。課題は AA/AS/ST で上がり MD/OC は変化なし。足す量を揃えた対照は未実施(強い主張は保留)。実行ジョブなし。experiments/2026-12-17_stage2_heads_result.md、results/stage2_heads_summary_20261217.json。次: 大きさを揃えた対照・段階3前に相談2。
+
+## 2026-12-18 11:00 (Claude) 段階2b 開始
+利用者許可。C への向き/別動画/大きさ揃え対照と D90。事前固定 experiments/2026-12-18_stage2b_controls_protocol.md、集合 results/stage2b_head_sets_20261218.json。スモーク10本で段階2の C と一致(28順、差0)。実行 `mtf-stage2b-ctrl`(約16時間、出力 ~/external/mtf_v2/outputs/stage2b_ctrl_20261218/、再開は scripts/mtf_v2/run_stage2b_ctrl.sh を systemd-run、--resume)。両方終わるまで解析しない。
