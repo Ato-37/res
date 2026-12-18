@@ -1,6 +1,6 @@
 # AGENT_HANDOFF — Codex / Claude 共有の現在地(必ず最初に読む)
 
-最終更新: 2026-12-17(更新した agent と日時を末尾の「更新履歴」にも追記すること)
+最終更新: 2026-12-18(更新した agent と日時を末尾の「更新履歴」にも追記すること)
 状態確認: `bash scripts/mtf_v2/handoff_check.sh`(git・実行中ジョブ・GPU・この文書の鮮度を表示)
 
 ## 1. 目的と枠組み
@@ -521,3 +521,6 @@ test 579本: 53.8→57.4%(+3.6 [1.25,6.0])、ランダム向きは52.3、注入�
 
 ## 2026-12-17 14:52 (Claude) 段階2開始
 利用者許可(データが足りるなら入ってよい)。dev+test 1220本で C/D10/D100 vs 同数ランダム(Holm3)。ヘッド集合は正答率を見る前に固定(results/stage2_head_sets_20261217.json)。実行 `mtf-stage2-heads`(約17時間、出力 ~/external/mtf_v2/outputs/stage2_heads_20261217/、再開は scripts/mtf_v2/run_stage2_heads.sh を systemd-run、--resume)。両方終わるまで解析しない。experiments/2026-12-17_stage2_heads_protocol.md。
+
+## 2026-12-18 09:55 (Claude) 段階2 完了
+1220本(dev641+test579): C−E_C +4.41 [3.18,5.68]、D10−E_D10 +2.58、D100−E_D100 +4.45(Holm p<0.001)。ランダムなヘッドはほぼ変化なし。test のみでも C +2.72 [0.95,4.58]。課題は AA/AS/ST で上がり MD/OC は変化なし。足す量を揃えた対照は未実施(強い主張は保留)。実行ジョブなし。experiments/2026-12-17_stage2_heads_result.md、results/stage2_heads_summary_20261217.json。次: 大きさを揃えた対照・段階3前に相談2。
