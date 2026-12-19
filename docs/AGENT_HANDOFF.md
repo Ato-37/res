@@ -531,3 +531,6 @@ test 579本: 53.8→57.4%(+3.6 [1.25,6.0])、ランダム向きは52.3、注入�
 ## 2026-12-19 17:50 段階2b 完了(JST)
 - 結果: `experiments/2026-12-19_stage2b_controls_result.md`、`results/stage2b_controls_summary_20261219.json`。主4比較すべて Holm 後 p<0.05(C−C_dir +4.43、C−C_vid +5.29、C−E_norm +4.41、D90−E_D90 +1.52)。C は段階2と全順一致。
 - 次: 相談2(教授)→ 段階3(C、β=1.0、未使用データ=TOMATO、アダプタ要)。実行中のジョブなし。
+
+## 2026-12-19 18:30 段階3の準備(TOMATOアダプタ+スモーク通過)
+- flow_heads_tomato.py、log: experiments/2026-12-19_stage3_tomato_adapter_smoke.md。本番は未実行。次: 事前登録(人数・主解析)。
