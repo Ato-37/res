@@ -527,3 +527,7 @@ test 579本: 53.8→57.4%(+3.6 [1.25,6.0])、ランダム向きは52.3、注入�
 
 ## 2026-12-18 11:00 (Claude) 段階2b 開始
 利用者許可。C への向き/別動画/大きさ揃え対照と D90。事前固定 experiments/2026-12-18_stage2b_controls_protocol.md、集合 results/stage2b_head_sets_20261218.json。スモーク10本で段階2の C と一致(28順、差0)。実行 `mtf-stage2b-ctrl`(約16時間、出力 ~/external/mtf_v2/outputs/stage2b_ctrl_20261218/、再開は scripts/mtf_v2/run_stage2b_ctrl.sh を systemd-run、--resume)。両方終わるまで解析しない。
+
+## 2026-12-19 17:50 段階2b 完了(JST)
+- 結果: `experiments/2026-12-19_stage2b_controls_result.md`、`results/stage2b_controls_summary_20261219.json`。主4比較すべて Holm 後 p<0.05(C−C_dir +4.43、C−C_vid +5.29、C−E_norm +4.41、D90−E_D90 +1.52)。C は段階2と全順一致。
+- 次: 相談2(教授)→ 段階3(C、β=1.0、未使用データ=TOMATO、アダプタ要)。実行中のジョブなし。
