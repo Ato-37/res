@@ -540,3 +540,7 @@ test 579本: 53.8→57.4%(+3.6 [1.25,6.0])、ランダム向きは52.3、注入�
 
 ## 2026-12-20 12:30 層分け注入 完了
 - experiments/2026-12-20_layer_split_result.md。G1 +1.3, G2 +3.3, G3 +3.5(単独、Holm後すべて有意)。C−L1 +0.2(不要)、C−L2 +1.4、C−L3 +2.1。効果は層17〜20に集中。ジョブなし。次: 同層ランダムヘッド対照。
+
+## 2026-12-21 03:00 勾配探索をキューに投入(学習は不可: 学習機は利用不可)
+- experiments/2026-12-21_grad_search_protocol.md(事前固定)。run_stage6_gradsearch.sh が stage5 の終了を待ち、スモーク→検証(ゲート)→探索→評価を実行。unit: mtf-stage6、出力 ~/external/mtf_v2/outputs/stage6_gradsearch_20261221。
+- 有効経路セパレートは利用者が「失敗」と判断、後日報告(こちらでは再実験しない)。再学習(蒸留)は学習機が使えるまで保留(計画: experiments/2026-12-21_grad_head_search_plan.md)。
