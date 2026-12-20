@@ -1,5 +1,5 @@
 """Stage 3 adapter (TOMATO, eval only; copy of flow_heads.py eval path). Options 3-7 (letters A-G); n cyclic shifts of option order.
-Cohort file: JSON list of [task_type, key]. --only restricts the injected sets (base is always run). Original docstring: Stage 2: head-restricted injection of the order-dependent part of attention output. Protocol: experiments/2026-12-17_stage2_heads_protocol.md.
+Cohort file: JSON list of [task_type, ordinal within task] (ordinal = position in that task json; unique even when a video key repeats). --only restricts the injected sets (base is always run). Original docstring: Stage 2: head-restricted injection of the order-dependent part of attention output. Protocol: experiments/2026-12-17_stage2_heads_protocol.md.
 z_l = input of o_proj at the last position (32 heads x 128). For a head set S: z_l[h] += beta * (z_fwd_l[h] - z_rev_l[h]) for (l,h) in S, applied in the
 normal forward pass; z_fwd/z_rev come from clean forward passes with the original / frame-reversed input (8 frames).
 Modes: profile (label-free: per-head ||dc||/||h|| over 50 dev videos -> frozen head sets JSON) | eval (all option orders; base + each head set).
@@ -31,7 +31,9 @@ _h = next(m for n, m in model.named_modules() if n.endswith("lm_head")); assert 
 _h.forward = lambda x, _w=_h.weight: F.linear(x.float(), _w.float())
 layers = model.language_model.model.layers; L = len(layers); vocab = processor.tokenizer.get_vocab()
 NH, HD = 32, 128; assert layers[0].self_attn.o_proj.in_features == NH * HD
-IDX = {(ds.data_list[i]["task_type"], ds.data_list[i]["data"]["key"]): i for i in range(len(ds.data_list))}
+IDX = {}; _cnt = {}
+for i in range(len(ds.data_list)):  # (task_type, ordinal within task): robust to duplicated video keys (several questions per video)
+    t_ = ds.data_list[i]["task_type"]; IDX[(t_, _cnt.get(t_, 0))] = i; _cnt[t_] = _cnt.get(t_, 0) + 1
 
 def examples(task, vid, orders_wanted=None):
     i = IDX[(task, vid)]; data = ds.data_list[i]["data"]; orig = data["options"]; ans = data["answer"]; frames = None
