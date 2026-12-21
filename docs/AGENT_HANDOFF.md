@@ -552,3 +552,5 @@ test 579本: 53.8→57.4%(+3.6 [1.25,6.0])、ランダム向きは52.3、注入�
 ## 2026-12-21 12:50 勾配探索 完了 → TOMATO の条件 X=G30 に確定
 - experiments/2026-12-21_grad_search_result.md。G30−C +1.22 [0.33,2.20] Holm 0.026、G30−RG30 +6.77、G10−C +0.33(n.s.)。集合 results/stage6_sets_grad_20261221.json(SHA 4756f86b…)。
 - 次: TOMATO(全1484問、約22h)を事前登録どおり実行。X_dir の対照をアダプタに追加後、スモーク→本実行。
+
+- 2026-12-21 Claude: 卒論本文を熊本大学テンプレート(kupaper, \senior)で thesis/main.tex に執筆(TVBench 上の実施済み実験: 層注入、ヘッド注入、対照、択数別、層分解、同層ランダム、logit lens、勾配探索。TOMATO・結論・謝辞・氏名・日付は未記入)。図は scripts/thesis/make_figs.py(results/*.json から)。ビルド: テンプレートの kupaper.cls, jtygm.sty を同じ場所に置き platex→pbibtex→platex×2→dvipdfmx(~/external/thesis_build)。docs/thesis_draft_ja.md は旧下書き。
