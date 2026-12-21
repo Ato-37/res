@@ -556,3 +556,5 @@ test 579本: 53.8→57.4%(+3.6 [1.25,6.0])、ランダム向きは52.3、注入�
 - 2026-12-21 Claude: 卒論本文を熊本大学テンプレート(kupaper, \senior)で thesis/main.tex に執筆(TVBench 上の実施済み実験: 層注入、ヘッド注入、対照、択数別、層分解、同層ランダム、logit lens、勾配探索。TOMATO・結論・謝辞・氏名・日付は未記入)。図は scripts/thesis/make_figs.py(results/*.json から)。ビルド: テンプレートの kupaper.cls, jtygm.sty を同じ場所に置き platex→pbibtex→platex×2→dvipdfmx(~/external/thesis_build)。docs/thesis_draft_ja.md は旧下書き。
 
 - 2026-12-21 21:55 Claude: ユーザー指示で TOMATO 段階3(mtf-tomato)を一時中断。約543行(メタ+約542問)まで完了、精度は未閲覧。再開: `systemctl --user reset-failed mtf-tomato 2>/dev/null; O=~/external/mtf_v2/outputs/stage3_tomato_20261221; systemd-run --user --unit=mtf-tomato -p WorkingDirectory=$HOME/res_mtf_local -p StandardOutput=append:$O/queue.log -p StandardError=append:$O/queue.log bash $HOME/res_mtf_local/scripts/mtf_v2/run_stage3_tomato.sh`(自動で --resume)。進捗報告の cron は削除、ページキャッシュ解放済み。
+
+- 2026-12-22 Claude: 利用者指示「TOMATO が終わったら、G30 の各ヘッドの貢献度と序列を確認」。計画 `experiments/2026-12-22_g30_head_contribution_plan.md`(未実行、TOMATO 完了後・GPU は1ジョブのみ)。
