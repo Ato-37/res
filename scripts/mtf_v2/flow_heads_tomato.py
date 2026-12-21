@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from pathway_reg_orders import eval_orders
 
 ap = argparse.ArgumentParser(); ap.add_argument("--mode", choices=["eval"], default="eval"); ap.add_argument("--out", required=True)
-ap.add_argument("--cohort", required=True); ap.add_argument("--only", default="C"); ap.add_argument("--n", type=int, default=0)
+ap.add_argument("--cohort", required=True); ap.add_argument("--only", default="C"); ap.add_argument("--ctrl_meta", default=""); ap.add_argument("--ctrl_set", default=""); ap.add_argument("--n", type=int, default=0)
 ap.add_argument("--sets", default=""); ap.add_argument("--beta", type=float, default=1.0); ap.add_argument("--resume", action="store_true")
 ap.add_argument("--split", default=os.path.join(HERE, "tvbench_split_v1.json"))
 ap.add_argument("--model_path", default=os.path.expanduser(os.environ.get("MTF_MODEL_PATH", "~/external/models/LLaVA-NeXT-7B-Video-FT")))
@@ -76,7 +76,10 @@ drop = lambda: subprocess.run([sys.executable, os.path.expanduser("~/external/mt
 
 S = json.load(open(a.sets))["sets"]; names = a.only.split(","); S = {k: S[k] for k in names}
 cohort = [tuple(x) for x in json.load(open(a.cohort))]; cohort = cohort[:a.n] if a.n else cohort
-meta.update({"beta": a.beta, "sets_sha256": sha(a.sets), "sets": names, "cohort": [list(x) for x in cohort]})
+meta.update({"ctrl_meta": a.ctrl_meta, "ctrl_set": a.ctrl_set, "beta": a.beta, "sets_sha256": sha(a.sets), "sets": names, "cohort": [list(x) for x in cohort]})
+ctrl_flag = {}
+if a.ctrl_meta:
+    for m_ in json.load(open(a.ctrl_meta)): ctrl_flag[(m_["task"], m_["ordinal"])] = m_["null_control"]
 masks = {}
 for k, hs in S.items():
     m = {}
@@ -110,6 +113,15 @@ for i, (task, vid) in enumerate(cohort):
             return {"pred": int(lp.argmax()), "m": float(lp[g] - torch.cat([lp[:g], lp[g + 1:]]).max())}
         row = {"order": k, "gold": g, "n_options": len(letters), "base": read(base_logits)}
         for name in names: row[name] = read(forward(x, inject={l: a.beta * m * delta[l] for l, m in masks[name].items()})[0])
+        if a.ctrl_set and ctrl_flag.get((task, vid)):  # null control: random direction, per-head norm = |Delta slice|, seeded per (question, order)
+            gen = torch.Generator(device=model.device).manual_seed(int(hashlib.sha256(f"{task}|{vid}|{k}|dir".encode()).hexdigest()[:12], 16)); inj = {}
+            for l, m in masks[a.ctrl_set].items():
+                v = torch.zeros(NH * HD, device=model.device)
+                for h in range(NH):
+                    if m[h * HD] > 0:
+                        dn = delta[l][h * HD:(h + 1) * HD].norm(); r = torch.randn(HD, generator=gen, device=model.device); v[h * HD:(h + 1) * HD] = r * (dn / r.norm())
+                inj[l] = a.beta * v
+            row["X_dir"] = read(forward(x, inject=inj)[0])
         if i == 0 and k == 0:  # no-op check: zero injection leaves logits unchanged; real injection changes them
             assert torch.allclose(forward(x, inject={l: 0 * m * delta[l] for l, m in masks[names[0]].items()})[0], base_logits, atol=1e-4)
             print("max logit change by injection:", float((forward(x, inject={l: a.beta * m * delta[l] for l, m in masks[names[0]].items()})[0] - base_logits).abs().max()), flush=True)
