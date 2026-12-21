@@ -1,0 +1,40 @@
+\documentclass{kupaper}
+\usepackage{jtygm}
+\usepackage[dvipdfmx]{graphicx}
+\usepackage{bmpsize}
+\usepackage{here}
+\usepackage{comment}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage[dvipdfmx,colorlinks=false]{hyperref}
+\usepackage{titlesec}
+\usepackage{wrapfig}
+\usepackage{enumerate}
+
+\begin{document}
+
+% 氏名・日付は要確認(仮の値)。日付は発表会の最終日、令和何年何月何日。
+\Title{動画言語モデルにおける順逆の差の推論時注入による時間理解の改善と，その作用箇所の分析}
+\Author{【氏名】}
+\Date{9}{2}{1}
+
+\title{Improving Temporal Understanding in Video-LLMs by Inference-Time Injection of Forward--Reverse Differences, and Analysis of Where It Acts}
+\author{【Name】}
+\endate{February}{1}{2027}
+
+\senior % 卒業論文: 英語概要は書かない
+
+\Maketitle
+
+\begin{Abstract}
+動画言語モデルは，出来事の順序や動きの向きを問う問題で，時間の理解が弱いことが知られている．本研究は，再学習なしに，推論時に内部状態へ手を加えることで，この弱さを改善できるかを調べた．動画を順と逆に流した内部状態の差を，選んだアテンションヘッドへ足し戻す方法を LLaVA-NeXT-Video-7B に適用し，TVBench の2択課題で，介入なしの 60.6\% を 66.5\%（+5.9 点，95\%区間 [4.3, 7.5]）に上げた．ランダムな向き，別動画の差，同じ層のランダムなヘッドでは再現せず，効果は層17〜20の選んだヘッドに局在していた．一方，4択課題では改善を確認できなかった．勾配による見積もりで全1024ヘッドから選んだ30ヘッドは，従来の10ヘッドを約1.2点上回った（探索的）．未使用の TOMATO での確認結果は，【実行中のため未記入】．
+\end{Abstract}
+
+\begin{abstract}
+\end{abstract}
+
+\pagenumbering{roman}
+\setcounter{page}{1}
+\tableofcontents
+
+\pagenumbering{arabic}
