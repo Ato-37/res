@@ -23,7 +23,7 @@ body=[];i=0;inul=False
 def closeul():
     global inul
     if inul: body.append(r'\end{itemize}'); inul=False
-skip=False
+skip=False;first=False
 while i<len(L):
     l=L[i]
     if l.startswith('# ') or l.startswith('題目案') or l.startswith('想定読者'): i+=1; continue
@@ -42,7 +42,9 @@ while i<len(L):
         if lv==2:
             if t.startswith('参考文献') or t.startswith('付録'): skip=True
             else: skip=False
-            if not skip: body.append(r'\chapter{'+esc(re.sub(r'^\d+ ','',t))+'}')
+            if not skip:
+                body.append(r'\chapter{'+esc(re.sub(r'^\d+ ','',t))+'}')
+                if not first: body.append(r'\pagenumbering{arabic}'); first=True
         elif not skip:
             body.append((r'\section{' if lv==3 else r'\subsection{')+esc(re.sub(r'^\d+(\.\d+)* ','',t))+'}')
     elif skip: pass
