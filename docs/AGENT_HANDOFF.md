@@ -562,3 +562,5 @@ test 579本: 53.8→57.4%(+3.6 [1.25,6.0])、ランダム向きは52.3、注入�
 - 2026-12-22 10:30 Claude: **TOMATO 段階3 完了**(1484/1484、除外0、解析は完走後1回)。X(G30)−A = +0.88 点 [0.28, 1.51]、クラスタ符号反転 p=0.0042。区間が (−2,+2) に収まる(小さい効果)。空の対照 −0.19 [−0.53, +0.15] 良好、A=28.45% は偶然 19.9% 超、回答変化 8.6%。結果 `experiments/2026-12-22_stage3_tomato_result.md`、集計 `results/stage3_tomato_summary_20261222.json`。mtf-tomato 終了、実行中ジョブなし。次: G30 ヘッド貢献度(計画 2026-12-22_g30_head_contribution_plan.md)。
 
 - 2026-12-22 TOMATO 選択肢数別(探索的): experiments/2026-12-22_stage3_tomato_result.md 追記、results/tomato_by_noptions_20261222.json。n=4/5/6 で X−A=+0.7/+0.9/+0.5(同程度)、n=3 のみ +6.5(56問)。『選択肢が多いせい』は支持されない。
+
+- 2026-12-22 先行研究の評価形式を確認: experiments/2026-12-22_prior_work_option_format_check.md(ヘッド加算介入は2択のみ確認。要約由来の項目あり)。
