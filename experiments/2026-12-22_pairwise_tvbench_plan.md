@@ -10,3 +10,7 @@
 - 限界: 誤答1つの抽出に依存(1回)。2択化後の A は元の4択の A と直接比較できない。探索的な追加実験。MD は介入なしで答え文字に偏りあり(2択化で A/B の2順平均により位置の偏りは相殺される)。
 ## 実行
 run_pairwise_tvbench.sh(--resume 可)。作業量: 379本×2順、スモークで約30秒/動画(見積もり)→約3.2時間。
+## 実行記録
+- スモーク(21本、同じ構成。中断。精度は見ていない): 2択・2順・誤答記録を確認。
+- 本走: systemd unit mtf-pairwise2、2026-12-22 21:18 JST 開始(最初の mtf-pairwise は作業ディレクトリ誤りで即失敗)。再開コマンド: systemd-run --user --unit=mtf-pairwise3 --collect --working-directory=/home/ato121/res_mtf_local bash /home/ato121/res_mtf_local/scripts/mtf_v2/run_pairwise_tvbench.sh
+- 解析: scripts/mtf_v2/analyze_pairwise_tvbench.py(合成データで動作のみ確認)。完走後に1回だけ。

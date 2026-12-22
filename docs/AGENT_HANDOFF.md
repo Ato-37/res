@@ -566,3 +566,5 @@ test 579本: 53.8→57.4%(+3.6 [1.25,6.0])、ランダム向きは52.3、注入�
 - 2026-12-22 先行研究の評価形式を確認: experiments/2026-12-22_prior_work_option_format_check.md(ヘッド加算介入は2択のみ確認。要約由来の項目あり)。
 
 - 2026-12-22 TVBench 4択の入れ替わり集計(CPU): experiments/2026-12-22_tvbench_4option_transitions.md。MDは答え文字に強い偏り(Aをほぼ選ばない)、4択は ×→○:○→× が約1.2〜1.4倍で2択(約3.6倍)より弱い。次は4択の2択化(GPU、TVBench)。
+
+- 2026-12-22 21:18 TVBench 4択の2択化(MD+OC 379本)実行中: plan experiments/2026-12-22_pairwise_tvbench_plan.md、出力 ~/external/mtf_v2/outputs/pairwise_tvbench_20261222/run.jsonl、unit mtf-pairwise2(約3.2h)。完走後に scripts/mtf_v2/analyze_pairwise_tvbench.py を1回だけ。それまで精度は見ない。
