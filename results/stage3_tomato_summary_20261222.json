@@ -1,0 +1,184 @@
+{
+ "meta": {
+  "requested": 1484,
+  "effective": 1484,
+  "duplicates": 0,
+  "failed": 0,
+  "missing": 0,
+  "excluded_fraction": 0.0,
+  "n_orders": 7702
+ },
+ "accuracy_A": {
+  "est": 28.445000641766143,
+  "ci95": [
+   26.563309291542183,
+   30.3840429974258
+  ],
+  "p_signflip": 4.999750012499375e-05,
+  "n_questions": 1484,
+  "n_clusters": 683
+ },
+ "accuracy_X": {
+  "est": 29.328231292517,
+  "ci95": [
+   27.36678729330191,
+   31.33025541011791
+  ],
+  "p_signflip": 4.999750012499375e-05,
+  "n_questions": 1484,
+  "n_clusters": 683
+ },
+ "chance_mean_pct": 19.90694390963933,
+ "primary_X_minus_A": {
+  "est": 0.8832306507508663,
+  "ci95": [
+   0.2818398960524253,
+   1.5076111271950778
+  ],
+  "p_signflip": 0.004249787510624469,
+  "n_questions": 1484,
+  "n_clusters": 683,
+  "equivalent_within_delta": true,
+  "ci_excludes_zero_positive": true
+ },
+ "check_baseline_above_chance": true,
+ "changed_pct": 8.58779360800924,
+ "check_changed_ge_5pct": true,
+ "null_control_Xdir_minus_A": {
+  "est": -0.18737672583826434,
+  "ci95": [
+   -0.5301679962328958,
+   0.1496528675108752
+  ],
+  "p_signflip": 0.29468526573671316,
+  "n_questions": 507,
+  "n_clusters": 228,
+  "within_delta": true
+ },
+ "orders_up_down": {
+  "wrong_to_right": 198,
+  "right_to_wrong": 139
+ },
+ "by_task": {
+  "Count": {
+   "est": -0.14840182648401823,
+   "ci95": [
+    -1.3267980867022628,
+    0.972679721885565
+   ],
+   "p_signflip": 0.8247087645617719,
+   "n_questions": 292,
+   "n_clusters": 191
+  },
+  "Direction": {
+   "est": 2.0075623301429752,
+   "ci95": [
+    0.8581622394564958,
+    3.1579012297583335
+   ],
+   "p_signflip": 0.0007499625018749063,
+   "n_questions": 403,
+   "n_clusters": 222
+  },
+  "Rotation": {
+   "est": -0.6993006993006993,
+   "ci95": [
+    -1.7182264819587627,
+    0.3039513677811551
+   ],
+   "p_signflip": 0.23643817809109544,
+   "n_questions": 286,
+   "n_clusters": 119
+  },
+  "ShapeTrend": {
+   "est": 2.4663677130044843,
+   "ci95": [
+    0.25875190258751884,
+    4.909090909090909
+   ],
+   "p_signflip": 0.041647917604119795,
+   "n_questions": 223,
+   "n_clusters": 85
+  },
+  "VelocityFrequency": {
+   "est": 0.09523809523809527,
+   "ci95": [
+    -1.482303664339396,
+    1.639355279393618
+   ],
+   "p_signflip": 0.9409029548522574,
+   "n_questions": 210,
+   "n_clusters": 96
+  },
+  "VisualCues": {
+   "est": 2.5,
+   "ci95": [
+    0.0,
+    5.508474576271187
+   ],
+   "p_signflip": 0.1488425578721064,
+   "n_questions": 70,
+   "n_clusters": 70
+  }
+ },
+ "by_n_options": {
+  "3": {
+   "est": 6.547619047619047,
+   "ci95": [
+    0.9523809523809522,
+    12.5
+   ],
+   "p_signflip": 0.06059697015149242,
+   "n_questions": 56,
+   "n_clusters": 31
+  },
+  "4": {
+   "est": 0.6944444444444444,
+   "ci95": [
+    -0.8036434331797234,
+    2.1784232365145226
+   ],
+   "p_signflip": 0.43412829358532073,
+   "n_questions": 252,
+   "n_clusters": 157
+  },
+  "5": {
+   "est": 0.9276437847866419,
+   "ci95": [
+    -0.20793830479694356,
+    2.14049554170283
+   ],
+   "p_signflip": 0.1454927253637318,
+   "n_questions": 539,
+   "n_clusters": 227
+  },
+  "6": {
+   "est": 0.4511677282377919,
+   "ci95": [
+    -0.2525252525252525,
+    1.140229795287283
+   ],
+   "p_signflip": 0.23333833308334584,
+   "n_questions": 628,
+   "n_clusters": 345
+  },
+  "7": {
+   "est": -1.5873015873015872,
+   "ci95": [
+    -5.357142857142857,
+    0.0
+   ],
+   "p_signflip": 1.0,
+   "n_questions": 9,
+   "n_clusters": 9
+  }
+ },
+ "by_task_baseline": {
+  "Count": 30.844748858447485,
+  "Direction": 23.612194257355547,
+  "Rotation": 30.909090909090914,
+  "ShapeTrend": 28.565022421524667,
+  "VelocityFrequency": 28.833333333333332,
+  "VisualCues": 34.64285714285714
+ }
+}
