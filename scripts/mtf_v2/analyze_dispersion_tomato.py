@@ -36,6 +36,7 @@ out['secondary'] = {'shift_vs_rel_dnorm': corr(R, lambda r: r['rel'], lambda r: 
 out['strata'] = {}
 for name, sel in [('Direction', lambda r: r['task'] == 'Direction'), ('ShapeTrend', lambda r: r['task'] == 'ShapeTrend'), ('n5', lambda r: r['n_options'] == 5), ('n6', lambda r: r['n_options'] == 6)]:
     rs = [r for r in R if sel(r)]
+    if len(rs) < 5: continue
     out['strata'][name] = dict(n=len(rs), mean_shift=float(np.mean([r['actual_shift'] for r in rs])), median_rel_dnorm=float(np.median([r['rel'] for r in rs])), median_cos=float(np.median([r['cos'] for r in rs])),
                               median_absd=float(np.median([r['absd'] for r in rs])), rho_shift_vs_d=corr(rs, lambda r: r['d'], lambda r: r['actual_shift'])['rho'], rho_shift_vs_firstorder=corr(rs, lambda r: r['first_order'], lambda r: r['actual_shift'])['rho'])
 json.dump(out, open(a.out, 'x'), ensure_ascii=False, indent=1)
