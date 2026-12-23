@@ -572,3 +572,5 @@ test 579本: 53.8→57.4%(+3.6 [1.25,6.0])、ランダム向きは52.3、注入�
 - 2026-12-23 00:00 TVBench 4択の2択化 完走・解析済み: experiments/2026-12-23_pairwise_tvbench_result.md。G30−A=−0.13 [−2.77,+2.51](MD/OC、379本)。2択にしても効かない→形式(択数)説明は不支持、課題の性質が候補(未検証)。事前登録の読みは『不確定』。次: G30 各ヘッドの貢献度(GPU空き)、卒論に反映。
 
 - 2026-12-23 TOMATO 課題×択数の再集計(探索的): 同じ課題内で択数が増えるほど効果が小さい(Direction n3 +6.1→n5 +2.4→n6 +1.4→n7 −1.6、ShapeTrend n3 +7.4→n5 +4.7→n6 +0.1)、Rotation/VelocityFrequency/Count は0付近。先のMD/OC 2択化の『形式ではない』は撤回。TOMATO Direction+ShapeTrend n>=5 の570問を2択化して実行中: plan experiments/2026-12-23_tomato_pairwise_plan.md、unit mtf-tomatopw、出力 ~/external/mtf_v2/outputs/tomato_pairwise_20261223/run.jsonl(約3.5h)。完走まで精度を見ない。
+
+- 2026-12-23 追加実験を連鎖: mtf-tomatopw(TOMATO 2択化)完走後に mtf-dispersion が自動で開始(スモーク2問→168問、plan experiments/2026-12-23_option_dispersion_plan.md、出力 ~/external/mtf_v2/outputs/dispersion_tomato_20261223/)。2択化の解析は完走後に scripts/mtf_v2/analyze_tomato_pairwise.py を1回だけ。
