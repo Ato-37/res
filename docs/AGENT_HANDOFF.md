@@ -578,3 +578,5 @@ test 579本: 53.8→57.4%(+3.6 [1.25,6.0])、ランダム向きは52.3、注入�
 - 2026-12-23 訂正: 上の mtf-dispersion の自動連鎖は取り消し(ユーザー指示: 次の実験は TOMATO 2択化の結果を見てから決める)。mtf-dispersion は停止済み。分散実験(plan experiments/2026-12-23_option_dispersion_plan.md、runner scripts/mtf_v2/run_dispersion_tomato.sh)は準備済みで、2択化の結果に応じて起動するか決める。
 
 - 2026-12-23 18:30 TOMATO 2択化 完走・解析済み: experiments/2026-12-23_tomato_pairwise_result.md。2択 G30−A=+2.37 [+1.05,+3.70]、同じ570問の多択 +1.74、差 +0.63 [−0.85,+2.10](ns)。TVBench の +5.9 は回復せず→択数だけでは説明できない。次: 問題ごとの Δ の大きさ・向き・逆再生感度の診断(plan 改訂)。
+
+- 2026-12-23 18:36 Δ関連性診断(570問、order 0)実行中: unit mtf-dispersion2、plan 改訂は experiments/2026-12-23_option_dispersion_plan.md 末尾、出力 ~/external/mtf_v2/outputs/dispersion_tomato_20261223/run.jsonl(約2h)。スモークで一次見積もりと実際のマージン変化が近いことを確認(2問)。完走後に解析スクリプトを書いて1回だけ実行。
