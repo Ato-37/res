@@ -118,7 +118,7 @@ for i, (task, vid) in enumerate(cohort):
     rec = {"task": task, "video": vid}
     for k, ex, frames, nopt in examples(task, vid, orders_wanted=1):
         letters = list("ABCDEFG"[:nopt]); gt = ex["answer"][1]; ids = [vocab[c] for c in letters]; g = letters.index(gt)
-        x = inputs_for(ex, frames); _, cr = forward(inputs_for(ex, frames[::-1]), capture=True)
+        x = inputs_for(ex, frames); lrev, cr = forward(inputs_for(ex, frames[::-1]), capture=True); m_rev = float(margin(lrev, ids, g))
         lf, cf, crop, last_id = run_full(x)
         delta = {l: cf["z"][l] - cr["z"][l] for l in range(L)}
         with torch.no_grad(): lb = run_last(crop, last_id); base = float(margin(lb, ids, g))
@@ -131,7 +131,7 @@ for i, (task, vid) in enumerate(cohort):
             dn2 += float(((d * msk) ** 2).sum()); zn2 += float(((z * msk) ** 2).sum()); gn2 += float(((gr * msk) ** 2).sum()); sc += float((gr * d * msk).sum())
             dall += float((d ** 2).sum()); zall += float((z ** 2).sum())
         with torch.no_grad(): act = float(margin(run_last(crop, last_id, inject={l: a.beta * m30[l].repeat_interleave(HD) * delta[l] for l in range(L) if m30[l].any()}), ids, g)) - base
-        rec.update({"n_options": nopt, "gold": g, "m_base": base, "m_full_minus_cache": float(margin(lf, ids, g)) - base, "dnorm": dn2 ** .5, "znorm": zn2 ** .5, "gnorm": gn2 ** .5, "first_order": sc,
+        rec.update({"n_options": nopt, "gold": g, "m_base": base, "m_rev": m_rev, "m_full_minus_cache": float(margin(lf, ids, g)) - base, "dnorm": dn2 ** .5, "znorm": zn2 ** .5, "gnorm": gn2 ** .5, "first_order": sc,
                     "cos": sc / ((dn2 ** .5) * (gn2 ** .5) + 1e-12), "actual_shift": act, "dnorm_all": dall ** .5, "znorm_all": zall ** .5})
     fo.write(json.dumps(rec) + "\n"); fo.flush(); print(f"[{time.time()-t0:.0f}s] {i+1}/{len(cohort)} {task} n={nopt} done", flush=True)
 fo.close(); print("done", time.time() - t0)
