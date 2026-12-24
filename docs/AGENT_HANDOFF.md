@@ -591,3 +591,6 @@ experiments/2026-12-24_md_flip_contrast_plan.md(未実行、GPU は mtf-headcont
 
 ## 2026-12-24 22:50 キュー追加(Claude)
 mtf-headcontrib(稼働中、約明朝5時完了)の後に mtf-ceiling(待機中、run_contrast_ceiling.sh: スモーク→MD 232本(時間・左右反転)→TVBench 613)が自動開始。計画 experiments/2026-12-24_contrast_ceiling_plan.md、解析 scripts/mtf_v2/analyze_contrast_ceiling.py(合成データで試験済み、実データ未実行)。出力 ~/external/mtf_v2/outputs/contrast_ceiling_20261224/。MD 左右反転の注入計画(2026-12-24_md_flip_contrast_plan.md)はこの診断のゲート通過が条件。
+
+## 2026-12-25 08:30 G30 ヘッド貢献度 完了(Claude)
+570/570。split-half ρ a=0.87, b=0.76(通過)。加法性比1.03。L19H4+L20H28 で37%、上位5で56%、層17〜20で66%。ランダム単独は≈0。詳細 experiments/2026-12-25_g30_head_contribution_result.md、results/headcontrib_summary_20261225.json。mtf-ceiling(診断)が自動開始済み(MD→TVBench613)。次: 上位少数ヘッド集合の TVBench 評価(探索的)、卒論更新。
