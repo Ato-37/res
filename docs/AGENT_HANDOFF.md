@@ -588,3 +588,6 @@ test 579本: 53.8→57.4%(+3.6 [1.25,6.0])、ランダム向きは52.3、注入�
 
 ## 2026-12-24 22:30 計画のみ(Claude): MD 左右反転+時間の対照ベクトル介入
 experiments/2026-12-24_md_flip_contrast_plan.md(未実行、GPU は mtf-headcontrib 完了後)。実装: 反転用の探索・評価スクリプト、診断ゲート。稼働中: mtf-headcontrib(21:42 開始、約7時間)、cron ab23aab0。
+
+## 2026-12-24 22:50 キュー追加(Claude)
+mtf-headcontrib(稼働中、約明朝5時完了)の後に mtf-ceiling(待機中、run_contrast_ceiling.sh: スモーク→MD 232本(時間・左右反転)→TVBench 613)が自動開始。計画 experiments/2026-12-24_contrast_ceiling_plan.md、解析 scripts/mtf_v2/analyze_contrast_ceiling.py(合成データで試験済み、実データ未実行)。出力 ~/external/mtf_v2/outputs/contrast_ceiling_20261224/。MD 左右反転の注入計画(2026-12-24_md_flip_contrast_plan.md)はこの診断のゲート通過が条件。
