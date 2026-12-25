@@ -600,3 +600,8 @@ TVBench613: 出力レベル対照 C2(α=1)67.5% ≈ G30 67.2%(差 −0.33 [−0.
 
 ## 2026-12-25 12:05 TOMATO 出力レベル対照 完了(Claude)
 570/570。G30−C2 = +0.44 [−0.09,+1.01](同等)。C2−A +1.93、G30−A +2.37。C1 は不安定(全体 −0.8、ShapeTrend −10)。TVBench と TOMATO の両方で、ヘッド注入と出力レベル対照は精度同等。詳細 experiments/2026-12-25_contrast_ceiling_tomato_result.md。GPU 空き、cron なし。次: 論文の主張再設計、先生への相談点、(任意)上位ヘッド遮断実験。
+
+## 2026-12-25 23:45 ヘッド必要性(注入側除去)実験を開始
+- 計画: experiments/2026-12-25_head_necessity_plan.md(主解析=G30−R5平均 vs G30−T5、閾値±2点)。スクリプト flow_necessity_tvb.py / run_necessity_tvb.sh。
+- 実行中: systemd --user unit mtf-necessity、TVBench 613問、約4.8時間、出力 ~/external/mtf_v2/outputs/necessity_tvb_20261225/run.jsonl(再開は同じ run_necessity_tvb.sh、--resume 自動)。
+- 解析は「== finished」後にのみ行う(途中の精度は見ない)。
