@@ -594,3 +594,6 @@ mtf-headcontrib(稼働中、約明朝5時完了)の後に mtf-ceiling(待機中�
 
 ## 2026-12-25 08:30 G30 ヘッド貢献度 完了(Claude)
 570/570。split-half ρ a=0.87, b=0.76(通過)。加法性比1.03。L19H4+L20H28 で37%、上位5で56%、層17〜20で66%。ランダム単独は≈0。詳細 experiments/2026-12-25_g30_head_contribution_result.md、results/headcontrib_summary_20261225.json。mtf-ceiling(診断)が自動開始済み(MD→TVBench613)。次: 上位少数ヘッド集合の TVBench 評価(探索的)、卒論更新。
+
+## 2026-12-25 10:35 対照天井診断 完了(Claude)
+TVBench613: 出力レベル対照 C2(α=1)67.5% ≈ G30 67.2%(差 −0.33 [−0.82,+0.16]、同等)。C1(差のみ)72.5%。MD: 時間反転・左右反転とも偶然水準(左右反転 C1 19.0%、d −0.056 [−0.081,−0.031])→ MD 左右反転注入は事前基準により実行しない。詳細 experiments/2026-12-25_contrast_ceiling_result.md。次: TOMATO ペアワイズ570問で同じ出力レベル比較、論文の主張再設計(精度面のヘッド優位は主張しない、局在が価値)。
