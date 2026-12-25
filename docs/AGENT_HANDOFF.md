@@ -605,3 +605,6 @@ TVBench613: 出力レベル対照 C2(α=1)67.5% ≈ G30 67.2%(差 −0.33 [−0.
 - 計画: experiments/2026-12-25_head_necessity_plan.md(主解析=G30−R5平均 vs G30−T5、閾値±2点)。スクリプト flow_necessity_tvb.py / run_necessity_tvb.sh。
 - 実行中: systemd --user unit mtf-necessity、TVBench 613問、約4.8時間、出力 ~/external/mtf_v2/outputs/necessity_tvb_20261225/run.jsonl(再開は同じ run_necessity_tvb.sh、--resume 自動)。
 - 解析は「== finished」後にのみ行う(途中の精度は見ない)。
+
+## 2026-12-26 00:35 necessity 実験を一時停止(ユーザー依頼)
+- mtf-necessity を停止。run.jsonl は 64動画分(行数65=meta+64)。再開: `systemd-run --user --unit=mtf-necessity --working-directory=$HOME/res_mtf_local $HOME/res_mtf_local/scripts/mtf_v2/run_necessity_tvb.sh`(--resume 自動)。解析は完走後のみ。
