@@ -608,3 +608,6 @@ TVBench613: 出力レベル対照 C2(α=1)67.5% ≈ G30 67.2%(差 −0.33 [−0.
 
 ## 2026-12-26 00:35 necessity 実験を一時停止(ユーザー依頼)
 - mtf-necessity を停止。run.jsonl は 64動画分(行数65=meta+64)。再開: `systemd-run --user --unit=mtf-necessity --working-directory=$HOME/res_mtf_local $HOME/res_mtf_local/scripts/mtf_v2/run_necessity_tvb.sh`(--resume 自動)。解析は完走後のみ。
+
+## 2026-12-26 08:25 ヘッド必要性実験 完走・解析
+- 結果: experiments/2026-12-26_head_necessity_result.md、results/necessity_tvb_summary_20261226.json。主解析 D=+1.76 [+0.73,+2.81] → 事前登録の読み「未確定」。T5のみで G30利得の約74%、層17〜20のみで約82%(十分性は強め、必要性は弱い)。unit mtf-necessity 終了、cron削除、page cache消去済み。
