@@ -617,3 +617,7 @@ experiments/2026-12-26_d_bins_decomposition.md。TVBench: 総利得+9.3、負の
 
 ## 2026-12-26 ラベルなし改善(順序アンサンブル)探索+TOMATO検証(CPUのみ)
 experiments/2026-12-26_label_free_ensemble_{plan,result}.md。TVBench探索: ゲート規則は常に足す場合を超えず(AUC≤0.67)。順序アンサンブルC2: TVBench 69.7、TOMATO 59.1。TOMATO主解析(C2アンサンブル−介入なしのアンサンブル)+2.46 [+0.72,+4.23]、順ごとC2との差+0.53(未確定)。
+
+## 2026-12-26 14:35 複数ビュー対照の計測を開始(ラベルなし改善の探索)
+- 計画 experiments/2026-12-26_multiview_contrast_plan.md、runner run_multiview.sh(unit mtf-multiview)。TVBench 613(約2.4h)→ TOMATO 570 の順に収集のみ。TOMATO はルール固定前に解析しない。出力 ~/external/mtf_v2/outputs/multiview_{tvb,tomato}_20261226/。再開: 同じ runner(--resume 自動)。
+- 先行: ラベルなしゲートは逆再生のみでは効かず(AUC≤0.67)、順序アンサンブルのみ有効。
