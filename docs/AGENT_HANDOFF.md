@@ -611,3 +611,6 @@ TVBench613: 出力レベル対照 C2(α=1)67.5% ≈ G30 67.2%(差 −0.33 [−0.
 
 ## 2026-12-26 08:25 ヘッド必要性実験 完走・解析
 - 結果: experiments/2026-12-26_head_necessity_result.md、results/necessity_tvb_summary_20261226.json。主解析 D=+1.76 [+0.73,+2.81] → 事前登録の読み「未確定」。T5のみで G30利得の約74%、層17〜20のみで約82%(十分性は強め、必要性は弱い)。unit mtf-necessity 終了、cron削除、page cache消去済み。
+
+## 2026-12-26 d 区間別の利得分解(記述的)
+experiments/2026-12-26_d_bins_decomposition.md。TVBench: 総利得+9.3、負のd区間で−2.5(相殺約27%)、純+6.8。TOMATO: |d|≤0.2が62%で希釈、純+2.4。区間別効果を入れ替えるとデータ間の差はdの分布で説明される。
