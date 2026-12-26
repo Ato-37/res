@@ -621,3 +621,6 @@ experiments/2026-12-26_label_free_ensemble_{plan,result}.md。TVBench探索: ゲ
 ## 2026-12-26 14:35 複数ビュー対照の計測を開始(ラベルなし改善の探索)
 - 計画 experiments/2026-12-26_multiview_contrast_plan.md、runner run_multiview.sh(unit mtf-multiview)。TVBench 613(約2.4h)→ TOMATO 570 の順に収集のみ。TOMATO はルール固定前に解析しない。出力 ~/external/mtf_v2/outputs/multiview_{tvb,tomato}_20261226/。再開: 同じ runner(--resume 自動)。
 - 先行: ラベルなしゲートは逆再生のみでは効かず(AUC≤0.67)、順序アンサンブルのみ有効。
+
+## 2026-12-26 19:35 複数ビュー対照 完了(ラベルなし改善の探索 1回目の結論)
+experiments/2026-12-26_multiview_result.md。TOMATO 主解析(RSH−R)+0.35 [−0.50,+1.25]=未確定。シャッフルのみでも位置デバイアス比 +1.75(TOMATO)/+4.08(TVBench)。ビュー追加の改善なし、ラベルなし分離は見つからず。mtf-multiview 終了、cron削除、page cache消去済み。次: 有効経路セパレートの事前登録計画。
