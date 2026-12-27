@@ -35,3 +35,18 @@ def test_union_and_only():
 
 if __name__ == "__main__":
     test_typed_subset_and_remove(); test_null_matches_count_avoids_typed_and_diag(); test_union_and_only(); print("3 tests passed")
+
+
+def test_swap_preserves_per_layer_count_and_protect():
+    from pathway_sep_masks import swap_within_layer
+    n, R, E, T = make(); prot = [t | u for t, u in zip(T["IF"], T["QL"])]
+    out, req, got = swap_within_layer(E, R, 0.2, prot, lambda l: torch.Generator().manual_seed(l))
+    for l in range(len(E)):
+        assert int(out[l].sum()) == int(E[l].sum()) and got[l] <= req[l] and bool(((out[l] & prot[l]) == (E[l] & prot[l])).all()) and bool(((out[l] & ~R) == (E[l] & ~R)).all())
+        assert int((E[l] & ~out[l]).sum()) == got[l]
+    o2, _, _ = swap_within_layer(E, R, 0.2, prot, lambda l: torch.Generator().manual_seed(l)); assert all(torch.equal(a, b) for a, b in zip(out, o2))
+    o0, _, g0 = swap_within_layer(E, R, 0.0, None, lambda l: torch.Generator().manual_seed(l)); assert all(torch.equal(a, b) for a, b in zip(o0, E))
+
+
+test_swap_preserves_per_layer_count_and_protect()
+print("swap test passed")

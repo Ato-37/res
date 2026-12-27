@@ -30,3 +30,16 @@ def union(cells_list):
     for cells in cells_list:
         out = [o | c for o, c in zip(out, cells)]
     return out
+
+
+def swap_within_layer(E, R, phi, protect, gen_for_layer):
+    """Per-layer count-preserving swap. In layer l remove s_l cells from E_l & R & ~diag & ~protect_l and add s_l cells from R & ~E_l & ~diag,
+    s_l = min(round(phi * |E_l|), #removable, #addable). Every layer keeps exactly |E_l| cells. Returns (masks, requested per layer, achieved per layer)."""
+    n = E[0].shape[0]; diag = torch.eye(n, dtype=torch.bool, device=E[0].device); out, req, got = [], [], []
+    for l, e in enumerate(E):
+        rem = e & R & ~diag & (~protect[l] if protect is not None else True); add = R & ~e & ~diag
+        ri = rem.flatten().nonzero(as_tuple=True)[0]; ai = add.flatten().nonzero(as_tuple=True)[0]
+        want = round(phi * int(e.sum())); s = min(want, ri.numel(), ai.numel()); g = gen_for_layer(l)
+        r_sel = ri[torch.randperm(ri.numel(), generator=g, device=ri.device)[:s]]; a_sel = ai[torch.randperm(ai.numel(), generator=g, device=ai.device)[:s]]
+        flat = e.flatten().clone(); flat[r_sel] = False; flat[a_sel] = True; out.append(flat.view_as(e)); req.append(want); got.append(s)
+    return out, req, got
