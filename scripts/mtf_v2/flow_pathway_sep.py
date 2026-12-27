@@ -29,8 +29,9 @@ L = model.config.text_config.num_hidden_layers; vocab = processor.tokenizer.get_
 indices = [i for i, e in enumerate(dataset.data_list) if e["task_type"] == "Action Antonym"]
 if a.n: indices = indices[:a.n]
 TYPES = ["IF", "VQ", "QL"]
-conds = ["full", "effective"] + [f"ko_{k}" for k in TYPES] + [f"ko_{k}_null{s}" for k in TYPES for s in range(a.seeds)] + [f"only_{k}" for k in TYPES] + \
-        [f"only_{k}_null{s}" for k in TYPES for s in range(a.seeds)] + ["ko_all", *[f"ko_all_null{s}" for s in range(a.seeds)]]
+NULLED = ["ko_VQ", "ko_QL", "only_IF"]  # IF-containing removals cannot be count-matched (candidate pool too small: smoke 2026-12-27)
+conds = ["full", "effective"] + [f"ko_{k}" for k in TYPES] + [f"only_{k}" for k in TYPES] + ["ko_all"] + \
+        [f"{n}_null{s}" for n in NULLED for s in range(a.seeds)]
 meta = {"script": "flow_pathway_sep.py", "script_sha256": sha(os.path.abspath(__file__)), "masks_sha256": sha(os.path.join(HERE, "pathway_sep_masks.py")),
         "mix_masks_sha256": sha(os.path.join(HERE, "pathway_mix_masks.py")),
         "official_sha256": sha(os.path.expanduser("~/external/map-the-flow-fast/analysis/effective_pathway_analysis.py")), "model_config_sha256": sha(os.path.join(a.model_path, "config.json")),
@@ -104,6 +105,7 @@ for k, idx in enumerate(indices):
     targets = [(f"ko_{k_}", T[k_]) for k_ in TYPES] + [(f"only_{k_}", union([T[o] for o in TYPES if o != k_])) for k_ in TYPES] + [("ko_all", allT)]
     for seed in range(a.seeds):
         for j, (name, src) in enumerate(targets):
+            if name not in NULLED: continue
             gens = lambda l, seed=seed, j=j: torch.Generator(device=dev).manual_seed(seed * 10_000_000 + idx * 1000 + j * 40 + l)
             N, short = null_cells(eff, T, R, TYPES, [int(c.sum()) for c in src], gens)
             go(f"{name}_null{seed}", remove(eff, N), short); del N
