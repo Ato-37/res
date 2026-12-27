@@ -637,3 +637,6 @@ experiments/2026-12-27_pathway_separation_result.md、results/pathway_sep_summar
 - 計画 experiments/2026-12-27_pathway_swap_plan.md(層ごとに抜く数=足す数、VQ/QL保護の副条件、達成率を報告。スモークで parity 一致、達成率約27%)。unit mtf-pathswap、AA 320問、約26秒/問(約2.3時間)、出力 ~/external/mtf_v2/outputs/pathway_swap_20261227/run.jsonl。再開は run_pathway_swap.sh。解析は完走後のみ。
 - 先行(12-27 セパレート): VQ は無作為より必要(+0.387 nat)、QL は影響大だが方向が逆で相殺、改善候補なし。
 - 次(B完了後): A(精度改善の本筋、TOMATO 事前登録)。提案はチャットで提示済み。
+
+## 2026-12-28 00:50 一部入れ替え(やり直し)完走・解析
+experiments/2026-12-28_pathway_swap_result.md、results/pathway_swap_summary_20261228.json。320/320、parity一致、層ごと接続数は effective と一致、達成率26.8%。主解析: swapA −0.989 nat、swapP −0.772 nat(どちらも悪化、Holm p<1e-30)。入れ替えは無作為遮断(ずれ1.843)と区別できず。教授の仮説は AA で支持されず(層配分を直しても)。B 終了。mtf-pathswap 終了、cron削除、page cache消去済み。次: A(精度改善、TOMATO 事前登録)。
