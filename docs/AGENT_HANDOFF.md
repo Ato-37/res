@@ -632,3 +632,8 @@ experiments/2026-12-26_multiview_result.md。TOMATO 主解析(RSH−R)+0.35 [−
 
 ## 2026-12-27 17:10 有効経路セパレート 完走・解析
 experiments/2026-12-27_pathway_separation_result.md、results/pathway_sep_summary_20261227.json。320/320、parity一致、無作為対照の数は完全一致。事前登録: D_VQ +0.387 [+0.199,+0.574] Holm p=1.5e-4(VQ は無作為より必要)、D_QL +0.02(区別できない。ただし事後記述で |Δm| 3.09 と大きく双方向)、陽性対照通過。どの条件も effective を上回らず改善候補なし。mtf-pathsep 終了、cron削除、page cache消去済み。次: TOMATO 再現確認の要否と層帯分割の事前登録。
+
+## 2026-12-27 22:35 一部入れ替え実験(やり直し)を開始(ユーザー指示「B の後に A」)
+- 計画 experiments/2026-12-27_pathway_swap_plan.md(層ごとに抜く数=足す数、VQ/QL保護の副条件、達成率を報告。スモークで parity 一致、達成率約27%)。unit mtf-pathswap、AA 320問、約26秒/問(約2.3時間)、出力 ~/external/mtf_v2/outputs/pathway_swap_20261227/run.jsonl。再開は run_pathway_swap.sh。解析は完走後のみ。
+- 先行(12-27 セパレート): VQ は無作為より必要(+0.387 nat)、QL は影響大だが方向が逆で相殺、改善候補なし。
+- 次(B完了後): A(精度改善の本筋、TOMATO 事前登録)。提案はチャットで提示済み。
