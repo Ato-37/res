@@ -624,3 +624,8 @@ experiments/2026-12-26_label_free_ensemble_{plan,result}.md。TVBench探索: ゲ
 
 ## 2026-12-26 19:35 複数ビュー対照 完了(ラベルなし改善の探索 1回目の結論)
 experiments/2026-12-26_multiview_result.md。TOMATO 主解析(RSH−R)+0.35 [−0.50,+1.25]=未確定。シャッフルのみでも位置デバイアス比 +1.75(TOMATO)/+4.08(TVBench)。ビュー追加の改善なし、ラベルなし分離は見つからず。mtf-multiview 終了、cron削除、page cache消去済み。次: 有効経路セパレートの事前登録計画。
+
+## 2026-12-27 13:30 有効経路セパレート(種類ごとの分離)の実行を開始
+- 事前登録 experiments/2026-12-27_pathway_separation_plan.md(スモークで IF の無作為対照が数を揃えられないと判明し、対照を ko_VQ/ko_QL/only_IF に限定。実行前に修正をコミット)。コード pathway_sep_masks.py、flow_pathway_sep.py、run_pathway_sep.sh、CPUテスト通過。スモークは full/effective が過去結果と一致、再現的(差0)。
+- 実行中: unit mtf-pathsep、AA 320問、約31秒/問(約2.7時間)、出力 ~/external/mtf_v2/outputs/pathway_sep_20261227/run.jsonl。再開: 同じ run_pathway_sep.sh(部分を run_part_* に退避し --done_from で再開)。解析は「== finished」後のみ。
+- 第2段階(TOMATO検証)は第1段階の解析後に別途事前登録。
