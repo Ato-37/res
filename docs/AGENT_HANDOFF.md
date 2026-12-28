@@ -653,3 +653,8 @@ experiments/2026-12-28_head_knockout_accuracy_result.md、results/headblock_acc_
 - 1220/1220 完走。ゲート通過 2/5(MD, OC)<3 → 第2段階は実行しない。AA/AS/ST は照合率 14〜23%。MD は normal でも偶然(50%)、OC は normal 49.7% / black 23.8% / rev 19.7%(動画依存あり)。
 - 結果: experiments/2026-12-28_open_ended_stage1_result.md、results/oe_gen_stage1_summary_20261228.json、解析 scripts/mtf_v2/analyze_oe_gen.py、起動 run_oe_gen.sh。生成文(run.jsonl)は局所のみ。
 - 次: CPU で照合失敗の原因分離(探索扱い)、OC 限定の探索的ヘッド遮断を教授相談の論点に。GPU は空き。
+
+## 2026-12-29 03:45 Claude: 動画入れ替え評価 第1段階完了(ゲート通過)
+- 841/841 完走。交差一致 AA 0.739 [0.700,0.778]、AS 0.798 [0.760,0.833](偶然 0.5)。自分の動画>黒画面 AA 0.787、AS 0.723。順序反転に勝つ割合は約 0.59〜0.60(時間順序の手がかりは弱い)。ゲート2課題とも通過。
+- 計画 experiments/2026-12-29_video_swap_plan.md、結果 experiments/2026-12-29_video_swap_stage1_result.md、results/vidswap_stage1_summary_20261229.json。生成物の run.jsonl は局所のみ。
+- 次: 第2段階(q2l top10 遮断 vs 層一致の無作為、陽性対照 q2l_all)。遮断の行を答え位置へ一般化する実装とスモークが先。AS→AA の順。GPU は空き。
