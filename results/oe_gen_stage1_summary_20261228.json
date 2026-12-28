@@ -1,0 +1,225 @@
+{
+ "meta": {
+  "n": 1220,
+  "run_sha256_script": "cae1e90e7a21fd243e4b9e8a1036a09357d8fc921311759743c5c871ba13d215"
+ },
+ "tasks": {
+  "Action Antonym": {
+   "n": 320,
+   "chance": 0.5,
+   "normal": {
+    "match_rate": 0.225,
+    "strict_acc": 0.146875,
+    "matched_acc": 0.6527777777777778,
+    "matched_acc_ci": [
+     0.5416666666666666,
+     0.7638888888888888
+    ],
+    "n_gold": 47,
+    "n_foil": 25,
+    "n_other": 248
+   },
+   "black": {
+    "match_rate": 0.0,
+    "strict_acc": 0.0,
+    "matched_acc": null,
+    "matched_acc_ci": null,
+    "n_gold": 0,
+    "n_foil": 0,
+    "n_other": 320
+   },
+   "rev": {
+    "match_rate": 0.24375,
+    "strict_acc": 0.109375,
+    "matched_acc": 0.44871794871794873,
+    "matched_acc_ci": [
+     0.34615384615384615,
+     0.5641025641025641
+    ],
+    "n_gold": 35,
+    "n_foil": 43,
+    "n_other": 242
+   },
+   "gate1_match_rate_ge_0.70": false,
+   "gate2_black_le_chance+0.10": false,
+   "pass": false
+  },
+  "Action Sequence": {
+   "n": 336,
+   "chance": 0.5,
+   "normal": {
+    "match_rate": 0.16071428571428573,
+    "strict_acc": 0.11011904761904762,
+    "matched_acc": 0.6851851851851852,
+    "matched_acc_ci": [
+     0.5555555555555556,
+     0.8148148148148148
+    ],
+    "n_gold": 37,
+    "n_foil": 17,
+    "n_other": 282
+   },
+   "black": {
+    "match_rate": 0.0,
+    "strict_acc": 0.0,
+    "matched_acc": null,
+    "matched_acc_ci": null,
+    "n_gold": 0,
+    "n_foil": 0,
+    "n_other": 336
+   },
+   "rev": {
+    "match_rate": 0.1636904761904762,
+    "strict_acc": 0.09226190476190477,
+    "matched_acc": 0.5636363636363636,
+    "matched_acc_ci": [
+     0.43636363636363634,
+     0.6909090909090909
+    ],
+    "n_gold": 31,
+    "n_foil": 24,
+    "n_other": 281
+   },
+   "gate1_match_rate_ge_0.70": false,
+   "gate2_black_le_chance+0.10": false,
+   "pass": false
+  },
+  "Scene Transition": {
+   "n": 185,
+   "chance": 0.5,
+   "normal": {
+    "match_rate": 0.13513513513513514,
+    "strict_acc": 0.10270270270270271,
+    "matched_acc": 0.76,
+    "matched_acc_ci": [
+     0.6,
+     0.92
+    ],
+    "n_gold": 19,
+    "n_foil": 6,
+    "n_other": 160
+   },
+   "black": {
+    "match_rate": 0.043243243243243246,
+    "strict_acc": 0.016216216216216217,
+    "matched_acc": 0.375,
+    "matched_acc_ci": [
+     0.125,
+     0.75
+    ],
+    "n_gold": 3,
+    "n_foil": 5,
+    "n_other": 177
+   },
+   "rev": {
+    "match_rate": 0.11351351351351352,
+    "strict_acc": 0.032432432432432434,
+    "matched_acc": 0.2857142857142857,
+    "matched_acc_ci": [
+     0.09523809523809523,
+     0.47619047619047616
+    ],
+    "n_gold": 6,
+    "n_foil": 15,
+    "n_other": 164
+   },
+   "gate1_match_rate_ge_0.70": false,
+   "gate2_black_le_chance+0.10": true,
+   "pass": false
+  },
+  "Moving Direction": {
+   "n": 232,
+   "chance": 0.5,
+   "normal": {
+    "match_rate": 1.0,
+    "strict_acc": 0.5,
+    "matched_acc": 0.5,
+    "matched_acc_ci": [
+     0.4353448275862069,
+     0.5646551724137931
+    ],
+    "n_gold": 116,
+    "n_foil": 116,
+    "n_other": 0,
+    "macro_f1": 0.3549995206595724
+   },
+   "black": {
+    "match_rate": 1.0,
+    "strict_acc": 0.5,
+    "matched_acc": 0.5,
+    "matched_acc_ci": [
+     0.4353448275862069,
+     0.5646551724137931
+    ],
+    "n_gold": 116,
+    "n_foil": 116,
+    "n_other": 0,
+    "macro_f1": 0.3333333333333333
+   },
+   "rev": {
+    "match_rate": 1.0,
+    "strict_acc": 0.47844827586206895,
+    "matched_acc": 0.47844827586206895,
+    "matched_acc_ci": [
+     0.41379310344827586,
+     0.5431034482758621
+    ],
+    "n_gold": 111,
+    "n_foil": 121,
+    "n_other": 0,
+    "macro_f1": 0.3307107264621033
+   },
+   "gate1_match_rate_ge_0.70": true,
+   "gate2_black_le_chance+0.10": true,
+   "pass": true
+  },
+  "Object Count": {
+   "n": 147,
+   "chance": 0.25,
+   "normal": {
+    "match_rate": 0.9659863945578231,
+    "strict_acc": 0.4965986394557823,
+    "matched_acc": 0.5140845070422535,
+    "matched_acc_ci": [
+     0.43661971830985913,
+     0.5985915492957746
+    ],
+    "n_gold": 73,
+    "n_foil": 69,
+    "n_other": 5,
+    "macro_f1": 0.46154255180333004
+   },
+   "black": {
+    "match_rate": 1.0,
+    "strict_acc": 0.23809523809523808,
+    "matched_acc": 0.23809523809523808,
+    "matched_acc_ci": [
+     0.17006802721088435,
+     0.30612244897959184
+    ],
+    "n_gold": 35,
+    "n_foil": 112,
+    "n_other": 0,
+    "macro_f1": 0.1301715970102116
+   },
+   "rev": {
+    "match_rate": 0.9319727891156463,
+    "strict_acc": 0.19727891156462585,
+    "matched_acc": 0.2116788321167883,
+    "matched_acc_ci": [
+     0.145985401459854,
+     0.2773722627737226
+    ],
+    "n_gold": 29,
+    "n_foil": 108,
+    "n_other": 10,
+    "macro_f1": 0.19553163783379712
+   },
+   "gate1_match_rate_ge_0.70": true,
+   "gate2_black_le_chance+0.10": true,
+   "pass": true
+  }
+ },
+ "n_pass": 2,
+ "stage2": false
+}

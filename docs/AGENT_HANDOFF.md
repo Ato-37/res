@@ -648,3 +648,8 @@ experiments/2026-12-28_pathway_swap_result.md、results/pathway_swap_summary_202
 
 ## 2026-12-28 15:05 ヘッド遮断(正答率)完走・解析
 experiments/2026-12-28_head_knockout_accuracy_result.md、results/headblock_acc_summary_20261228.json。386/386(AS250+ST136、2択、順平均)。主解析 D=+7.47点 [+3.89,+11.05](top10低下7.12、無作為平均−0.35)→ 事前登録の読み「必要(下限>+2)」。陽性対照(q2l全ヘッド)+8.94で成立。課題別 AS +5.5 [0.7,10.5]、ST +11.0 [6.3,15.7]。注入(十分性)と対で局在の根拠。mtf-headblock 終了、cron削除、page cache消去済み。次: 自由記述 第1段階(open_ended_accuracy_plan.md、スモーク→全動画)、論文反映。
+
+## 2026-12-28 23:40 Claude: 自由記述 第1段階完了(ゲート未達)
+- 1220/1220 完走。ゲート通過 2/5(MD, OC)<3 → 第2段階は実行しない。AA/AS/ST は照合率 14〜23%。MD は normal でも偶然(50%)、OC は normal 49.7% / black 23.8% / rev 19.7%(動画依存あり)。
+- 結果: experiments/2026-12-28_open_ended_stage1_result.md、results/oe_gen_stage1_summary_20261228.json、解析 scripts/mtf_v2/analyze_oe_gen.py、起動 run_oe_gen.sh。生成文(run.jsonl)は局所のみ。
+- 次: CPU で照合失敗の原因分離(探索扱い)、OC 限定の探索的ヘッド遮断を教授相談の論点に。GPU は空き。
