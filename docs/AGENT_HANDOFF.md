@@ -645,3 +645,6 @@ experiments/2026-12-28_pathway_swap_result.md、results/pathway_swap_summary_202
 - 一部入れ替え(やり直し)は否定的結果で終了(2026-12-28_pathway_swap_result.md)。種類分離・入れ替えは付録扱い。新しい枝は広げない。
 - ヘッド遮断を正答率で測る実験を開始: 計画 experiments/2026-12-28_head_knockout_accuracy_plan.md(top10 q2l ヘッド遮断 vs 層一致の無作為ヘッド×3、AS250+ST136=386動画、2択、順平均、実用閾値2点、陽性対照 q2l_all)。スモークで base が注入実験の clean と一致。unit mtf-headblock、約22秒/動画(約2.4時間)、出力 ~/external/mtf_v2/outputs/headblock_acc_20261228/run.jsonl、再開は run_headblock_acc.sh(--resume)。解析は完走後のみ。
 - 多肢選択と自由記述の整理: experiments/2026-12-28_format_summary_mc_vs_open_ended.md。
+
+## 2026-12-28 15:05 ヘッド遮断(正答率)完走・解析
+experiments/2026-12-28_head_knockout_accuracy_result.md、results/headblock_acc_summary_20261228.json。386/386(AS250+ST136、2択、順平均)。主解析 D=+7.47点 [+3.89,+11.05](top10低下7.12、無作為平均−0.35)→ 事前登録の読み「必要(下限>+2)」。陽性対照(q2l全ヘッド)+8.94で成立。課題別 AS +5.5 [0.7,10.5]、ST +11.0 [6.3,15.7]。注入(十分性)と対で局在の根拠。mtf-headblock 終了、cron削除、page cache消去済み。次: 自由記述 第1段階(open_ended_accuracy_plan.md、スモーク→全動画)、論文反映。
