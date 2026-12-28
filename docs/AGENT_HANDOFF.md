@@ -640,3 +640,8 @@ experiments/2026-12-27_pathway_separation_result.md、results/pathway_sep_summar
 
 ## 2026-12-28 00:50 一部入れ替え(やり直し)完走・解析
 experiments/2026-12-28_pathway_swap_result.md、results/pathway_swap_summary_20261228.json。320/320、parity一致、層ごと接続数は effective と一致、達成率26.8%。主解析: swapA −0.989 nat、swapP −0.772 nat(どちらも悪化、Holm p<1e-30)。入れ替えは無作為遮断(ずれ1.843)と区別できず。教授の仮説は AA で支持されず(層配分を直しても)。B 終了。mtf-pathswap 終了、cron削除、page cache消去済み。次: A(精度改善、TOMATO 事前登録)。
+
+## 2026-12-28 12:50 方針: ヘッド+Map the Flow を軸に固定。正答率を評価のベースに(ユーザー指示)
+- 一部入れ替え(やり直し)は否定的結果で終了(2026-12-28_pathway_swap_result.md)。種類分離・入れ替えは付録扱い。新しい枝は広げない。
+- ヘッド遮断を正答率で測る実験を開始: 計画 experiments/2026-12-28_head_knockout_accuracy_plan.md(top10 q2l ヘッド遮断 vs 層一致の無作為ヘッド×3、AS250+ST136=386動画、2択、順平均、実用閾値2点、陽性対照 q2l_all)。スモークで base が注入実験の clean と一致。unit mtf-headblock、約22秒/動画(約2.4時間)、出力 ~/external/mtf_v2/outputs/headblock_acc_20261228/run.jsonl、再開は run_headblock_acc.sh(--resume)。解析は完走後のみ。
+- 多肢選択と自由記述の整理: experiments/2026-12-28_format_summary_mc_vs_open_ended.md。
