@@ -658,3 +658,9 @@ experiments/2026-12-28_head_knockout_accuracy_result.md、results/headblock_acc_
 - 841/841 完走。交差一致 AA 0.739 [0.700,0.778]、AS 0.798 [0.760,0.833](偶然 0.5)。自分の動画>黒画面 AA 0.787、AS 0.723。順序反転に勝つ割合は約 0.59〜0.60(時間順序の手がかりは弱い)。ゲート2課題とも通過。
 - 計画 experiments/2026-12-29_video_swap_plan.md、結果 experiments/2026-12-29_video_swap_stage1_result.md、results/vidswap_stage1_summary_20261229.json。生成物の run.jsonl は局所のみ。
 - 次: 第2段階(q2l top10 遮断 vs 層一致の無作為、陽性対照 q2l_all)。遮断の行を答え位置へ一般化する実装とスモークが先。AS→AA の順。GPU は空き。
+
+## 2026-12-30 22:35 Claude: 動画入れ替え評価 第2段階(ヘッド遮断)完了、陽性対照が不通過=無効
+- AS 336 / AA 320 完走、base は第1段階と一致。q2l_all の低下 +0.30 [-0.46,+1.22](基準 ≥+2 を満たさず)、D=+0.36 [-0.15,+0.97]。解析の "equivalent" は無効(陽性対照不通過)。
+- 結果 experiments/2026-12-29_video_swap_stage2_result.md、results/vidswap_stage2_summary_20261229.json、scripts/mtf_v2/analyze_vidswap_block.py。
+- 結論範囲: 動画入れ替え評価は評価として成立するが、q2l 遮断の必要性の評価には使えない。必要性の主張は MC(D=+7.47点)で維持。
+- 次: 動画→答え行も遮断した上での q2l 遮断(探索、別事前登録)、または注入を交差一致で測る。GPU 空き。
